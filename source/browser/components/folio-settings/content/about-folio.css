@@ -542,3 +542,14 @@ body { transition: background-color 0.4s ease; background: var(--bg); color: var
 .comm-btn:hover { background: color-mix(in srgb, var(--accent) 34%, var(--field)); }
 .comm-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .body.comm .folio-sync-qr { flex: none; width: 148px; height: 148px; margin: 0; }
+
+/* Persian (fa), 2026-12-30: the page runs RTL (see folio-fa.js). Only the rules that must flip:
+   everything else either follows the direction or is a decorative glyph that should not. */
+:root[dir="rtl"] :is(button, .choice) { text-align: right; }
+:root[dir="rtl"] .quick-caret { right: auto; left: 14px; }
+:root[dir="rtl"] .keyrow.changed .keyrow-name::after { margin-left: 0; margin-right: 8px; }
+:root[dir="rtl"] .lim-card[data-kind="ram"] { margin-right: 0; margin-left: 16px; }
+:root[dir="rtl"] .music-edit { margin-right: 0; margin-left: 6px; }
+:root[dir="rtl"] .mp-card .music-edit { margin-right: 0; margin-left: 6px; }
+:root[dir="rtl"] .mp-play::before { margin-left: 0; margin-right: 3px; }
+:root[dir="rtl"] .mp-play .mp-ic-play { margin-left: 0; margin-right: 3px; }
