@@ -14,7 +14,7 @@ Dutil starts from Folio: tabs in a sidebar, spaces, built-in ad blocking, colors
 On top of that, this fork is changing a few things:
 
 - Its own name and branding, and its own update channel.
-- Removing Folio Sync (the cloud relay) and the adult-content blocker.
+- Removing Folio Sync (the cloud relay), the adult-content blocker and the Mods system.
 - Persian UI with right-to-left layout.
 - A separate search engine per space.
 - A translate-page action.
