@@ -4,11 +4,12 @@
 
 // This file contains branding-specific prefs.
 
-// Persian (fa) by default, 2026-12-30: the fa langpack for this Firefox version ships in
-// distribution/extensions. Set it to "" to follow the system language instead, or change the language in
-// Settings > General > Language. When the Firefox base is updated, replace the langpack with the matching one
-// from https://archive.mozilla.org/pub/firefox/releases/<version>/linux-x86_64/xpi/fa.xpi
-pref("intl.locale.requested", "fa");
+// The browser is English by default; Persian is the user's choice. The fa langpack for this Firefox
+// version ships in distribution/extensions, so Persian is offered in Settings > General > Language
+// (intl.locale.requested is what that setting writes). When the Firefox base is updated, replace the
+// langpack with the matching one from
+// https://archive.mozilla.org/pub/firefox/releases/<version>/linux-x86_64/xpi/fa.xpi
+pref("intl.locale.requested", "en-US");
 
 pref("startup.homepage_override_url", "");
 pref("startup.homepage_welcome_url", "chrome://browser/content/folio-welcome/index.html");
