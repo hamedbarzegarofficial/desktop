@@ -1,0 +1,16 @@
+# First build of Dutil on this machine: same app, branding and update channel as build/mozconfig,
+# but no PGO and no cross-LTO. Those need hours of CPU, ~10 GB of RAM at link time and xvfb for the
+# profile run; this config proves the fork builds and gives a runnable binary. Use build/mozconfig
+# for a release build.
+ac_add_options --enable-application=browser
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/../obj-dutil
+ac_add_options --enable-release
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --enable-update-channel=release
+export MAR_CHANNEL_ID=dutil-release
+export ACCEPTED_MAR_CHANNEL_IDS=dutil-release
+ac_add_options --disable-debug-symbols
+ac_add_options --with-branding=browser/branding/folio
+export MOZ_APP_REMOTINGNAME=folio
+ac_add_options --enable-rust-simd
