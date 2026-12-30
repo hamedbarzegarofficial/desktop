@@ -1,4 +1,4 @@
-// Folio Pages, native (2026-12-01): the site-style compiler. It runs inside a short-lived windowless browser that
+// Dutil Pages, native (2026-12-01): the site-style compiler. It runs inside a short-lived windowless browser that
 // FolioPages.sys.mjs opens in the main process and closes again, with less.js, mcu.js and folio-palette.js loaded first.
 // This is the old add-on background page's compile logic (pages/background.js), moved here with no extension APIs.
 // Everything it returns is a JSON string, so nothing from this window is kept alive after it is closed.
@@ -58,7 +58,7 @@
   }
 
   window.__folio = {
-    // Folio's palette ({accent, sidebarBg}) -> Material-style roles, as JSON.
+    // Dutil's palette ({accent, sidebarBg}) -> Material-style roles, as JSON.
     roles: colors => JSON.stringify(FolioPal.roles(colors)),
     // One site's userstyle for palette p (roles JSON). Returns JSON [{matchers, css}]; [] when it fails.
     async site(pJson, stdSrc, mwSrc, src) {

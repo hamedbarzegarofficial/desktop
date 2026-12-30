@@ -4,7 +4,7 @@
          Opera: [["AppData", "Opera Software", "Opera Stable"]],
          "Opera GX": [["AppData", "Opera Software", "Opera GX Stable"]],
          Vivaldi: [["LocalAppData", "Vivaldi", "User Data"]],
-+        // Folio: Helium on Windows (imputnet/helium-windows). Chromium's <Company>\<Product>\User Data layout; the
++        // Dutil: Helium on Windows (imputnet/helium-windows). Chromium's <Company>\<Product>\User Data layout; the
 +        // path is from third-party docs, not yet checked on a real Windows install.
 +        Helium: [["LocalAppData", "imput", "Helium", "User Data"]],
        },
@@ -16,7 +16,7 @@
          Vivaldi: [["ULibDir", "Application Support", "Vivaldi"]],
 +        Helium: [["ULibDir", "Application Support", "net.imput.helium"]],
        },
-+      // Folio: Flatpak installs keep their data in ~/.var/app/<app id>/config/..., Snap installs in ~/snap/<name>/...
++      // Dutil: Flatpak installs keep their data in ~/.var/app/<app id>/config/..., Snap installs in ~/snap/<name>/...
 +      // Each list is tried in order; the first folder that exists wins.
        linux: {
 -        Brave: [["Home", ".config", "BraveSoftware", "Brave-Browser"]],
@@ -57,7 +57,7 @@
 +          ["Home", ".config", "vivaldi"],
 +          ["Home", ".var", "app", "com.vivaldi.Vivaldi", "config", "vivaldi"],
 +        ],
-+        // Folio: Helium (imput's Chromium-based browser). Verified on Linux only.
++        // Dutil: Helium (imput's Chromium-based browser). Verified on Linux only.
 +        Helium: [["Home", ".config", "net.imput.helium"]],
        },
      };

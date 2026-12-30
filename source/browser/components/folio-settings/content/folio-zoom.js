@@ -4,7 +4,7 @@
 
 // Default page size (FolioZoom). Split out of folio-sidebar.js 2026-11-26, no code change, same load order.
 
-// Default page size. Firefox keeps the global default zoom in its content-prefs database; Folio's recommended value is 125%.
+// Default page size. Firefox keeps the global default zoom in its content-prefs database; Dutil's recommended value is 125%.
 // ensureDefault() sets it ONCE for a profile that has no global value yet (never overrides a choice the user made).
 const FolioZoom = {
   RECOMMENDED: 1, // 2026-11-26 (Sammy): 100% everywhere, bigger only for the sites you choose
@@ -69,12 +69,12 @@ const FolioZoom = {
       try {
         if (Math.abs((await this.get()) - 1.25) < 0.001) await this.set(1);
         if (!(await this.listSites()).some(x => x.host === "web.whatsapp.com")) await this.setSite("web.whatsapp.com", 1.25);
-      } catch (e) { console.warn("Folio zoom v2:", e); }
+      } catch (e) { console.warn("Dutil zoom v2:", e); }
     }
     this.clearStuck100();
     if (Services.prefs.getBoolPref("folio.zoom.default.done", false)) return;
     Services.prefs.setBoolPref("folio.zoom.default.done", true); // set first: two windows must not both run this
-    try { if (!(await this.hasValue())) await this.set(this.RECOMMENDED); } catch (e) { console.warn("Folio zoom:", e); }
+    try { if (!(await this.hasValue())) await this.set(this.RECOMMENDED); } catch (e) { console.warn("Dutil zoom:", e); }
   },
   // Once (2026-11-24, Sammy: "every website other than the new tab 125"): sites saved at exactly 100% (WhatsApp was,
   // from before the 125% default) are cleared so they follow the default. The new tab page stays 100% by code.
@@ -90,7 +90,7 @@ const FolioZoom = {
       for (const d of domains) {
         await new Promise(res => cps.removeByDomainAndName(d, name, ctx, { handleCompletion: res, handleError: res }));
       }
-    } catch (e) { console.warn("Folio zoom cleanup:", e); }
+    } catch (e) { console.warn("Dutil zoom cleanup:", e); }
   },
 };
 window.FolioZoom = FolioZoom;

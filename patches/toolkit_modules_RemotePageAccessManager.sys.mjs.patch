@@ -4,7 +4,7 @@
          "browser.netError.searchCTA.enabled",
          "browser.netError.illustration.enabled",
        ],
-+      // Folio (2026-12-05): the window's accent color only, so the error page's F matches the new tab.
++      // Dutil (2026-12-05): the window's accent color only, so the error page's F matches the new tab.
 +      RPMGetStringPref: ["folio.ui.palette"],
        RPMGetIntPref: [
          "security.dialog_enable_delay",
@@ -13,7 +13,7 @@
          "browser.netError.searchCTA.enabled",
          "browser.netError.illustration.enabled",
        ],
-+      // Folio (2026-12-05): the window's accent color only, so the error page's F matches the new tab.
++      // Dutil (2026-12-05): the window's accent color only, so the error page's F matches the new tab.
 +      RPMGetStringPref: ["folio.ui.palette"],
        RPMGetHostForDisplay: ["*"],
        RPMGetInnermostAsciiHost: ["*"],

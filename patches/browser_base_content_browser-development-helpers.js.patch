@@ -8,7 +8,7 @@
 -    this.quickRestart = this.quickRestart.bind(this);
 -    this.addRestartShortcut();
 -  },
-+  // Folio: off. Folio is built without MOZILLA_OFFICIAL, so this shipped to everyone: Ctrl+Alt+R (Folio's "rotate split")
++  // Dutil: off. Dutil is built without MOZILLA_OFFICIAL, so this shipped to everyone: Ctrl+Alt+R (Dutil's "rotate split")
 +  // restarted the whole browser, and File had "Restart (Developer)" (2026-12-20).
 +  init() {},
  

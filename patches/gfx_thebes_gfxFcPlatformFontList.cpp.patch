@@ -4,7 +4,7 @@
                   : FontVisibility::User;
    cacheKey.Append(':');
    cacheKey.AppendInt(int(vis));
-+  if (aFontVisibilityProvider) {  // Folio: per-site font farbling must not be shared between sites
++  if (aFontVisibilityProvider) {  // Dutil: per-site font farbling must not be shared between sites
 +    cacheKey.Append(':');
 +    cacheKey.AppendInt(int64_t(aFontVisibilityProvider->GetFontFarbleSeed() >> 1));
 +  }

@@ -1,5 +1,5 @@
-/* Folio's animated icons. The icons and their motions are Pulsoicon's (ISC license, pulsoicon/LICENSE.txt); the player below is
-   Folio's own: it plays a motion with the browser's Web Animations instead of the Motion library (nothing extra to load, no
+/* Dutil's animated icons. The icons and their motions are Pulsoicon's (ISC license, pulsoicon/LICENSE.txt); the player below is
+   Dutil's own: it plays a motion with the browser's Web Animations instead of the Motion library (nothing extra to load, no
    CPU when nothing moves). An icon animates when the pointer enters or focus lands on its button, or when code calls .play();
    never on its own, never in a loop, and not at all when the system asks for reduced motion. */
 import { iconFrame } from "./pulsoicon/frame.mjs";

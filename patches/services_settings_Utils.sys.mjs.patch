@@ -4,7 +4,7 @@
      if (REMOTE_ACTIVITY_DISABLED) {
        return true;
      }
-+    // Folio: Settings > Privacy and security > "Security updates". Off = no connection to Mozilla at all.
++    // Dutil: Settings > Privacy and security > "Security updates". Off = no connection to Mozilla at all.
 +    if (!Services.prefs.getBoolPref("folio.safety.updates", true)) {
 +      return true;
 +    }

@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /**
- * Folio bangs: "!yt cats" opens YouTube search for "cats", "!yt" alone opens YouTube. The list is local
+ * Dutil bangs: "!yt cats" opens YouTube search for "cats", "!yt" alone opens YouTube. The list is local
  * (nothing is sent to anyone to resolve a bang). Used by the address bar provider below and the new tab page.
  */
 

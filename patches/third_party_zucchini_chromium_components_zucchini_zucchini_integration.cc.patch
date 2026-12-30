@@ -4,7 +4,7 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
  
-+// Folio (2026-11-28): the system clang 23.1.4 refuses `__try` around objects with destructors ("'__try' is not permitted in
++// Dutil (2026-11-28): the system clang 23.1.4 refuses `__try` around objects with destructors ("'__try' is not permitted in
 +// functions that require object unwinding", even with /EHa), so the SEH page-error filter is switched off here, the same
 +// way Mozilla's own builds without SEH do. Cost: an I/O error on a memory-mapped update file crashes the updater instead of
 +// returning a clean error. Revert with a clang that supports it.

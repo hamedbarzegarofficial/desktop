@@ -4,7 +4,7 @@
     *        True if the add-on should not be appDisabled
     */
    isUsableAddon(aAddon) {
-+    // Folio has no Firefox themes (Sammy 2026-12-22): it has its own looks, and themes broke the sidebar and window buttons.
++    // Dutil has no Firefox themes (Sammy 2026-12-22): it has its own looks, and themes broke the sidebar and window buttons.
 +    if (aAddon.type === "theme" && aAddon.id !== DEFAULT_THEME_ID) {
 +      return false;
 +    }

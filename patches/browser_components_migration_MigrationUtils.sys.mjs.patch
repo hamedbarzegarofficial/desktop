@@ -4,7 +4,7 @@
        "moz-src:///browser/components/migration/ChromeProfileMigrator.sys.mjs",
      platforms: ["linux", "macosx", "win"],
    },
-+  // Folio: Helium on all three (data paths in ChromeMigrationUtils.getDataPath; Windows path not yet checked on a real PC).
++  // Dutil: Helium on all three (data paths in ChromeMigrationUtils.getDataPath; Windows path not yet checked on a real PC).
 +  HeliumProfileMigrator: {
 +    moduleURI:
 +      "moz-src:///browser/components/migration/ChromeProfileMigrator.sys.mjs",

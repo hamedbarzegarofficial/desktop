@@ -14,7 +14,7 @@
          MakeRefPtr<nsPluginElement>(this, aWindow, kExtraPluginNames[i]);
    }
 +
-+  // Folio: per-site random subset of the extra PDF entries.
++  // Dutil: per-site random subset of the extra PDF entries.
 +  uint64_t seed = FontVisibilityProvider::FarbleSeedForDocument(
 +      aWindow ? aWindow->GetExtantDoc() : nullptr, RFPTarget::PluginFarbling);
 +  if (seed) {

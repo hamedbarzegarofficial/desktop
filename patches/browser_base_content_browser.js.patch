@@ -5,7 +5,7 @@
  
  if (AppConstants.platform != "macosx") {
 -  var gEditUIVisible = true;
-+  // Folio: start false. With true, the address bar's initial select() ran the full edit-command
++  // Dutil: start false. With true, the address bar's initial select() ran the full edit-command
 +  // update, including a Wayland clipboard query (~60 ms at startup). updateEditUIVisibility() in
 +  // _delayedStartup sets the real value and updates the commands if edit buttons are shown.
 +  var gEditUIVisible = false;

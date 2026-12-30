@@ -10,15 +10,15 @@
 -
 -    lazy.Interactions.init();
 -    lazy.PageDataService.init();
-+    // Folio (2026-12-14, "Add to Firefox hangs"): these ran in a row with no error handling, so when one of the
++    // Dutil (2026-12-14, "Add to Firefox hangs"): these ran in a row with no error handling, so when one of the
 +    // earlier ones failed at startup ExtensionsUI.init() never ran and NOTHING listened for the add-on permission
 +    // prompt: every install from addons.mozilla.org stalled on the loading bar. Extensions first, each step isolated.
      lazy.ExtensionsUI.init();
 +    for (const [name, step] of [
 +      ["PreonboardingSplash", () => lazy.PreonboardingSplash.maybeShowStartupSplash()],
-+      // Folio (2026-12-16): with telemetry upload off (Folio's default) these two only cost: SERP telemetry ships its
++      // Dutil (2026-12-16): with telemetry upload off (Dutil's default) these two only cost: SERP telemetry ships its
 +      // search-provider rules into every page process and watches every search page; usage telemetry counts for nobody.
-+      // Bench: ~10 MB over 8 tabs and ~1 s CPU. They never ran in Folio before Dec 15 (an earlier step failed first).
++      // Bench: ~10 MB over 8 tabs and ~1 s CPU. They never ran in Dutil before Dec 15 (an earlier step failed first).
 +      ["BrowserUsageTelemetry", () => Services.prefs.getBoolPref("datareporting.healthreport.uploadEnabled", false) && lazy.BrowserUsageTelemetry.init()],
 +      ["SearchSERPTelemetry", () => Services.prefs.getBoolPref("datareporting.healthreport.uploadEnabled", false) && lazy.SearchSERPTelemetry.init()],
 +      ["Interactions", () => lazy.Interactions.init()],
@@ -27,7 +27,7 @@
 +      try {
 +        step();
 +      } catch (ex) {
-+        console.error(`Folio: ${name} failed at startup:`, ex);
++        console.error(`Dutil: ${name} failed at startup:`, ex);
 +      }
 +    }
  

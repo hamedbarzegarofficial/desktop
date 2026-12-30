@@ -1,7 +1,7 @@
-/* Folio typing sounds (2026-11-27, Sammy: a switch, a volume, different typing sounds). Off by default.
+/* Dutil typing sounds (2026-11-27, Sammy: a switch, a volume, different typing sounds). Off by default.
    Settings > Look and Feel > Typing sounds: folio.typing.enabled, folio.typing.volume (0-100), folio.typing.pack.
    Web pages: the FolioTyping window actor (resource:///modules/FolioTypingChild.sys.mjs) reports only the KIND of key
-   (letter, space, enter, back; down or up), never the key, and stays silent in password fields. Folio's own fields
+   (letter, space, enter, back; down or up), never the key, and stays silent in password fields. Dutil's own fields
    (address bar, find bar, sidebar) are heard here directly. Sounds: six real recorded keyboards from Mechvibes (MIT,
    see sounds/LICENSE-mechvibes.txt and about:license), cut to the keys used (sounds/<pack>.ogg + sounds.json). */
 "use strict";
@@ -67,7 +67,7 @@ var FolioTyping = {
     }
   },
 
-  // Folio's own text fields (address bar, find bar, sidebar inputs). Keys aimed at a web page arrive at its <browser>
+  // Dutil's own text fields (address bar, find bar, sidebar inputs). Keys aimed at a web page arrive at its <browser>
   // element here; those are left to the page actor, which knows whether the page field is a password.
   onKey(e) {
     if (!FolioTyping.enabled || e.repeat || e.ctrlKey || e.metaKey) return;

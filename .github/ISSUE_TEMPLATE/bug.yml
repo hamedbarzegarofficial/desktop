@@ -1,5 +1,5 @@
 name: Something's broken
-description: Folio crashed, a feature doesn't work, or a site looks wrong.
+description: Dutil crashed, a feature doesn't work, or a site looks wrong.
 labels: ["bug"]
 body:
   - type: markdown
@@ -18,8 +18,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Folio version
-      description: Settings > About Folio shows it (for example 161.0, build 20261212...).
+      label: Dutil version
+      description: Settings > About Dutil shows it (for example 161.0, build 20261212...).
       placeholder: 161.0 (build ...)
   - type: textarea
     id: what

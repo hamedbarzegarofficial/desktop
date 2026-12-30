@@ -1,7 +1,7 @@
-/* AI models that run on this computer, for Folio agents (0.5.2b, Sammy 2026-12-22: "agents should not only support claude, in fact,
+/* AI models that run on this computer, for Dutil agents (0.5.2b, Sammy 2026-12-22: "agents should not only support claude, in fact,
  * any local ai model can work"). Ollama is spoken to in its own language (that is the only way to give it enough memory for a web
  * page); LM Studio, llama.cpp, Jan and anything else with an OpenAI-style address go through /v1/chat/completions.
- * The model only gets words and Folio's tools: every step goes through FolioClaude.call(), so the same tabs-of-its-own rule and the
+ * The model only gets words and Dutil's tools: every step goes through FolioClaude.call(), so the same tabs-of-its-own rule and the
  * same "ask the person before posting" gate hold as for Claude (FolioAgents.guard). Nothing leaves the computer.
  * Prefs: folio.agents.local = addresses to look at; folio.agents.context = how much a model may hold in mind, in tokens. */
 
@@ -133,14 +133,14 @@ export const FolioLocalAI = {
             const res = await lazy.FolioClaude.call(c.name, a, run);
             out = (res.isError ? "Error: " : "") + (res.content || []).map(x => (x.type === "text" ? x.text : "[picture]")).join("\n");
           }
-          if (same >= 7) return (run.say ? run.say + "\n\n" : "") + "It got stuck on the same step, so Folio ended the job.";
+          if (same >= 7) return (run.say ? run.say + "\n\n" : "") + "It got stuck on the same step, so Dutil ended the job.";
         }
         if (out.length > RESULT_CHARS) out = out.slice(0, RESULT_CHARS) + "\n[cut: there is more. Use find, or read_page with offset]";
         messages.push(m.api === "ollama" ? { role: "tool", content: out, tool_name: c.name } : { role: "tool", content: out, tool_call_id: c.id });
         if (run.ended) return "";
       }
     }
-    return "It took too many steps, so Folio ended the job." + (run.say ? "\n\n" + run.say : "");
+    return "It took too many steps, so Dutil ended the job." + (run.say ? "\n\n" + run.say : "");
   },
   /** Small slips that would only waste a step: "3" for 3, "[12]" for 12, a missing tab when there is only one. */
   tidy(args, run) {

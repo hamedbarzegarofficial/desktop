@@ -1,6 +1,6 @@
 #!/bin/bash
-# Rebase Folio onto a newer Firefox release (security updates).
-#   ./rebase.sh 161.0          -> /mnt/ssd/firefox-build/src/firefox-161.0 with Folio applied, + a report of what didn't apply
+# Rebase Dutil onto a newer Firefox release (security updates).
+#   ./rebase.sh 161.0          -> /mnt/ssd/firefox-build/src/firefox-161.0 with Dutil applied, + a report of what didn't apply
 # The source tarball is large (~700 MB): metered data, ask Sammy first.
 set -u
 VER=${1:?usage: rebase.sh <firefox version, e.g. 161.0>}
@@ -15,10 +15,10 @@ if [ ! -f "$TAR" ]; then
 fi
 mkdir -p "$NEW" && tar -xJf "$TAR" -C "$NEW" --strip-components=1 || exit 1
 cd "$NEW"
-# 1) Folio's changes to Mozilla's files. Rejected hunks land next to the file as .rej.
+# 1) Dutil's changes to Mozilla's files. Rejected hunks land next to the file as .rej.
 patch -p1 --forward --no-backup-if-mismatch -r - < $P/folio-upstream-changes.patch > $P/rebase-$VER.log 2>&1
 rej=$(grep -c -E "FAILED|hunks? ignored" $P/rebase-$VER.log)
-# 2) Folio's own folders and new files, unchanged.
+# 2) Dutil's own folders and new files, unchanged.
 tar -xzf $P/folio-own-files.tar.gz -C "$NEW"
 cp $P/mozconfig "$NEW/mozconfig"
 echo "rebased onto $VER: $(grep -c '^patching file' $P/rebase-$VER.log) files patched, $rej problem lines (see $P/rebase-$VER.log)"

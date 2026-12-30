@@ -2,9 +2,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-// Folio sidebar: our own sidebar, the only one. Markup: #folio-sidebar in browser-box.inc.xhtml.
+// Dutil sidebar: our own sidebar, the only one. Markup: #folio-sidebar in browser-box.inc.xhtml.
 // It draws its own tab list from gBrowser; Firefox's vertical-tabs sidebar is hidden (browser-shared.css).
-// Ctrl+S (command Folio:ToggleSidebar) shows or hides it; the choice is kept in folio.sidebar.hidden.
+// Ctrl+S (command Dutil:ToggleSidebar) shows or hides it; the choice is kept in folio.sidebar.hidden.
 var FolioSidebar = {
   PREF: "folio.sidebar.hidden",
 
@@ -208,14 +208,14 @@ var FolioSidebar = {
       const status = ffMenu?.getAttribute("badge-status") || "";
       const U = { icon: "global/skin/icons/update-icon.svg" };
       const upd = status.startsWith("update-restart")
-        ? [["Restart to update Folio", () => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit | Ci.nsIAppStartup.eRestart), { ...U, accent: true }]]
+        ? [["Restart to update Dutil", () => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit | Ci.nsIAppStartup.eRestart), { ...U, accent: true }]]
         : status === "update-manual" || status === "update-available" || status === "update-unsupported"
           ? [["Update available", () => openAboutDialog(), { ...U, accent: true }]]
         : status.startsWith("update-downloading") ? [["Update downloading…", () => openAboutDialog(), U]]
         : [["Check for updates", () => openAboutDialog(), U]];
       this.showMenu(x, y, [
         ...upd,
-        ["What's new in Folio", () => this.showWhatsNew("menu"), I("info.svg")],
+        ["What's new in Dutil", () => this.showWhatsNew("menu"), I("info.svg")],
         "-",
         ["New window", () => OpenBrowserWindow(), B("window.svg")],
         ["New private window", () => OpenBrowserWindow({ private: true }), B("privateBrowsing.svg")],
@@ -235,10 +235,10 @@ var FolioSidebar = {
       ]);
     }
   },
-  // "Folio has been updated" (2026-12-14, Sammy: Zen shows what changed after every update). Shown once per new build,
+  // "Dutil has been updated" (2026-12-14, Sammy: Zen shows what changed after every update). Shown once per new build,
   // never on a first run. Newest release first; keep each list short and in users' words.
   WHATS_NEW: [
-    { build: "beta5.4", title: "0.5.4b" },  // the "Folio has been updated" card subtitle: RAISE THIS every release
+    { build: "beta5.4", title: "0.5.4b" },  // the "Dutil has been updated" card subtitle: RAISE THIS every release
     { build: "beta5.3", title: "0.5.3b" },
     { build: "beta5.1", title: "0.5.1b" },
     { build: "beta5", title: "0.5b" },
@@ -249,7 +249,7 @@ var FolioSidebar = {
     { build: "20261215", title: "A night of fixes", items: [
       "Your tab folders no longer disappear when you open a second window or a private window.",
       "The ≡ menu has an Updates section: check for updates, restart to update, and this \"What's new\" page.",
-      "Folio's own Settings are in the ≡ menu; Firefox's settings entry is gone from it.",
+      "Dutil's own Settings are in the ≡ menu; Firefox's settings entry is gone from it.",
       "The update dot uses your theme's color instead of Firefox blue.",
       "The address bar's suggestions line up under the bar again in the top bar and Island layouts.",
       "Island shows one set of window buttons instead of two.",
@@ -259,18 +259,18 @@ var FolioSidebar = {
       "The sidebar scrolls to the tab you select, even with many tabs open.",
       "Three settings links opened the wrong Firefox page; fixed.",
       "≡ > Bookmarks opens your bookmarks library (it showed an error page).",
-      "The top bar's ≡ opens Folio's menu from the keyboard too.",
+      "The top bar's ≡ opens Dutil's menu from the keyboard too.",
       "Shortcut editor: Escape cancels a \"key already used\" prompt, and your shortcuts keep working meanwhile.",
       "Searching Settings for vertical, horizontal, compact or island finds the layout picker.",
       "New: move a tab to another space, from its right-click menu or by dragging it onto a space.",
-      "Folio no longer quits at startup when \"Let Claude control Folio\" is on and another app already uses its port.",
+      "Dutil no longer quits at startup when \"Let Claude control Dutil\" is on and another app already uses its port.",
       "The sidebar width slider in Settings covers the same range as dragging the edge.",
-      "Removed the \"Open Firefox View\" address bar action (Firefox View is off in Folio).",
+      "Removed the \"Open Firefox View\" address bar action (Firefox View is off in Dutil).",
     ] },
   ],
-  // Linux (2026-12-18, two Discord users had to start Folio from its folder): the downloaded tarball has no installer, so on
-  // startup Folio puts itself in the app menu: ~/.local/share/applications/folio.desktop, pointing at wherever this copy lives.
-  // Only a file Folio wrote (X-Folio-Managed) is ever rewritten, e.g. after the folder moved; a user's own entry is left alone.
+  // Linux (2026-12-18, two Discord users had to start Dutil from its folder): the downloaded tarball has no installer, so on
+  // startup Dutil puts itself in the app menu: ~/.local/share/applications/folio.desktop, pointing at wherever this copy lives.
+  // Only a file Dutil wrote (X-Dutil-Managed) is ever rewritten, e.g. after the folder moved; a user's own entry is left alone.
   // Never from tests (Marionette/headless), so a test copy can't take over the real entry. Pref folio.linux.appEntry=false = off.
   async ensureLinuxAppEntry() {
     try {
@@ -282,19 +282,19 @@ var FolioSidebar = {
       const data = Services.env.get("XDG_DATA_HOME") || PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, ".local", "share");
       const apps = PathUtils.join(data, "applications"), file = PathUtils.join(apps, "folio.desktop");
       const q = x => '"' + x.replace(/(["`$\\])/g, "\\$1") + '"';
-      const text = ["[Desktop Entry]", "Type=Application", "Name=Folio", "GenericName=Web Browser", "Comment=Browse the web",
+      const text = ["[Desktop Entry]", "Type=Application", "Name=Dutil", "GenericName=Web Browser", "Comment=Browse the web",
         `Exec=${q(bin)} %u`, `Icon=${icon}`, "Terminal=false", "Categories=Network;WebBrowser;",
         "MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;",
-        "StartupWMClass=folio", "StartupNotify=true", "Actions=new-window;new-private-window;", "X-Folio-Managed=true", "",
+        "StartupWMClass=folio", "StartupNotify=true", "Actions=new-window;new-private-window;", "X-Dutil-Managed=true", "",
         "[Desktop Action new-window]", "Name=New Window", `Exec=${q(bin)} --new-window`, "",
         "[Desktop Action new-private-window]", "Name=New Private Window", `Exec=${q(bin)} --private-window`, ""].join("\n");
       if (await IOUtils.exists(file)) {
         const old = await IOUtils.readUTF8(file);
-        if (!old.includes("X-Folio-Managed=true") || old === text) return;   // the user's own entry, or already right
+        if (!old.includes("X-Dutil-Managed=true") || old === text) return;   // the user's own entry, or already right
       }
       await IOUtils.makeDirectory(apps, { ignoreExisting: true });
       await IOUtils.writeUTF8(file, text, { tmpPath: file + ".tmp" });
-    } catch (e) { console.warn("Folio: app menu entry not written", e); }
+    } catch (e) { console.warn("Dutil: app menu entry not written", e); }
   },
   showWhatsNew(force) {
     const prefs = Services.prefs, cur = Services.appinfo.appBuildID, seen = prefs.getStringPref("folio.whatsnew.seen", "");
@@ -304,17 +304,17 @@ var FolioSidebar = {
     }
     const notes = this.WHATS_NEW[0];
     if (!notes || document.getElementById("folio-whatsnew")) return;
-    // Never on top of another prompt (the "make Folio your default browser?" dialog dims the whole window): wait it out.
+    // Never on top of another prompt (the "make Dutil your default browser?" dialog dims the whole window): wait it out.
     const busy = () => window.gDialogBox?.isOpen || [...document.querySelectorAll(".dialogOverlay")].some(o => o.getAttribute("topmost") === "true" || (!o.hidden && o.getBoundingClientRect().width > 0 && o.querySelector("dialog,browser")));
     if (busy() && (this._wnTries = (this._wnTries || 0) + 1) < 90) { setTimeout(() => this.showWhatsNew(true), 2000); return; }
     // 2026-12-15 (Sammy: "like Zen"): a short "updated" moment with a drawn green check, then the full changelog on the
     // site opens in a new tab (every change, big and small, plus the community link). Opened from the menu: straight to it.
-    const url = "https://folio-browser.github.io/changelog#" + cur;
+    const url = "https://github.com/hamedbarzegarofficial/desktop/changelog#" + cur;
     if (force === "menu") { openTrustedLinkIn(url, "tab"); return; }
     const card = this.el("div", { id: "folio-whatsnew", class: "folio-updated", role: "status" },
       this.el("div", { class: "folio-updated-card" },
         this.el("div", { class: "folio-updated-check" }),
-        this.el("div", { class: "folio-updated-title" }, "Folio has been updated"),
+        this.el("div", { class: "folio-updated-title" }, "Dutil has been updated"),
         // "Made by one person" line removed (2026-12-16, Sammy: a popup with no links that closes itself, so it said nothing).
         this.el("div", { class: "folio-updated-sub" }, notes.title)));
     // The check is an inline SVG so its stroke can draw itself.
@@ -329,7 +329,7 @@ var FolioSidebar = {
     document.documentElement.append(card);
     setTimeout(() => finish(true), 2600);
   },
-  // The ≡ buttons Folio draws itself (sidebar / peek) copy Firefox's update badge, so the dot shows wherever the menu is.
+  // The ≡ buttons Dutil draws itself (sidebar / peek) copy Firefox's update badge, so the dot shows wherever the menu is.
   mirrorUpdateBadge() {
     const src = document.getElementById("PanelUI-menu-button");
     if (!src) return;
@@ -365,7 +365,7 @@ var FolioSidebar = {
     if (typeof gBrowser == "undefined" || !gBrowser.tabContainer) return;
     // Removed a moment later: a tab that is still opening can't be removed yet.
     // Armed ONLY while a placeholder exists. Arming it on every call made it re-arm itself forever
-    // (20 wakeups a second at idle: the main cause of Folio's idle CPU; fixed 2026-11-24).
+    // (20 wakeups a second at idle: the main cause of Dutil's idle CPU; fixed 2026-11-24).
     const hasPlaceholder = gBrowser.tabs.some(t => t.folioPlaceholder);
     if (hasPlaceholder && !this._phTimer && this.liveTabs(this.currentSpaceId()).length) {
       this._phTimer = setTimeout(() => {
@@ -384,7 +384,7 @@ var FolioSidebar = {
   },
   buildEmptyState() {
     // In the tab box, over the page card: inside <tabpanels> it was never painted (tabpanels only draws its
-    // selected panel). No instruction line (Folio's rule: no guide text in the UI).
+    // selected panel). No instruction line (Dutil's rule: no guide text in the UI).
     const panels = document.getElementById("tabbrowser-tabbox");
     if (!panels || document.getElementById("folio-empty")) return;
     const box = this.el("div", { id: "folio-empty", class: "folio-empty" },
@@ -609,7 +609,7 @@ var FolioSidebar = {
     // Loading: a spinner takes the favicon's place (Firefox's own tab throbber lives in the hidden tab strip).
     const spinner = document.createXULElement("box");
     spinner.className = "folio-side-tab-spinner";
-    // Sound: a speaker shows while the tab plays audio (click = mute/unmute); a play icon when Folio held back
+    // Sound: a speaker shows while the tab plays audio (click = mute/unmute); a play icon when Dutil held back
     // autoplay (click = let it play). Hidden otherwise.
     const audio = document.createXULElement("toolbarbutton");
     audio.className = "folio-side-tab-audio";
@@ -674,7 +674,7 @@ var FolioSidebar = {
     } else icon.removeAttribute("src");
     icon.toggleAttribute("default-favicon", !favicon && icon.hasAttribute("src"));
 
-    // Folio's own F (new tab page) is drawn in the accent color instead of white.
+    // Dutil's own F (new tab page) is drawn in the accent color instead of white.
     if (/folio-mark\.svg$/.test(favicon)) icon.setAttribute("folio-mark", ""); else icon.removeAttribute("folio-mark");
     const title = row.querySelector(".folio-side-tab-title");
     const label = this.tabName(tab) || tab.label || "New Tab";
@@ -729,7 +729,7 @@ var FolioSidebar = {
     tab.folioSpace = id;
     try { SessionStore.setCustomTabValue(tab, "folioSpace", id); } catch (e) {}
   },
-  // Move a tab to another space (2026-12-15, hunter A: Zen has it, Folio didn't). It leaves its folder; if it was the tab you
+  // Move a tab to another space (2026-12-15, hunter A: Zen has it, Dutil didn't). It leaves its folder; if it was the tab you
   // were on, you go with it.
   moveTabToSpace(tab, id) {
     const space = this.spaces().find(s => s.id === id);
@@ -791,7 +791,7 @@ var FolioSidebar = {
   // Hidden tabs (other spaces) can't be selected, so the selected tab is always one of this space's.
   applySpaces() {
     if (typeof gBrowser == "undefined" || !gBrowser.tabContainer) return;
-    if (document.documentElement.hasAttribute("folio-little")) return; // Little Folio's cards belong to no space
+    if (document.documentElement.hasAttribute("folio-little")) return; // Little Dutil's cards belong to no space
     // Opening a tab fires events that come back here before the selection has moved: never re-enter.
     if (this._applying || this._switching) return;
     this._applying = true;
@@ -983,7 +983,7 @@ var FolioSidebar = {
   // They move only when you hover them or when something happens (a download starts). Without the module, the old static icons stay.
   setupIcons() {
     let mod;
-    try { mod = ChromeUtils.importESModule("chrome://browser/content/folio-settings/folio-icons.mjs"); } catch (e) { console.warn("Folio icons:", e); return; }
+    try { mod = ChromeUtils.importESModule("chrome://browser/content/folio-settings/folio-icons.mjs"); } catch (e) { console.warn("Dutil icons:", e); return; }
     this._makeIcon = (name, opts) => { try { return mod.makeIcon(document, name, opts); } catch (e) { return null; } };
     const names = { gear: "settings", download: "download", clock: "clock" };
     for (const b of document.querySelectorAll(".folio-side-button[data-folio-icon]")) {
@@ -998,7 +998,7 @@ var FolioSidebar = {
         try {
           const { Downloads } = ChromeUtils.importESModule("resource://gre/modules/Downloads.sys.mjs");
           Downloads.getList(Downloads.ALL) // ALL is a key string, not 0 (getList(0) returned nothing: the arrow never played)
-            .then((list) => FolioSidebar.watchDownloads(list, b, svg)).catch((e) => console.warn("Folio downloads:", e));
+            .then((list) => FolioSidebar.watchDownloads(list, b, svg)).catch((e) => console.warn("Dutil downloads:", e));
 
         } catch (e) { /* no downloads module: hover still works */ }
       }
@@ -1394,7 +1394,7 @@ var FolioSidebar = {
         made.push(path);
         draft.wallpaper = path;
         paint();
-      } catch (e) { console.warn("Folio: wallpaper could not be read", e); }
+      } catch (e) { console.warn("Dutil: wallpaper could not be read", e); }
     } }, "New wallpaper…");
     const kids = [this.el("div", { class: "folio-look-label" }, "Wallpaper"), preview, this.el("div", { class: "folio-look-actions" }, newBtn, removeBtn)];
     if (others.length) {
@@ -1733,7 +1733,7 @@ var FolioSidebar = {
 
   // Tab Islands (2026-11-27, Sammy: "let's do it"; Settings > Tab Management, folio.tabs.islands).
   // A link opened in a new tab joins the page it came from in a folder named after that site: the page's folder if it
-  // has one, or a new one with both. It is a normal Folio folder: rename it, collapse it, delete it.
+  // has one, or a new one with both. It is a normal Dutil folder: rename it, collapse it, delete it.
   islandFor(tab) {
     if (!Services.prefs.getBoolPref("folio.tabs.islands", false)) return;
     const op = tab.openerTab;
@@ -1853,7 +1853,7 @@ var FolioSidebar = {
     const ess = this.isEssentialHost(this.hostOf(url));
     const inFolder = !!this.tabFolder(tab) && this.folders().some(f => f.id === this.tabFolder(tab));
     const items = [];
-    // The basics Firefox's tab menu had (Folio's menu replaced it).
+    // The basics Firefox's tab menu had (Dutil's menu replaced it).
     items.push(["Reload", () => gBrowser.reloadTab(tab)]);
     items.push(["Duplicate", () => { gBrowser.selectedTab = gBrowser.duplicateTab(tab); }]);
     if (/^https?:/.test(url)) items.push(["Copy link", () => {
@@ -1942,7 +1942,7 @@ var FolioSidebar = {
     const others = list.filter(s => s.id !== id);
     const gone = list.find(s => s.id === id);
     if (this.currentSpaceId() === id) this.switchSpace(others[0].id);
-    // The space goes FIRST, then its tabs close through Firefox's own removeTab (2026-12-15, hunter A): Folio's removeTab
+    // The space goes FIRST, then its tabs close through Firefox's own removeTab (2026-12-15, hunter A): Dutil's removeTab
     // keeps a space's last tab alive ("your only tab stays open"), which left one hidden ghost tab per deleted space.
     this.setSpaces(others);
     for (const t of gBrowser.tabs.filter(t => !t.closing && this.tabSpace(t) === id)) {
@@ -2110,7 +2110,7 @@ var FolioSidebar = {
     if (this._flipWas) { FolioRowMotion.after(list, this._flipWas, this._flyFrom); this._flipWas = null; this._flyFrom = null; }
     for (const tab of tabs) this.updateRow(this.rowFor(tab), tab);
   },
-  // Engines Folio adds by policy (policies.json) get no icon from Firefox: Brave, the No AI variants, Mojeek, Kagi, and
+  // Engines Dutil adds by policy (policies.json) get no icon from Firefox: Brave, the No AI variants, Mojeek, Kagi, and
   // Startpage/Ecosia/Qwant where Firefox doesn't ship them for the region. Each gets the icon the welcome tour ships.
   ENGINE_ICONS: {
     "Brave Search": "chrome://browser/content/folio-welcome/brave.png",
@@ -2186,9 +2186,9 @@ var FolioSidebar = {
             r.readAsDataURL(blob);
           });
           await engine._setIcon(dataUrl);
-        } catch (e) { console.warn("Folio: icon not set for " + engine.name + ":", e); }
+        } catch (e) { console.warn("Dutil: icon not set for " + engine.name + ":", e); }
       }
-    } catch (e) { console.warn("Folio: engine icons not set:", e); }
+    } catch (e) { console.warn("Dutil: engine icons not set:", e); }
     refresh();
     setTimeout(refresh, 1500);
   },
@@ -2201,9 +2201,9 @@ var FolioSidebar = {
       return;
     }
     const set = document.getElementById("mainCommandSet") || document.documentElement;
-    if (!document.getElementById("Folio:ToggleSidebar")) {
+    if (!document.getElementById("Dutil:ToggleSidebar")) {
       const cmd = document.createXULElement("command");
-      cmd.id = "Folio:ToggleSidebar";
+      cmd.id = "Dutil:ToggleSidebar";
       cmd.addEventListener("command", () => FolioSidebar.toggle());
       set.append(cmd);
     }
@@ -2215,17 +2215,17 @@ var FolioSidebar = {
       c.addEventListener("command", fn);
       set.append(c);
     };
-    mkCmd("Folio:SpaceNext", () => FolioSidebar.switchSpaceBy(1));
-    mkCmd("Folio:SpacePrev", () => FolioSidebar.switchSpaceBy(-1));
-    for (let n = 1; n <= 10; n++) mkCmd("Folio:Space" + n, () => FolioSidebar.switchSpaceNumber(n));
-    mkCmd("Folio:NewSpace", () => FolioSidebar.openSpaceCreation());
+    mkCmd("Dutil:SpaceNext", () => FolioSidebar.switchSpaceBy(1));
+    mkCmd("Dutil:SpacePrev", () => FolioSidebar.switchSpaceBy(-1));
+    for (let n = 1; n <= 10; n++) mkCmd("Dutil:Space" + n, () => FolioSidebar.switchSpaceNumber(n));
+    mkCmd("Dutil:NewSpace", () => FolioSidebar.openSpaceCreation());
     // Current space from the keyboard (2026-12-16): rename, icon, color, delete (second press within 3 s confirms).
     const curSpace = () => FolioSidebar.spaces().find(x => x.id === FolioSidebar.currentSpaceId());
     const curBtn = () => document.querySelector(`.folio-space[folio-space-id="${FolioSidebar.currentSpaceId()}"]`) || document.getElementById("folio-spaces");
-    mkCmd("Folio:RenameSpace", () => FolioSidebar.startRename());
-    mkCmd("Folio:SpaceIcon", () => { const s = curSpace(); if (s) FolioSidebar.spaceIconPicker(s, curBtn()); });
-    mkCmd("Folio:SpaceColor", () => { const s = curSpace(), r = curBtn()?.getBoundingClientRect(); if (s && r) FolioSidebar.colorPopover(s, r.left, r.top); });
-    mkCmd("Folio:DeleteSpace", () => {
+    mkCmd("Dutil:RenameSpace", () => FolioSidebar.startRename());
+    mkCmd("Dutil:SpaceIcon", () => { const s = curSpace(); if (s) FolioSidebar.spaceIconPicker(s, curBtn()); });
+    mkCmd("Dutil:SpaceColor", () => { const s = curSpace(), r = curBtn()?.getBoundingClientRect(); if (s && r) FolioSidebar.colorPopover(s, r.left, r.top); });
+    mkCmd("Dutil:DeleteSpace", () => {
       const s = curSpace(); if (!s) return;
       if (FolioSidebar.spaces().length <= 1) { window.FolioToast?.show("You can't delete your only space."); return; }
       const now = Date.now();
@@ -2239,7 +2239,7 @@ var FolioSidebar = {
       } catch (e) {}
       window.FolioToast?.show(["Press ", { key: k }, ` again to delete "${s.name}" and its tabs`], { timeout: 3000 });
     });
-    mkCmd("Folio:CommandBar", () => window.FolioCommand?.open());
+    mkCmd("Dutil:CommandBar", () => window.FolioCommand?.open());
     // Publish the current colors (wallpaper palette or space color) for the settings page; one debounced watcher.
     const publishUi = () => {
       const r = document.documentElement;
@@ -2259,7 +2259,7 @@ var FolioSidebar = {
     // The sidebar key is "reserved": the browser handles it first, so it never waits for a busy web page to answer
     // (that wait was the pause you felt) and no site can swallow it. Kept true even if the key is changed later.
     const keepReserved = () => {
-      for (const k of document.querySelectorAll('key[command="Folio:ToggleSidebar"], key[id^="key_folio"]')) {
+      for (const k of document.querySelectorAll('key[command="Dutil:ToggleSidebar"], key[id^="key_folio"]')) {
         if (k.getAttribute("reserved") !== "true") k.setAttribute("reserved", "true");
       }
     };
@@ -2270,13 +2270,13 @@ var FolioSidebar = {
     });
     // Bottom buttons. Inline oncommand attributes don't run in browser chrome (CSP blocks them),
     // so the handlers are attached here, by id.
-    // Settings opens a small menu above the button: Folio's own settings, or Firefox's.
-    // The gear opens Folio's settings, straight away (2026-11-27, Sammy: "no Firefox"). Every click opens a new
+    // Settings opens a small menu above the button: Dutil's own settings, or Firefox's.
+    // The gear opens Dutil's settings, straight away (2026-11-27, Sammy: "no Firefox"). Every click opens a new
     // settings tab: reusing an existing one selected a tab in another space, which the sidebar doesn't show (2026-11-27).
     document.getElementById("folio-side-settings")?.addEventListener("command", () => {
       openTrustedLinkIn("about:folio", "tab");
     });
-    // The ≡ button: Folio's own menu with icons (Zen's second bottom icon). Firefox's full menu stays one click away.
+    // The ≡ button: Dutil's own menu with icons (Zen's second bottom icon). Firefox's full menu stays one click away.
     const ffMenu = document.getElementById("PanelUI-menu-button");
     ffMenu?.addEventListener("mousedown", (e) => {
       if (e.button !== 0 || e.altKey) return;
@@ -2310,7 +2310,7 @@ var FolioSidebar = {
       if (this.sidebarShowsViews()) { this.toggleView("downloads"); return; }
       this.downloadsPopup(e.currentTarget);
     });
-    // Downloads is a real toolbar widget (Sammy, 2026-11-28: "every UI can be moved"): drag it anywhere, Folio keeps
+    // Downloads is a real toolbar widget (Sammy, 2026-11-28: "every UI can be moved"): drag it anywhere, Dutil keeps
     // the spot (browser.uiCustomization.state). Its default place is right after the Sound button.
     try {
       const { CustomizableUI } = ChromeUtils.importESModule("moz-src:///browser/components/customizableui/CustomizableUI.sys.mjs");
@@ -2328,7 +2328,7 @@ var FolioSidebar = {
           },
         });
       }
-      // Folio's own top-row buttons go FIRST in the saved layout, before any extension button (2026-11-28): extension
+      // Dutil's own top-row buttons go FIRST in the saved layout, before any extension button (2026-11-28): extension
       // buttons are built late, and Firefox's toolbar builder lost the Sound button placed after them (and after the
       // Extensions button, which lives in the address bar). On-screen order is CSS, so this never changes the look.
       // Runs once per window after startup; nothing moves while the toolbar builds or when the user pins.
@@ -2355,7 +2355,7 @@ var FolioSidebar = {
           for (const wid of now.slice(u + 1)) {
             if (wid !== "unified-extensions-button") CustomizableUI.moveWidgetWithinArea(wid, CustomizableUI.getPlacementOfWidget("urlbar-container").position);
           }
-        } catch (e) { console.warn("Folio toolbar order:", e); }
+        } catch (e) { console.warn("Dutil toolbar order:", e); }
       }, 0);
       // PINNED extensions are built even later (when each extension starts) and were lost the same way: any extension
       // button placed in the toolbar but missing on screen is re-added at its place. Checked as extensions finish loading.
@@ -2372,14 +2372,14 @@ var FolioSidebar = {
           // At most 2 pinned (Sammy, 2026-11-28): extra ones go back to the Extensions panel, still one click away.
           const pins = CustomizableUI.getWidgetIdsInArea(CustomizableUI.AREA_NAVBAR).filter(w => /-browser-action$/.test(w));
           for (const wid of pins.slice(2)) CustomizableUI.addWidgetToArea(wid, "unified-extensions-area");
-        } catch (e) { console.warn("Folio pinned extensions:", e); }
+        } catch (e) { console.warn("Dutil pinned extensions:", e); }
       };
       for (const ms of [3000, 8000, 15000]) setTimeout(healPins, ms);
       if (!CustomizableUI.getPlacementOfWidget(ID)) {
         const snd = CustomizableUI.getPlacementOfWidget("sidebar-button");
         CustomizableUI.addWidgetToArea(ID, CustomizableUI.AREA_NAVBAR, snd ? snd.position + 1 : 0);
       }
-    } catch (e) { console.warn("Folio downloads widget:", e); }
+    } catch (e) { console.warn("Dutil downloads widget:", e); }
     document.getElementById("folio-side-history")?.addEventListener("command", () => this.toggleView("history"));
     this._rowTabs = new WeakMap();
     this._rows = new Map();
@@ -2466,7 +2466,7 @@ var FolioSidebar = {
     gBrowser.tabContainer.addEventListener("TabClose", () => setTimeout(() => FolioSidebar.renderTabs(), 300));
     // Typing a URL while no tabs are open loads it into the hidden placeholder. When it leaves
     // about:blank it turns into a normal tab: it gets a row and the empty state goes away.
-    // The address bar's zoom badge ("100%", Reset zoom level) never shows on Folio's new tab: CSS hides it while
+    // The address bar's zoom badge ("100%", Reset zoom level) never shows on Dutil's new tab: CSS hides it while
     // the root carries folio-on-newtab.
     const syncNewtab = () => {
       const spec = gBrowser.selectedBrowser?.currentURI?.spec || "";
@@ -2479,7 +2479,7 @@ var FolioSidebar = {
         if (!webProgress.isTopLevel) return;
         if (browser === gBrowser.selectedBrowser) syncNewtab();
         // Firefox's own new tab / home (restored tabs, old links) is replaced by ours. In a private window
-        // Firefox's private start page too: Folio's new tab shows a "Private" badge there, so every tab of
+        // Firefox's private start page too: Dutil's new tab shows a "Private" badge there, so every tab of
         // the window looks the same.
         if (/^about:(newtab|home)([?#]|$)/.test(location.spec) ||
             (/^about:privatebrowsing([?#]|$)/.test(location.spec) && PrivateBrowsingUtils.isWindowPrivate(window))) {
@@ -2489,7 +2489,7 @@ var FolioSidebar = {
               triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
               loadFlags: Ci.nsIWebNavigation.LOAD_FLAGS_REPLACE_HISTORY,
             });
-          } catch (e) { console.warn("Folio new tab redirect:", e); }
+          } catch (e) { console.warn("Dutil new tab redirect:", e); }
           return;
         }
         const tab = gBrowser.getTabForBrowser(browser);
@@ -2520,7 +2520,7 @@ var FolioSidebar = {
     window.FolioZoom?.ensureDefault();
     // (site theming is native now: FolioPages.sys.mjs starts from folio-window.js; the old FolioSkins bridge is gone)
     // Built-in ad blocker (native, in Firefox's network layer; off unless folio.blocker.enabled). Once per app.
-    try { ChromeUtils.importESModule("resource:///modules/FolioBlocker.sys.mjs").FolioBlocker.init(); } catch (e) { console.warn("Folio blocker:", e); }
+    try { ChromeUtils.importESModule("resource:///modules/FolioBlocker.sys.mjs").FolioBlocker.init(); } catch (e) { console.warn("Dutil blocker:", e); }
     watchPref("folio.sidebar.width", () => FolioSidebar.apply());
     watchPref("folio.sidebar.icons", () => { FolioSidebar.apply(); window.dispatchEvent(new Event("resize")); });
     watchPref("folio.sidebar.right", () => requestAnimationFrame(() => window.dispatchEvent(new Event("resize"))));
@@ -2537,7 +2537,7 @@ var FolioSidebar = {
     this.applyAccent();
     this.mirrorUpdateBadge();
     if (!window.opener) this.ensureLinuxAppEntry();
-    if (!window.opener) ChromeUtils.importESModule("resource:///modules/FolioSync.sys.mjs").FolioSync.init(); // Folio Sync (2026-12-18): starts once, idempotent
+    if (!window.opener) ChromeUtils.importESModule("resource:///modules/FolioSync.sys.mjs").FolioSync.init(); // Dutil Sync (2026-12-18): starts once, idempotent
     // Only the first window shows the "updated" card, a moment after startup so it doesn't fight the session restore.
     // Waits for the session restore (drawing earlier lost the card while the window was still being rebuilt).
     const wn = { observe: () => { Services.obs.removeObserver(wn, "sessionstore-windows-restored");
@@ -2571,11 +2571,11 @@ var FolioSidebar = {
     this.ensureBraveIcon();
     // Brave Search as the starting default (2026-12-13). It used to be policies.json "Default", which the search
     // service treats as the app default and which raced the welcome tour on first start: on Windows the tour's
-    // pick was lost and searches still went to Brave. Now Folio sets Brave ONCE for a brand-new profile, as a normal
+    // pick was lost and searches still went to Brave. Now Dutil sets Brave ONCE for a brand-new profile, as a normal
     // choice, and never again. Profiles that got Brave from the old policy are left alone (their choice is stored).
     this.ensureStartEngine();
     // Firefox's own close paths (Ctrl+W, the File menu, tabs closed by removeTab) would close the window
-    // when the last real tab goes. Route that case through the placeholder, so Folio stays open with its
+    // when the last real tab goes. Route that case through the placeholder, so Dutil stays open with its
     // Essentials and the empty state, whatever the close came from.
     const origClose = BrowserCommands.closeTabOrWindow;
     BrowserCommands.closeTabOrWindow = function (event) {
@@ -2631,7 +2631,7 @@ FolioSidebar.svgEl = function (tag, attrs = {}) {
 };
 
 // History / Downloads replace the tab list in the sidebar. Opening slides the view in from the right; closing slides it
-// back out and eases the tab list in from the left (Folio's space-switch motion). Switching History <-> Downloads
+// back out and eases the tab list in from the left (Dutil's space-switch motion). Switching History <-> Downloads
 // swaps straight across with the same slide-in. Anything else that closes a view (Create a Space) stays instant.
 FolioSidebar._viewMotion = function (node, frames, ms, easing) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
@@ -2647,7 +2647,7 @@ FolioSidebar.sidebarShowsViews = function () {
   return !!r && r.width >= 150 && sb.checkVisibility?.() !== false;
 };
 
-// Folio's own Downloads view (list, speed graph, Pause/Resume, Show in folder) in a popup under `button`, for when the
+// Dutil's own Downloads view (list, speed graph, Pause/Resume, Show in folder) in a popup under `button`, for when the
 // sidebar is hidden or collapsed (2026-12-02, Sammy: "folio should use its own download but as a popup").
 FolioSidebar.downloadsPopup = function (button) {
   let panel = document.getElementById("folio-downloads-popup");
@@ -2655,7 +2655,7 @@ FolioSidebar.downloadsPopup = function (button) {
   if (!panel) {
     panel = document.createXULElement("panel");
     panel.id = "folio-downloads-popup";
-    panel.setAttribute("type", "arrow"); // like Folio's other popups (icon picker): a real popup surface
+    panel.setAttribute("type", "arrow"); // like Dutil's other popups (icon picker): a real popup surface
     panel.setAttribute("noautofocus", "true");
     const body = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
     body.id = "folio-downloads-popup-view";
@@ -2674,7 +2674,7 @@ FolioSidebar.downloadsPopup = function (button) {
   const body = panel.firstElementChild;
   body.replaceChildren(this.el("div", { class: "folio-view-empty" }, "Loading…"));
   this.buildDownloads(body).catch(err => {
-    console.error("Folio downloads:", err);
+    console.error("Dutil downloads:", err);
     body.replaceChildren(this.el("div", { class: "folio-view-empty" }, "Could not load downloads."));
   });
   button?.setAttribute("open", "true");
@@ -2696,7 +2696,7 @@ FolioSidebar.toggleView = function (kind) {
   }
   const build = kind === "history" ? this.buildHistory(view) : kind === "archive" ? this.buildArchive(view) : this.buildDownloads(view);
   build.catch(err => {
-    console.error("Folio " + kind + ":", err);
+    console.error("Dutil " + kind + ":", err);
     view.replaceChildren(this.el("div", { class: "folio-view-empty" }, "Could not load this list."));
   });
 };
@@ -2854,7 +2854,7 @@ FolioSidebar.dlControls = function (d, list, redraw) {
     const p = document.createElementNS(ns, "path"); p.setAttribute("d", path); p.setAttribute("fill", "currentColor"); v.append(p); return v; };
   const btn = (title, path, run, extra = "") => this.el("button", { class: "folio-dl-icon" + extra, title, onclick: async (e) => {
     e.stopPropagation();
-    try { await run(); } catch (err) { console.warn("Folio downloads:", err); }
+    try { await run(); } catch (err) { console.warn("Dutil downloads:", err); }
     redraw();
   } }, icon(path));
   const PAUSE = "M4 3h3v10H4zM9 3h3v10H9z", PLAY = "M5 3l8 5-8 5z", X = "M4.2 3 8 6.8 11.8 3 13 4.2 9.2 8 13 11.8 11.8 13 8 9.2 4.2 13 3 11.8 6.8 8 3 4.2z";
@@ -3014,7 +3014,7 @@ FolioSidebar.buildDownloads = async function (view) {
   };
 
   await tick();
-  this.timer = setInterval(() => { tick().catch(err => console.error("Folio downloads:", err)); }, 500);
+  this.timer = setInterval(() => { tick().catch(err => console.error("Dutil downloads:", err)); }, 500);
 };
 
 // Vivaldi-style speed graph: grid, smooth line, filled area, in the accent colors.
@@ -3289,7 +3289,7 @@ var FolioTabDrag = {
     // Alt held when dropping: a COPY of the tab goes there, the original stays (Zen's Alt+drag).
     if (ev?.altKey) {
       try { tab = gBrowser.duplicateTab(d.tab, false); S.setTabSpace(tab, S.tabSpace(d.tab)); window.FolioToast?.show("Tab duplicated"); }
-      catch (e) { console.warn("Folio duplicate:", e); tab = d.tab; }
+      catch (e) { console.warn("Dutil duplicate:", e); tab = d.tab; }
     }
     this.finish(into?.kind === "split" || !!tab.splitview);
     if (tab !== d.tab) S._flyFrom = new Map([[tab, S._flyFrom.get(d.tab)]]);
@@ -3306,7 +3306,7 @@ var FolioTabDrag = {
         gBrowser.moveTabAfter(tab, target);
         if (f && S.folders().some(x => x.id === f)) S.moveToFolder(tab, f); else S.newFolderFrom(target, tab);
       } else this.commit(tab, prev, next, fid);
-    } catch (e) { console.warn("Folio tab drag:", e); }
+    } catch (e) { console.warn("Dutil tab drag:", e); }
     S._layoutSig = null;
     S.renderTabs();
   },
@@ -3376,10 +3376,10 @@ var FolioRowMotion = {
   },
 };
 
-/* Folio split view controls (2026-11-27, Sammy: "real controls to split, unsplit, toggle other split modes, all as key
+/* Dutil split view controls (2026-11-27, Sammy: "real controls to split, unsplit, toggle other split modes, all as key
    shortcuts and menu when right clicking the tab", plus drag and drop: drag a tab from the sidebar onto the page and
    drop it left / right / above / below the page, move a pane by its grip, or drag it back to the sidebar).
-   Built on Firefox's own split view (gBrowser.addTabSplitView): Folio only decides which tabs, in which order, in which
+   Built on Firefox's own split view (gBrowser.addTabSplitView): Dutil only decides which tabs, in which order, in which
    layout (folio.split.layout: columns | rows | grid). Up to 4 tabs. */
 var FolioSplit = {
   MAX: 4,
@@ -3418,7 +3418,7 @@ var FolioSplit = {
         const anchor = first && first.isConnected ? first : null;
         gBrowser.addTabSplitView(list, { trigger: "folio", insertBefore: anchor });
         gBrowser.selectedTab = focus;
-      } catch (e) { console.warn("Folio split:", e); }
+      } catch (e) { console.warn("Dutil split:", e); }
       this.refresh();
       done();
     };
@@ -3662,7 +3662,7 @@ var FolioSplit = {
   // Run `change` (it may take a few frames) and glide every pane from its old place to its new one. One at a time.
   // `rebuild`: the split is taken apart and put together again (3 or 4 panes): pictures of the panes cover that moment.
   tween(change, rebuild = false) {
-    const run = () => this._tween(change, rebuild).catch(e => console.warn("Folio split:", e));
+    const run = () => this._tween(change, rebuild).catch(e => console.warn("Dutil split:", e));
     return this._queue = (this._queue || Promise.resolve()).then(run);
   },
   async _tween(change, rebuild) {
@@ -3997,7 +3997,7 @@ var FolioSplit = {
   },
 
   init() {
-    // Like FolioSidebar.init: wait for the tab browser. (Throwing here stopped every Folio script loaded after this
+    // Like FolioSidebar.init: wait for the tab browser. (Throwing here stopped every Dutil script loaded after this
     // file, 2026-11-27: global-scripts.js loads them in a chain.)
     if (typeof gBrowser == "undefined" || !gBrowser?.tabContainer) { setTimeout(() => this.init(), 100); return; }
     const mk = (id, fn) => {
@@ -4007,14 +4007,14 @@ var FolioSplit = {
       c.addEventListener("command", fn);
       (document.getElementById("mainCommandSet") || document.documentElement).append(c);
     };
-    mk("Folio:SplitLayout", () => this.cycleLayout());
-    mk("Folio:SplitRotate", () => this.rotate());
-    mk("Folio:SplitFocusNext", () => this.focusNext(1));
-    mk("Folio:SplitClose", () => this.unsplit());
+    mk("Dutil:SplitLayout", () => this.cycleLayout());
+    mk("Dutil:SplitRotate", () => this.rotate());
+    mk("Dutil:SplitFocusNext", () => this.focusNext(1));
+    mk("Dutil:SplitClose", () => this.unsplit());
     const r = () => this.refresh();
     gBrowser.tabContainer.addEventListener("TabClose", (e) => this.onClose(e.target));
     gBrowser.tabContainer.addEventListener("TabSelect", () => { if (this._pick) this.closePicker(); });
-    // Firefox's "open a tab beside this one" page (its own purple gradient) is replaced by Folio's picker.
+    // Firefox's "open a tab beside this one" page (its own purple gradient) is replaced by Dutil's picker.
     if (window.BrowserCommands) BrowserCommands.addTabSplitView = () => this.openPicker();
     if (window.BrowserCommands) BrowserCommands.separateTabSplitView = () => this.unsplit();
     for (const ev of ["TabSelect", "TabSplitViewActivate", "SplitViewCreated", "TabClose", "TabMove"]) gBrowser.tabContainer.addEventListener(ev, r);
@@ -4042,7 +4042,7 @@ var FolioSplit = {
 FolioSidebar.init();
 try { FolioSplit.init(); } catch (e) { console.error("FolioSplit:", e); }
 
-/* ---- Folio command bar (2026-12-15, Sammy said yes: Arc's command bar is what Arc users miss most) ----
+/* ---- Dutil command bar (2026-12-15, Sammy said yes: Arc's command bar is what Arc users miss most) ----
    Ctrl+K (rebindable: key_folioCommandBar). One box: actions, open tabs in every space, spaces, "move this tab to …",
    and at the bottom "search / go to" whatever was typed. Arrow keys + Enter, Escape closes. No guide text. */
 window.FolioCommand = {
@@ -4087,7 +4087,7 @@ window.FolioCommand = {
       A("Zoom in", () => FullZoom.enlarge(), "bigger"), A("Zoom out", () => FullZoom.reduce(), "smaller"), A("Reset zoom", () => FullZoom.reset()),
       A("Layout: Vertical", layout("vertical"), "sidebar"), A("Layout: Horizontal", layout("horizontal"), "top bar"),
       A("Layout: Compact", layout("compact"), "hide sidebar"), A("Layout: Island", layout("island"), "pill floating"),
-      A("Show or hide the sidebar", () => cmd("Folio:ToggleSidebar")),
+      A("Show or hide the sidebar", () => cmd("Dutil:ToggleSidebar")),
       A(P.getBoolPref("folio.seethrough", false) ? "Turn off see-through" : "Turn on see-through", () => P.setBoolPref("folio.seethrough", !P.getBoolPref("folio.seethrough", false)), "glass transparent blur"),
       A("Settings", () => openTrustedLinkIn("about:folio", "tab"), "preferences options"),
       A("Downloads", () => S.toggleView("downloads")), A("History", () => S.toggleView("history")),
@@ -4098,7 +4098,7 @@ window.FolioCommand = {
       A("Add-ons and themes", () => BrowserAddonUI.openAddonsMgr(), "extensions"),
       A("Print", () => PrintUtils.startPrintWindow(G.selectedBrowser.browsingContext)),
       A("Check for updates", () => openAboutDialog(), "update version"),
-      A("What's new in Folio", () => S.showWhatsNew("menu"), "changelog release notes"),
+      A("What's new in Dutil", () => S.showWhatsNew("menu"), "changelog release notes"),
     ];
     const spaces = S.spaces();
     const items = [
@@ -4145,7 +4145,7 @@ window.FolioCommand = {
       }));
     };
     const mark = () => [...list.children].forEach((r, i) => r.classList.toggle("sel", i === sel));
-    const pick = (i) => { const it = shown[i]; this.close(); if (it) try { it.run(); } catch (e) { console.error("Folio command bar:", e); } };
+    const pick = (i) => { const it = shown[i]; this.close(); if (it) try { it.run(); } catch (e) { console.error("Dutil command bar:", e); } };
     input.addEventListener("input", () => { sel = 0; draw(); });
     input.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % Math.max(1, shown.length); mark(); list.children[sel]?.scrollIntoView({ block: "nearest" }); }
@@ -4220,10 +4220,10 @@ FolioSidebar.buildArchive = async function (view) {
   view.replaceChildren(this.viewHeader("Archived tabs"), seg, box);
 };
 {
-  const t = setInterval(() => FolioArchive.sweep().catch(e => console.error("Folio archive:", e)), 600000);
+  const t = setInterval(() => FolioArchive.sweep().catch(e => console.error("Dutil archive:", e)), 600000);
   setTimeout(() => FolioArchive.sweep().catch(() => {}), 60000);
   window.addEventListener("unload", () => clearInterval(t), { once: true });
 }
 
 
-/* (Your own CSS for Folio itself was removed on 2026-12-16: Sammy changed his mind, do not add it.) */
+/* (Your own CSS for Dutil itself was removed on 2026-12-16: Sammy changed his mind, do not add it.) */

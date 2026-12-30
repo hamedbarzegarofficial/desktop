@@ -12,7 +12,7 @@
  
    const ContentClassifierFeature& Feature() const { return mFeature; }
  
-+  // Folio: cosmetic filtering (newline-joined lists). Callers hold the
++  // Dutil: cosmetic filtering (newline-joined lists). Callers hold the
 +  // service lock, which serializes every engine call.
 +  nsresult CosmeticResources(const nsACString& aUrl, nsACString& aHide,
 +                             nsACString& aExceptions, nsACString& aScript,
@@ -29,7 +29,7 @@
 +    aScript.Assign(script);
 +    return NS_OK;
 +  }
-+  // Folio: scriptlet resources (Brave adblock-resources JSON) from a file.
++  // Dutil: scriptlet resources (Brave adblock-resources JSON) from a file.
 +  // Only while the engine is being built (not yet shared).
 +  nsresult UseResourcesFile(const nsACString& aPath) {
 +    if (!mEngine) {

@@ -4,7 +4,7 @@
        // nested link elements.
        event.preventMultipleActions();
  
-+      // Folio Glance (2026-11-25): Alt+click on a link previews it in a floating card instead of navigating.
++      // Dutil Glance (2026-11-25): Alt+click on a link previews it in a floating card instead of navigating.
 +      if (
 +        event.button == 0 &&
 +        event.altKey &&
@@ -19,7 +19,7 @@
 +        json.screenY = event.screenY;
 +      }
 +
-+      // Little Folio: Ctrl+Alt+click opens the link in the small window (folio-little.js)
++      // Little Dutil: Ctrl+Alt+click opens the link in the small window (folio-little.js)
 +      if (event.button == 0 && event.altKey && (event.ctrlKey || event.metaKey) && !event.shiftKey) {
 +        event.preventDefault();
 +        json.folioLittle = true;

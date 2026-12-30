@@ -8,9 +8,9 @@
 
 # BrandFullNameInternal is used for some registry and file system values
 # instead of BrandFullName and typically should not be modified.
-!define BrandFullNameInternal "Folio"
-!define BrandFullName         "Folio"
-!define CompanyName           "Folio"
+!define BrandFullNameInternal "Dutil"
+!define BrandFullName         "Dutil"
+!define CompanyName           "Dutil"
 !define URLInfoAbout          "https://www.mozilla.org"
 !define HelpLink              "https://support.mozilla.org"
 

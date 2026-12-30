@@ -4,7 +4,7 @@
        // nested link elements.
        event.preventMultipleActions();
  
-+      // Folio Glance (2026-11-25): Alt+click on a link previews it in a floating card instead of navigating.
++      // Dutil Glance (2026-11-25): Alt+click on a link previews it in a floating card instead of navigating.
 +      if (
 +        event.button == 0 &&
 +        event.altKey &&
@@ -19,7 +19,7 @@
 +        json.screenY = event.screenY;
 +      }
 +
-+      // Little Folio: Ctrl+Alt+click opens the link in the small window (folio-little.js)
++      // Little Dutil: Ctrl+Alt+click opens the link in the small window (folio-little.js)
 +      if (event.button == 0 && event.altKey && (event.ctrlKey || event.metaKey) && !event.shiftKey) {
 +        event.preventDefault();
 +        json.folioLittle = true;
@@ -43,7 +43,7 @@
 +      return;
 +    }
 +
-+    // Folio Glance: Alt+click previews the link in a floating card (folio-glance.js).
++    // Dutil Glance: Alt+click previews the link in a floating card (folio-glance.js).
 +    if (data.folioGlance && window.FolioGlance) {
 +      window.FolioGlance.open(data.href, {
 +        triggeringPrincipal: data.triggeringPrincipal,
@@ -63,9 +63,9 @@
  TEST_DIRS += ["tests/gtest", "tests/lib"]
  LDFLAGS = ["-SUBSYSTEM:WINDOWS", "-ENTRY:wmainCRTStartup"]
  USE_STATIC_MSVCRT = True
-+# Folio (2026-12-18): no Control Flow Guard for this STATIC-CRT program. Cross-built (clang-cl + lld + xwin CRT), the static
++# Dutil (2026-12-18): no Control Flow Guard for this STATIC-CRT program. Cross-built (clang-cl + lld + xwin CRT), the static
 +# CRT's startup table holds functions missing from the CFG table, so Windows kills it at start (0xC0000409,
-+# FAST_FAIL_GUARD_ICALL_CHECK_FAILURE): every Windows update failed and Folio would not start after one.
++# FAST_FAIL_GUARD_ICALL_CHECK_FAILURE): every Windows update failed and Dutil would not start after one.
 +LDFLAGS += ["-guard:no"]
  Program("desktop-launcher")
  DisableStlWrapping()
@@ -82,7 +82,7 @@
 +]
 +
 +
-+# Folio: no add-ons are bundled. Proton VPN removed 2026-12-02 (Sammy: annoying, opened on every start);
++# Dutil: no add-ons are bundled. Proton VPN removed 2026-12-02 (Sammy: annoying, opened on every start);
 +# uBlock Origin replaced by FolioBlocker.sys.mjs on 2026-11-27.
 --- a/browser/app/profile/firefox.js
 +++ b/browser/app/profile/firefox.js
@@ -91,8 +91,8 @@
  pref("browser.shell.displayKitImageBehindSetDefaultBrowserButton", "off");
  
 -pref("browser.shell.customIcon.enabled", true);
-+// Folio (2026-12-14): off. The picker offers Firefox logos (Retro 2004/2017, Pride...) that a Windows user reported as a bug;
-+// Folio has no icon variants yet.
++// Dutil (2026-12-14): off. The picker offers Firefox logos (Retro 2004/2017, Pride...) that a Windows user reported as a bug;
++// Dutil has no icon variants yet.
 +pref("browser.shell.customIcon.enabled", false);
  
  // After a failed UserChoice attempt, show the OS "Open with" picker via the
@@ -113,7 +113,7 @@
  pref("services.sync.prefs.sync.dom.security.https_only_mode_pbm", true);
  pref("services.sync.prefs.sync.extensions.update.enabled", true);
 -pref("services.sync.prefs.sync.extensions.activeThemeID", true);
-+pref("services.sync.prefs.sync.extensions.activeThemeID", false); // Folio has no Firefox themes
++pref("services.sync.prefs.sync.extensions.activeThemeID", false); // Dutil has no Firefox themes
  pref("services.sync.prefs.sync.general.autoScroll", true);
  // general.autoScroll has a different default on Linux vs elsewhere.
  pref("services.sync.prefs.sync-seen.general.autoScroll", false);
@@ -122,8 +122,8 @@
  
  // Turn on interaction measurements
 -pref("browser.places.interactions.enabled", true);
-+// Folio (2026-12-16): off. It puts an interaction tracker in every page (view time, typing, scrolling into the history DB)
-+// that no Folio feature reads; bench: -4 MB over 8 tabs.
++// Dutil (2026-12-16): off. It puts an interaction tracker in every page (view time, typing, scrolling into the history DB)
++// that no Dutil feature reads; bench: -4 MB over 8 tabs.
 +pref("browser.places.interactions.enabled", false);
  
  // If the user has seen the Firefox View feature tour this value reflects
@@ -154,14 +154,14 @@
 +pref("browser.vpn_promo.enabled", false);                       // VERIFY: VPN promo
 +pref("browser.relay.enabled", false);                           // VERIFY: Relay promo
 +
-+// First run opens the Folio welcome tour (built-in page with browser privileges).
++// First run opens the Dutil welcome tour (built-in page with browser privileges).
 +pref("startup.homepage_welcome_url", "chrome://browser/content/folio-welcome/index.html");
 +pref("browser.aboutwelcome.enabled", false);
 +
 +// No "Firefox Privacy Notice" tab on first run.
 +pref("datareporting.policy.firstRunURL", "");
 +
-+// ---- Folio: nothing goes to Mozilla (Sync, add-on installs and security blocklists kept for now) ----
++// ---- Dutil: nothing goes to Mozilla (Sync, add-on installs and security blocklists kept for now) ----
 +pref("datareporting.policy.dataSubmissionEnabled", false);   // the "sends data to Mozilla" bar
 +pref("datareporting.usage.uploadEnabled", false);
 +pref("toolkit.telemetry.server", "data:,");
@@ -207,7 +207,7 @@
 +pref("browser.places.speculativeConnect.enabled", false);
 +pref("browser.urlbar.speculativeConnect.enabled", false);
 +
-+// ---- Folio: Arc-style window ----
++// ---- Dutil: Arc-style window ----
 +pref("sidebar.revamp", true);
 +pref("sidebar.verticalTabs", true);
 +pref("sidebar.visibility", "always-show");
@@ -215,7 +215,7 @@
 +pref("browser.tabs.inTitlebar", 1);
 +pref("browser.newtabpage.activity-stream.default.sites", "");  // no Wikipedia/Reddit/Add-ons presets
 +
-+// ---- Folio: the new tab starts minimal: logo + search only. Everything else is off until turned on. ----
++// ---- Dutil: the new tab starts minimal: logo + search only. Everything else is off until turned on. ----
 +pref("browser.newtabpage.activity-stream.showSearch", true);
 +pref("browser.newtabpage.activity-stream.logowordmark.alwaysVisible", true);
 +pref("browser.newtabpage.activity-stream.feeds.topsites", false);
@@ -231,15 +231,15 @@
 +pref("folio.urlbar.float.newtab", true); // with floating on: Ctrl+T floats the bar over this page, Enter opens a new tab
 +pref("folio.hide.sidebartools", true);
 +pref("browser.download.useDownloadDir", false);  // ask where to save files by default
-+pref("browser.newtab.url", "about:folio-newtab");  // Folio's own new tab page
++pref("browser.newtab.url", "about:folio-newtab");  // Dutil's own new tab page
 +pref("folio.hide.alltabs", true);  // "Search and manage tabs" button: hidden, not deleted (Settings > Toolbar > Tab list)
 +pref("folio.toolbar.sidebar", true);
 +pref("folio.sidebar.width", 240);  // Sammy's width (2026-12-11, was 260)
 +
-+// Folio: address bar / new tab search suggestions come from the engine the user picked; allow a slow connection (default 500 ms drops them).
++// Dutil: address bar / new tab search suggestions come from the engine the user picked; allow a slow connection (default 500 ms drops them).
 +pref("browser.search.suggest.timeout", 3000);
 +
-+// Folio: See-through window (Zen-style). ON by default with Sammy's tuned look (2026-11-28: "every user sees it perfect
++// Dutil: See-through window (Zen-style). ON by default with Sammy's tuned look (2026-11-28: "every user sees it perfect
 +// immediately"). folio-seethrough.js turns it off by itself where the OS cannot blur behind the window (Windows with
 +// "Transparency effects" off, or older than Windows 11), so nobody gets a broken half-transparent window.
 +// Windows starts solid (2026-12-14, measured on a real Windows 11 runner): Windows' acrylic glass is LIGHT on a light
@@ -258,7 +258,7 @@
 +pref("folio.seethrough.accent", true); // tint with the space color
 +pref("folio.seethrough.material", "acrylic");  // Windows only: acrylic (true blur) or mica
 +
-+// Folio memory (measured with debugtools/mem_profile.py and mem_browse.py on the same pages):
++// Dutil memory (measured with debugtools/mem_profile.py and mem_browse.py on the same pages):
 +//   one spare content process instead of three: -21 MB at idle
 +//   Back/Forward cache of 3 pages instead of "auto" (8 on 16 GB) + 64 MB memory cache: after browsing 10 heavy pages in 3 tabs,
 +//   890 MB -> about 770 MB (2 pages measured 744, 4 pages 792). Settings > Performance has a slider for it.
@@ -270,7 +270,7 @@
 +pref("browser.sessionstore.interval", 30000);           // save the session every 30 s, not 15 (less disk and CPU)
 +pref("image.mem.surfacecache.max_size_kb", 524288);     // cap decoded-image cache at 512 MB
 +
-+// ---- Folio: privacy and security hardening (2026-11-21, from a measured network audit, debugtools/net_audit.py) ----
++// ---- Dutil: privacy and security hardening (2026-11-21, from a measured network audit, debugtools/net_audit.py) ----
 +// Found by the audit: an EMPTY search request to the search engine at startup (trending suggestions) and the engine's
 +// icon fetched from its CDN. Both gone below / in policies.json.
 +pref("browser.urlbar.suggest.trending", false);
@@ -305,13 +305,13 @@
 +// ...so Firefox's settings must not nag about it ("Dangerous and deceptive content is not blocked", 2026-11-27).
 +pref("browser.preferences.config_warning.warningSafeBrowsing.dismissed", true);
 +pref("browser.search.update", false);                               // engines come from policies.json, not from Mozilla
-+pref("extensions.systemAddon.update.enabled", false);               // Folio has no system add-ons to update
++pref("extensions.systemAddon.update.enabled", false);               // Dutil has no system add-ons to update
 +pref("extensions.getAddons.cache.enabled", false);                  // would send your add-on ids to Mozilla for details
 +pref("browser.urlbar.merino.endpointURL", "");
 +// "Security updates" (Settings > Privacy and security): certificate revocation, add-on blocklist, tracker lists, from Mozilla.
-+// Folio downloads the lists and sends nothing about you but your IP address. Read by services/settings/Utils.sys.mjs and RemoteSettingsClient.
++// Dutil downloads the lists and sends nothing about you but your IP address. Read by services/settings/Utils.sys.mjs and RemoteSettingsClient.
 +pref("folio.safety.updates", true);
-+// Folio updates (Settings > Privacy and security): once a day, folio-browser.github.io/update/release/<system>/update.xml.
++// Dutil updates (Settings > Privacy and security): once a day, folio-browser.github.io/update/release/<system>/update.xml.
 +// Off = no automatic checks (toolkit/mozapps/update/UpdateService.sys.mjs, getUpdateURL).
 +pref("folio.updates.check", true);
 +// Typing sounds (Settings > Look and Feel), off by default: folio-typing.js + FolioTyping actor.
@@ -330,11 +330,11 @@
 +// Wallpaper glass (Settings > Look and Feel, wallpaper mode only): tint strength % of the computed readability tint, blur px.
 +pref("folio.wallpaper.tint", 90);
 +pref("folio.wallpaper.blur", 36);
-+// "Let Claude control Folio" (Settings > Privacy and security > AI assistants), off by default. On = at the next start
++// "Let Claude control Dutil" (Settings > Privacy and security > AI assistants), off by default. On = at the next start
 +// Marionette (port 2828) + WebDriver BiDi (port 9222) run on this computer only, for Mozilla's firefox-mcp
 +// (Claude Code / Claude Desktop). remote/components/{Marionette,RemoteAgent}.sys.mjs read it.
 +pref("folio.ai.control", false);
-+// Claude in Folio (2026-12-18): Folio's own MCP server (browser/modules/FolioClaude.sys.mjs), loopback + token, switched
++// Claude in Dutil (2026-12-18): Dutil's own MCP server (browser/modules/FolioClaude.sys.mjs), loopback + token, switched
 +// in Settings > AI assistants. folio.ai.control (old switch) is migrated to it. folio.ai.marionette = the old
 +// Marionette/BiDi path for experts (shows the striped robot); not in the UI.
 +pref("folio.ai.claude", false);
@@ -347,44 +347,44 @@
 +// Never apply Firefox's automation "recommended" test prefs to a real session (they change browser behaviour).
 +pref("remote.prefs.recommended", false);
 +
-+// Folio: hibernation (tabs nobody looks at are put to sleep) and the memory card on tab hover.
++// Dutil: hibernation (tabs nobody looks at are put to sleep) and the memory card on tab hover.
 +pref("folio.hibernate.enabled", true);
 +pref("folio.hibernate.minutes", 30);
 +// Tabs of a space you left sleep after this many minutes (0 = never); entering a space again before that reloads nothing.
 +pref("folio.hibernate.spaces.minutes", 10);
-+// Separate logins per space use Firefox's containers; their own menus stay hidden (Folio has its own UI for it).
++// Separate logins per space use Firefox's containers; their own menus stay hidden (Dutil has its own UI for it).
 +pref("privacy.userContext.enabled", true);
 +pref("privacy.userContext.ui.enabled", false);
 +pref("folio.tabtip.enabled", true);
 +
-+// Folio: performance limits (Settings > Performance). 0 = off.
++// Dutil: performance limits (Settings > Performance). 0 = off.
 +pref("folio.limit.memoryMB", 0);
 +pref("folio.limit.cpuPercent", 0);
 +pref("folio.limit.lowPriority", false);
 +
-+// Folio: fingerprint protection (Brave-style "farbling" where Firefox has it). Standard mode keeps its name because
++// Dutil: fingerprint protection (Brave-style "farbling" where Firefox has it). Standard mode keeps its name because
 +// the Standard category expects the DEFAULT value of this pref, so the default itself is turned on.
 +pref("privacy.fingerprintingProtection", true);
 +pref("privacy.fingerprintingProtection.pbmode", true);
 +
-+// Folio: always bring the last session back. Open the previous windows and tabs on every start, and after a
++// Dutil: always bring the last session back. Open the previous windows and tabs on every start, and after a
 +// crash restore them automatically instead of showing the "Sorry. We're having trouble" page (-1 = never show it).
 +pref("browser.startup.page", 3);
 +pref("browser.sessionstore.max_resumed_crashes", -1);
 +
-+// ---- Folio: declutter (night shift 2026-11-24). Menus show only what a person uses; nothing that phones a third party by itself. ----
++// ---- Dutil: declutter (night shift 2026-11-24). Menus show only what a person uses; nothing that phones a third party by itself. ----
 +pref("browser.ml.chat.menu", false);                 // "Ask an AI Chatbot" in the right-click menu
 +pref("browser.ml.chat.page", false);
 +pref("browser.ml.chat.sidebar", false);           // no AI chatbot sidebar (Sammy 2026-12-04)
-+pref("browser.ml.linkPreview.enabled", false);    // Firefox hold-a-link AI card; Folio has its own Alt+click peek (Sammy 2026-12-04)
++pref("browser.ml.linkPreview.enabled", false);    // Firefox hold-a-link AI card; Dutil has its own Alt+click peek (Sammy 2026-12-04)
 +pref("browser.ml.chat.shortcuts", false);            // chatbot bubble on text selection
 +pref("browser.mini-window.enabled", false);          // "Move Section to Mini Window" (beta)
 +pref("ui.new-webcompat-reporter.enabled", false);    // "Report Broken Site" sends reports to Mozilla
-+pref("browser.tabs.tabmanager.enabled", false);      // the "List all tabs" arrow: Folio has its own tab list
++pref("browser.tabs.tabmanager.enabled", false);      // the "List all tabs" arrow: Dutil has its own tab list
 +pref("identity.fxaccounts.toolbar.appMenuSignInPromo.dismissed", true); // app menu: plain "Sign in" row instead of the fox "Sync your data everywhere" ad
 +pref("signon.firefoxRelay.feature", "");                  // Firefox Relay email masks (a Mozilla service): "" = not offered, not shown
 +
-+// ---- Folio: scrolling (2026-11-24, Sammy: "Zen's smooth scrolling felt really damn smooth") ----
++// ---- Dutil: scrolling (2026-11-24, Sammy: "Zen's smooth scrolling felt really damn smooth") ----
 +// Zen's exact values, read from Zen 1.24's own defaults (zen.js in its omni.ja): spring-physics smooth scrolling.
 +pref("general.smoothScroll", true);
 +pref("general.smoothScroll.msdPhysics.enabled", true);
@@ -407,16 +407,16 @@
 +pref("folio.newtab.cards", "{}");
 +pref("folio.sidebar.icons", false);  // icons-only sidebar (drag its edge narrow, or Settings > Look and Feel > Sidebar)
 +
-+// ---- Folio: memory (2026-11-24, measured: 8 tabs on 4 sites, night/memload.sh) ----
++// ---- Dutil: memory (2026-11-24, measured: 8 tabs on 4 sites, night/memload.sh) ----
 +// Tabs of the SAME site share one process (Firefox allows up to 4 per site). Sites stay isolated from each other
 +// (Fission untouched). Measured: 938 -> 864 MB, 15 -> 11 processes with 2 tabs per site; more tabs per site save more.
 +pref("dom.ipc.processCount.webIsolated", 1);
 +pref("folio.trim.idleSeconds", 90);  // idle trim: give memory back after this long without input (0 = off)
-+// No spare content process waiting in the background (measured -21 MB idle). Folio's fork server starts a new one in milliseconds.
++// No spare content process waiting in the background (measured -21 MB idle). Dutil's fork server starts a new one in milliseconds.
 +pref("dom.ipc.processPrelaunch.enabled", false);
 +pref("dom.ipc.processPrelaunch.fission.number", 0);
 +
-+// Folio's built-in ad blocker (FolioBlocker.sys.mjs, 2026-11-24): uBlock's default lists fed to Firefox's own
++// Dutil's built-in ad blocker (FolioBlocker.sys.mjs, 2026-11-24): uBlock's default lists fed to Firefox's own
 +// native filter engine (content classifier). Off until it also hides ad boxes and handles YouTube (uBlock covers those).
 +pref("folio.blocker.enabled", true);   // on by default since 2026-11-27 (replaces the bundled uBlock)
 +pref("folio.blocker.updateDays", 4);
@@ -445,9 +445,9 @@
 +
 +
 +
-+// Folio (2026-12-02, RAM/CPU + privacy): Firefox's in-product message feeds (feature recommendations, promo message
++// Dutil (2026-12-02, RAM/CPU + privacy): Firefox's in-product message feeds (feature recommendations, promo message
 +// groups, Nimbus messaging experiments) fetched Mozilla remote-settings collections every hour and kept their message
-+// sets in the main process. Folio shows none of these Firefox messages. Local onboarding provider untouched.
++// sets in the main process. Dutil shows none of these Firefox messages. Local onboarding provider untouched.
 +pref("browser.newtabpage.activity-stream.asrouter.providers.message-groups", "{\"id\":\"message-groups\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"message-groups\",\"updateCycleInMs\":3600000}");
 +pref("browser.newtabpage.activity-stream.asrouter.providers.cfr", "{\"id\":\"cfr\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"cfr\",\"updateCycleInMs\":3600000}");
 +pref("browser.newtabpage.activity-stream.asrouter.providers.messaging-experiments", "{\"id\":\"messaging-experiments\",\"enabled\":false,\"type\":\"remote-experiments\",\"updateCycleInMs\":3600000}");
@@ -455,7 +455,7 @@
 +pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
 +pref("browser.contentblocking.cfr-milestone.enabled", false);
 +
-+// Folio: Sammy's look as the default for everyone (2026-12-11, read from his real profile ~/.local/share/folio/profile):
++// Dutil: Sammy's look as the default for everyone (2026-12-11, read from his real profile ~/.local/share/folio/profile):
 +// always dark (Settings > Look and Feel can still pick Light or System), page edge to edge with no gaps and no outline.
 +pref("layout.css.prefers-color-scheme.content-override", 0);
 +pref("browser.theme.toolbar-theme", 0);
@@ -467,7 +467,7 @@
        img.classList.toggle(this.EMPTY_STATE_ILLUSTRATION_CLASS, !onboarding);
      }
  
-+    // Folio: with none installed the panel only says so. No picture, no recommendations.
++    // Dutil: with none installed the panel only says so. No picture, no recommendations.
 +    emptyStateBox.querySelector("description").hidden = onboarding;
 +    emptyStateBox.querySelector("img").hidden = onboarding;
      emptyStateBox.hidden = hidden;
@@ -479,7 +479,7 @@
  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
  
  <hbox flex="1" id="browser">
-+  <!-- Folio sidebar: our own, the only sidebar. Logic in folio-settings/content/folio-sidebar.js -->
++  <!-- Dutil sidebar: our own, the only sidebar. Logic in folio-settings/content/folio-sidebar.js -->
 +  <vbox id="folio-sidebar" class="chromeclass-extrachrome">
 +    <vbox id="folio-sidebar-body" flex="1">
 +      <!-- Spaces sit under the Essentials and above the tabs (the Essentials grid is prepended to this list). -->
@@ -510,7 +510,7 @@
 -    this.quickRestart = this.quickRestart.bind(this);
 -    this.addRestartShortcut();
 -  },
-+  // Folio: off. Folio is built without MOZILLA_OFFICIAL, so this shipped to everyone: Ctrl+Alt+R (Folio's "rotate split")
++  // Dutil: off. Dutil is built without MOZILLA_OFFICIAL, so this shipped to everyone: Ctrl+Alt+R (Dutil's "rotate split")
 +  // restarted the whole browser, and File had "Restart (Developer)" (2026-12-20).
 +  init() {},
  
@@ -523,7 +523,7 @@
          window.document.documentElement.id = "taskbartab-" + taskbarTabId;
        }
 +      if (extraOptions.hasKey("folio-little")) {
-+        // Little Folio: its size is its own, never the big window's remembered one
++        // Little Dutil: its size is its own, never the big window's remembered one
 +        document.documentElement.setAttribute("folio-little", "true");
 +        document.documentElement.removeAttribute("persist");
 +        document.documentElement.setAttribute("sizemode", "normal");
@@ -540,7 +540,7 @@
  
  if (AppConstants.platform != "macosx") {
 -  var gEditUIVisible = true;
-+  // Folio: start false. With true, the address bar's initial select() ran the full edit-command
++  // Dutil: start false. With true, the address bar's initial select() ran the full edit-command
 +  // update, including a Wayland clipboard query (~60 ms at startup). updateEditUIVisibility() in
 +  // _delayedStartup sets the real value and updates the commands if edit buttons are shown.
 +  var gEditUIVisible = false;
@@ -553,7 +553,7 @@
  
  var gSafeBrowsing = {
    setReportPhishingMenu() {
-+    // Folio: Google Safe Browsing is off (no API key, it only pinged Google), so there is nothing to report to.
++    // Dutil: Google Safe Browsing is off (no API key, it only pinged Google), so there is nothing to report to.
 +    if (!Services.prefs.getBoolPref("browser.safebrowsing.phishing.enabled", false)) {
 +      document.getElementById("menu_HelpPopup_reportPhishingtoolmenu").hidden = true;
 +      document.getElementById("menu_HelpPopup_reportPhishingErrortoolmenu").hidden = true;
@@ -569,42 +569,42 @@
      <key id="key_openAddons" data-l10n-id="addons-shortcut-2" command="Tools:Addons" modifiers="accel,shift"/>
      <key id="openFileKb" data-l10n-id="file-open-shortcut" command="Browser:OpenFile"  modifiers="accel"/>
      <key id="key_savePage" data-l10n-id="save-page-shortcut" command="Browser:SavePage" modifiers="accel"/>
-+    <!-- Folio: Ctrl+Alt+S shows or hides our sidebar (Zen uses the same key) (same key as Zen). -->
-+    <key id="key_folioToggleSidebar" key="s" modifiers="accel,alt" command="Folio:ToggleSidebar" reserved="true"/>
-+    <!-- Folio spaces, like Zen: Alt+1..0 go to space 1..10, Ctrl+Alt+Right / Left = next / previous space -->
-+    <key id="key_folioSpaceNext" keycode="VK_RIGHT" modifiers="accel,alt" command="Folio:SpaceNext" reserved="true"/>
-+    <key id="key_folioSpacePrev" keycode="VK_LEFT" modifiers="accel,alt" command="Folio:SpacePrev" reserved="true"/>
-+    <key id="key_folioSpace1" key="1" modifiers="alt" command="Folio:Space1" reserved="true"/>
-+    <key id="key_folioSpace2" key="2" modifiers="alt" command="Folio:Space2" reserved="true"/>
-+    <key id="key_folioSpace3" key="3" modifiers="alt" command="Folio:Space3" reserved="true"/>
-+    <key id="key_folioSpace4" key="4" modifiers="alt" command="Folio:Space4" reserved="true"/>
-+    <key id="key_folioSpace5" key="5" modifiers="alt" command="Folio:Space5" reserved="true"/>
-+    <key id="key_folioSpace6" key="6" modifiers="alt" command="Folio:Space6" reserved="true"/>
-+    <key id="key_folioSpace7" key="7" modifiers="alt" command="Folio:Space7" reserved="true"/>
-+    <key id="key_folioSpace8" key="8" modifiers="alt" command="Folio:Space8" reserved="true"/>
-+    <key id="key_folioSpace9" key="9" modifiers="alt" command="Folio:Space9" reserved="true"/>
-+    <key id="key_folioSpace10" key="0" modifiers="alt" command="Folio:Space10" reserved="true"/>
-+    <key id="key_folioNewSpace" key="n" modifiers="accel,alt" command="Folio:NewSpace" reserved="true"/>
++    <!-- Dutil: Ctrl+Alt+S shows or hides our sidebar (Zen uses the same key) (same key as Zen). -->
++    <key id="key_folioToggleSidebar" key="s" modifiers="accel,alt" command="Dutil:ToggleSidebar" reserved="true"/>
++    <!-- Dutil spaces, like Zen: Alt+1..0 go to space 1..10, Ctrl+Alt+Right / Left = next / previous space -->
++    <key id="key_folioSpaceNext" keycode="VK_RIGHT" modifiers="accel,alt" command="Dutil:SpaceNext" reserved="true"/>
++    <key id="key_folioSpacePrev" keycode="VK_LEFT" modifiers="accel,alt" command="Dutil:SpacePrev" reserved="true"/>
++    <key id="key_folioSpace1" key="1" modifiers="alt" command="Dutil:Space1" reserved="true"/>
++    <key id="key_folioSpace2" key="2" modifiers="alt" command="Dutil:Space2" reserved="true"/>
++    <key id="key_folioSpace3" key="3" modifiers="alt" command="Dutil:Space3" reserved="true"/>
++    <key id="key_folioSpace4" key="4" modifiers="alt" command="Dutil:Space4" reserved="true"/>
++    <key id="key_folioSpace5" key="5" modifiers="alt" command="Dutil:Space5" reserved="true"/>
++    <key id="key_folioSpace6" key="6" modifiers="alt" command="Dutil:Space6" reserved="true"/>
++    <key id="key_folioSpace7" key="7" modifiers="alt" command="Dutil:Space7" reserved="true"/>
++    <key id="key_folioSpace8" key="8" modifiers="alt" command="Dutil:Space8" reserved="true"/>
++    <key id="key_folioSpace9" key="9" modifiers="alt" command="Dutil:Space9" reserved="true"/>
++    <key id="key_folioSpace10" key="0" modifiers="alt" command="Dutil:Space10" reserved="true"/>
++    <key id="key_folioNewSpace" key="n" modifiers="accel,alt" command="Dutil:NewSpace" reserved="true"/>
 +    <!-- 2026-12-16 (Sammy): manage the current space from the keyboard. Delete asks for a second press within 3 s. -->
-+    <key id="key_folioRenameSpace" key="r" modifiers="accel,alt" command="Folio:RenameSpace" reserved="true"/>
-+    <key id="key_folioSpaceIcon" key="i" modifiers="accel,alt" command="Folio:SpaceIcon" reserved="true"/>
-+    <key id="key_folioSpaceColor" key="c" modifiers="accel,alt" command="Folio:SpaceColor" reserved="true"/>
-+    <key id="key_folioDeleteSpace" key="d" modifiers="accel,alt,shift" command="Folio:DeleteSpace" reserved="true"/>
-+    <!-- Folio command bar (Arc's command bar), 2026-12-15. Ctrl+K: Firefox's own Ctrl+K (separate search box) has no default in Folio. -->
-+    <key id="key_folioCommandBar" key="K" modifiers="accel" command="Folio:CommandBar" reserved="true"/>
-+    <!-- Folio, from Zen: copy the page link (Ctrl+Shift+C), as Markdown (Ctrl+Alt+Shift+C), close all unpinned tabs, pin a tab, history -->
-+    <key id="key_folioCopyURL" key="C" modifiers="accel,shift" command="Folio:CopyURL" reserved="true"/>
-+    <key id="key_folioCopyURLMarkdown" key="C" modifiers="accel,alt,shift" command="Folio:CopyURLMarkdown" reserved="true"/>
-+    <key id="key_folioCloseUnpinned" key="K" modifiers="accel,shift" command="Folio:CloseUnpinned" reserved="true"/>
-+    <key id="key_folioTogglePin" key="D" modifiers="accel,shift" command="Folio:TogglePin" reserved="true"/>
-+    <key id="key_folioHistory" key="L" modifiers="alt,shift" command="Folio:ToggleHistory" reserved="true"/>
-+    <!-- Folio split view (FolioSplit in folio-sidebar.js), 2026-11-27. Ctrl+Alt+V / Ctrl+Alt+U (split / close) are Firefox's. -->
-+    <!-- Little Folio (folio-little.js): off in normal windows, and a page that uses the key itself gets it first. -->
-+    <key id="key_folioLittleKeep" keycode="VK_RETURN" modifiers="accel" command="Folio:LittleKeep"/>
-+    <key id="key_folioLittleLater" keycode="VK_RETURN" modifiers="accel,shift" command="Folio:LittleLater"/>
-+    <key id="key_folioSplitLayout" key="G" modifiers="accel,alt" command="Folio:SplitLayout" reserved="true"/>
-+    <key id="key_folioSplitRotate" key="R" modifiers="accel,alt" command="Folio:SplitRotate" reserved="true"/>
-+    <key id="key_folioSplitFocusNext" key="." modifiers="accel,alt" command="Folio:SplitFocusNext" reserved="true"/>
++    <key id="key_folioRenameSpace" key="r" modifiers="accel,alt" command="Dutil:RenameSpace" reserved="true"/>
++    <key id="key_folioSpaceIcon" key="i" modifiers="accel,alt" command="Dutil:SpaceIcon" reserved="true"/>
++    <key id="key_folioSpaceColor" key="c" modifiers="accel,alt" command="Dutil:SpaceColor" reserved="true"/>
++    <key id="key_folioDeleteSpace" key="d" modifiers="accel,alt,shift" command="Dutil:DeleteSpace" reserved="true"/>
++    <!-- Dutil command bar (Arc's command bar), 2026-12-15. Ctrl+K: Firefox's own Ctrl+K (separate search box) has no default in Dutil. -->
++    <key id="key_folioCommandBar" key="K" modifiers="accel" command="Dutil:CommandBar" reserved="true"/>
++    <!-- Dutil, from Zen: copy the page link (Ctrl+Shift+C), as Markdown (Ctrl+Alt+Shift+C), close all unpinned tabs, pin a tab, history -->
++    <key id="key_folioCopyURL" key="C" modifiers="accel,shift" command="Dutil:CopyURL" reserved="true"/>
++    <key id="key_folioCopyURLMarkdown" key="C" modifiers="accel,alt,shift" command="Dutil:CopyURLMarkdown" reserved="true"/>
++    <key id="key_folioCloseUnpinned" key="K" modifiers="accel,shift" command="Dutil:CloseUnpinned" reserved="true"/>
++    <key id="key_folioTogglePin" key="D" modifiers="accel,shift" command="Dutil:TogglePin" reserved="true"/>
++    <key id="key_folioHistory" key="L" modifiers="alt,shift" command="Dutil:ToggleHistory" reserved="true"/>
++    <!-- Dutil split view (FolioSplit in folio-sidebar.js), 2026-11-27. Ctrl+Alt+V / Ctrl+Alt+U (split / close) are Firefox's. -->
++    <!-- Little Dutil (folio-little.js): off in normal windows, and a page that uses the key itself gets it first. -->
++    <key id="key_folioLittleKeep" keycode="VK_RETURN" modifiers="accel" command="Dutil:LittleKeep"/>
++    <key id="key_folioLittleLater" keycode="VK_RETURN" modifiers="accel,shift" command="Dutil:LittleLater"/>
++    <key id="key_folioSplitLayout" key="G" modifiers="accel,alt" command="Dutil:SplitLayout" reserved="true"/>
++    <key id="key_folioSplitRotate" key="R" modifiers="accel,alt" command="Dutil:SplitRotate" reserved="true"/>
++    <key id="key_folioSplitFocusNext" key="." modifiers="accel,alt" command="Dutil:SplitFocusNext" reserved="true"/>
      <key id="printKb" data-l10n-id="print-shortcut" command="cmd_print"  modifiers="accel"/>
      <key id="key_close" data-l10n-id="close-shortcut" command="cmd_close" modifiers="accel" reserved="true"/>
      <key id="key_closeWindow" data-l10n-id="close-shortcut" command="cmd_closeWindow" modifiers="accel,shift" reserved="true"/>
@@ -626,7 +626,7 @@
    },
  
    shouldHideSendContextMenuItems(enabled) {
-+    // Folio: "Send to device" only for people signed in to Sync. Signed out it was a Mozilla account upsell.
++    // Dutil: "Send to device" only for people signed in to Sync. Signed out it was a Mozilla account upsell.
 +    if (UIState.get().status != UIState.STATUS_SIGNED_IN) {
 +      return true;
 +    }
@@ -641,9 +641,9 @@
    Services.scriptloader.loadSubScript("chrome://global/content/editMenuOverlay.js", this);
    Services.scriptloader.loadSubScript("chrome://browser/content/utilityOverlay.js", this);
    Services.scriptloader.loadSubScript("chrome://browser/content/browser-sets.js", this);
-+  // Folio: drag toolbar buttons anytime.
++  // Dutil: drag toolbar buttons anytime.
 +  Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-drag.js", this);
-+  // Folio: our own sidebar (icons, tabs, Ctrl+S toggle).
++  // Dutil: our own sidebar (icons, tabs, Ctrl+S toggle).
 +  Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-sidebar.js", this);
 +  // (folio-sidebar.js was split into these on 2026-11-26; same order as their old place in the file.)
 +  Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-theme.js", this);
@@ -660,11 +660,11 @@
 +  Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-actions.js", this);
 +  Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-containers.js", this);
 +  Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-keys.js", this);
-+  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-glance.js", this); } catch (e) { console.error("Folio: folio-glance.js", e); }
-+  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-routing.js", this); } catch (e) { console.error("Folio: folio-routing.js", e); }
-+  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-little.js", this); } catch (e) { console.error("Folio: folio-little.js", e); }
-+  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-zen.js", this); } catch (e) { console.error("Folio: folio-zen.js", e); }
-+  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-share.js", this); } catch (e) { console.error("Folio: folio-share.js", e); }
++  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-glance.js", this); } catch (e) { console.error("Dutil: folio-glance.js", e); }
++  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-routing.js", this); } catch (e) { console.error("Dutil: folio-routing.js", e); }
++  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-little.js", this); } catch (e) { console.error("Dutil: folio-little.js", e); }
++  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-zen.js", this); } catch (e) { console.error("Dutil: folio-zen.js", e); }
++  try { Services.scriptloader.loadSubScript("chrome://browser/content/folio-settings/folio-share.js", this); } catch (e) { console.error("Dutil: folio-share.js", e); }
    if (AppConstants.platform == "macosx") {
      Services.scriptloader.loadSubScript("chrome://global/content/macWindowMenu.js", this);
    }
@@ -674,7 +674,7 @@
      var shouldShow =
        this.onSaveableLink || isMailtoInternal || this.onPlainTextLink;
      var isWindowPrivate = lazy.PrivateBrowsingUtils.isWindowPrivate(window);
-+    // Folio: containers are an internal detail of "Separate logins" spaces; their menus stay hidden with the UI pref.
++    // Dutil: containers are an internal detail of "Separate logins" spaces; their menus stay hidden with the UI pref.
      let showContainers =
        Services.prefs.getBoolPref("privacy.userContext.enabled") &&
 +      Services.prefs.getBoolPref("privacy.userContext.ui.enabled", false) &&
@@ -686,7 +686,7 @@
  
      // Send media URL (but not for canvas, since it's a big data: URL)
 -    this.showItem("context-sendimage", this.onImage || showBGImage);
-+    // Folio: "Email Image…" removed (it only opened a mail client with the image's link).
++    // Dutil: "Email Image…" removed (it only opened a mail client with the image's link).
 +    this.showItem("context-sendimage", false);
 +
  
@@ -698,8 +698,8 @@
  }
  
  function buildHelpMenu() {
-+  // Folio: no "Share ideas" (Mozilla Connect) or "Switching to a new device" (Mozilla promo) in the Help menu.
-+  // Report Broken Site and Report Deceptive Site send to Mozilla / Google Safe Browsing, which Folio has off.
++  // Dutil: no "Share ideas" (Mozilla Connect) or "Switching to a new device" (Mozilla promo) in the Help menu.
++  // Report Broken Site and Report Deceptive Site send to Mozilla / Google Safe Browsing, which Dutil has off.
 +  for (let id of ["feedbackPage", "helpSwitchDevice", "menu_referralsPage", "help_reportBrokenSite",
 +                  "menu_HelpPopup_reportPhishingtoolmenu", "menu_HelpPopup_reportPhishingErrortoolmenu"]) {
 +    let item = document.getElementById(id);
@@ -741,9 +741,9 @@
      {"policies", "chrome://browser/content/policies/aboutPolicies.html",
       nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},
 +    {"folio-newtab", "chrome://browser/content/folio-settings/folio-newtab.html",
-+     nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},  // Folio new tab
++     nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},  // Dutil new tab
 +    {"folio", "chrome://browser/content/folio-settings/about-folio.html",
-+     nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},  // Folio
++     nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},  // Dutil
      {"preferences", "chrome://browser/content/preferences/preferences.xhtml",
       nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},
      {"privatebrowsing", "chrome://browser/content/aboutPrivateBrowsing.html",
@@ -753,8 +753,8 @@
  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
  
  pages = [
-+    'folio',  # Folio
-+    'folio-newtab',  # Folio new tab
++    'folio',  # Dutil
++    'folio-newtab',  # Dutil new tab
      'aichatcontent',
      'asrouter',
      'blocked',
@@ -764,7 +764,7 @@
        openPreferences(cmdLine);
        cmdLine.preventDefault = true;
      }
-+    // Folio: the first run of a fresh profile opens the welcome tour as its own
++    // Dutil: the first run of a fresh profile opens the welcome tour as its own
 +    // window (no tabs, no URL bar), the same way --chrome does. The tour opens
 +    // the real browser window itself when it finishes.
 +    if (
@@ -799,7 +799,7 @@
 -            additionalPage = Services.urlFormatter.formatURLPref(
 -              "startup.homepage_welcome_url.additional"
 -            );
-+            // Folio: the welcome tour is shown once. The tour sets
++            // Dutil: the welcome tour is shown once. The tour sets
 +            // folio.welcome.completed when the user finishes it.
 +            if (Services.prefs.getBoolPref("folio.welcome.completed", false)) {
 +              overridePage = "";
@@ -819,7 +819,7 @@
    });
  
    if (navWin) {
-+    // Little Folio: links from other apps open in one small window (Settings > Tab Management > Space routing)
++    // Little Dutil: links from other apps open in one small window (Settings > Tab Management > Space routing)
 +    const { FolioLittle } = ChromeUtils.importESModule("resource:///modules/FolioLittle.sys.mjs");
 +    if (!allowPrivate && navWin.FolioSidebar && FolioLittle.wants(uri)) {
 +      FolioLittle.open(uri.spec, { opener: navWin, principal: triggeringPrincipal });
@@ -840,15 +840,15 @@
 -
 -    lazy.Interactions.init();
 -    lazy.PageDataService.init();
-+    // Folio (2026-12-14, "Add to Firefox hangs"): these ran in a row with no error handling, so when one of the
++    // Dutil (2026-12-14, "Add to Firefox hangs"): these ran in a row with no error handling, so when one of the
 +    // earlier ones failed at startup ExtensionsUI.init() never ran and NOTHING listened for the add-on permission
 +    // prompt: every install from addons.mozilla.org stalled on the loading bar. Extensions first, each step isolated.
      lazy.ExtensionsUI.init();
 +    for (const [name, step] of [
 +      ["PreonboardingSplash", () => lazy.PreonboardingSplash.maybeShowStartupSplash()],
-+      // Folio (2026-12-16): with telemetry upload off (Folio's default) these two only cost: SERP telemetry ships its
++      // Dutil (2026-12-16): with telemetry upload off (Dutil's default) these two only cost: SERP telemetry ships its
 +      // search-provider rules into every page process and watches every search page; usage telemetry counts for nobody.
-+      // Bench: ~10 MB over 8 tabs and ~1 s CPU. They never ran in Folio before Dec 15 (an earlier step failed first).
++      // Bench: ~10 MB over 8 tabs and ~1 s CPU. They never ran in Dutil before Dec 15 (an earlier step failed first).
 +      ["BrowserUsageTelemetry", () => Services.prefs.getBoolPref("datareporting.healthreport.uploadEnabled", false) && lazy.BrowserUsageTelemetry.init()],
 +      ["SearchSERPTelemetry", () => Services.prefs.getBoolPref("datareporting.healthreport.uploadEnabled", false) && lazy.SearchSERPTelemetry.init()],
 +      ["Interactions", () => lazy.Interactions.init()],
@@ -857,7 +857,7 @@
 +      try {
 +        step();
 +      } catch (ex) {
-+        console.error(`Folio: ${name} failed at startup:`, ex);
++        console.error(`Dutil: ${name} failed at startup:`, ex);
 +      }
 +    }
  
@@ -879,7 +879,7 @@
    }
  
    /**
-+   * Folio: turn overflow handling off while the toolbar sits in the sidebar (its buttons wrap
++   * Dutil: turn overflow handling off while the toolbar sits in the sidebar (its buttons wrap
 +   * onto rows there instead of spilling into the overflow menu), and back on at the top.
 +   *
 +   * @param {boolean} aEnabled
@@ -902,7 +902,7 @@
          Opera: [["AppData", "Opera Software", "Opera Stable"]],
          "Opera GX": [["AppData", "Opera Software", "Opera GX Stable"]],
          Vivaldi: [["LocalAppData", "Vivaldi", "User Data"]],
-+        // Folio: Helium on Windows (imputnet/helium-windows). Chromium's <Company>\<Product>\User Data layout; the
++        // Dutil: Helium on Windows (imputnet/helium-windows). Chromium's <Company>\<Product>\User Data layout; the
 +        // path is from third-party docs, not yet checked on a real Windows install.
 +        Helium: [["LocalAppData", "imput", "Helium", "User Data"]],
        },
@@ -914,7 +914,7 @@
          Vivaldi: [["ULibDir", "Application Support", "Vivaldi"]],
 +        Helium: [["ULibDir", "Application Support", "net.imput.helium"]],
        },
-+      // Folio: Flatpak installs keep their data in ~/.var/app/<app id>/config/..., Snap installs in ~/snap/<name>/...
++      // Dutil: Flatpak installs keep their data in ~/.var/app/<app id>/config/..., Snap installs in ~/snap/<name>/...
 +      // Each list is tried in order; the first folder that exists wins.
        linux: {
 -        Brave: [["Home", ".config", "BraveSoftware", "Brave-Browser"]],
@@ -955,7 +955,7 @@
 +          ["Home", ".config", "vivaldi"],
 +          ["Home", ".var", "app", "com.vivaldi.Vivaldi", "config", "vivaldi"],
 +        ],
-+        // Folio: Helium (imput's Chromium-based browser). Verified on Linux only.
++        // Dutil: Helium (imput's Chromium-based browser). Verified on Linux only.
 +        Helium: [["Home", ".config", "net.imput.helium"]],
        },
      };
@@ -967,7 +967,7 @@
   * Vivaldi migrator
   */
 +/**
-+ * Folio: Helium (Chromium-based, by imput). Same data format as Chrome.
++ * Dutil: Helium (Chromium-based, by imput). Same data format as Chrome.
 + */
 +export class HeliumProfileMigrator extends ChromeProfileMigrator {
 +  static get key() {
@@ -979,7 +979,7 @@
 +  }
 +
 +  static get brandImage() {
-+    // Shipped with Folio (folio-welcome), so it shows on every OS, not only where Helium's Linux package put its icon.
++    // Shipped with Dutil (folio-welcome), so it shows on every OS, not only where Helium's Linux package put its icon.
 +    return "chrome://browser/content/folio-welcome/helium.png";
 +  }
 +
@@ -997,7 +997,7 @@
        "moz-src:///browser/components/migration/ChromeProfileMigrator.sys.mjs",
      platforms: ["linux", "macosx", "win"],
    },
-+  // Folio: Helium on all three (data paths in ChromeMigrationUtils.getDataPath; Windows path not yet checked on a real PC).
++  // Dutil: Helium on all three (data paths in ChromeMigrationUtils.getDataPath; Windows path not yet checked on a real PC).
 +  HeliumProfileMigrator: {
 +    moduleURI:
 +      "moz-src:///browser/components/migration/ChromeProfileMigrator.sys.mjs",
@@ -1024,7 +1024,7 @@
          control: "moz-fieldset",
          l10nId: "account-disabled-group",
 -        iconSrc: "chrome://browser/skin/preferences/mozilla-logo.svg",
-+        iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg", // Folio 2026-12-15: no Mozilla "m" logo on the Account card
++        iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg", // Dutil 2026-12-15: no Mozilla "m" logo on the Account card
          supportPage: "managed-browser-firefox",
          headingLevel: 2,
        },
@@ -1033,7 +1033,7 @@
      l10nId: "account-group-label2",
      headingLevel: 2,
 -    iconSrc: "chrome://browser/skin/preferences/mozilla-logo.svg",
-+    iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg", // Folio 2026-12-15: no Mozilla "m" logo on the Account card
++    iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg", // Dutil 2026-12-15: no Mozilla "m" logo on the Account card
      hidden: !accountsEnabled,
      items: [
        {
@@ -1061,8 +1061,8 @@
  }
  
 -document.addEventListener("DOMContentLoaded", init_all, { once: true });
-+// Folio (2026-12-20, Sammy: "I don't want users to see the Firefox settings and get confused"): Folio has its own Settings.
-+// Typed addresses, Firefox's own buttons and restored tabs all land on the matching Folio pane. Only a link inside Folio
++// Dutil (2026-12-20, Sammy: "I don't want users to see the Firefox settings and get confused"): Dutil has its own Settings.
++// Typed addresses, Firefox's own buttons and restored tabs all land on the matching Dutil pane. Only a link inside Dutil
 +// Settings opens one of these pages (it sets folioOpenPrefs), and then only that page: no Firefox menu or search around it.
 +const folioStay = (() => {
 +  const top = window.browsingContext?.topChromeWindow;
@@ -1092,7 +1092,7 @@
    element.setAttribute("searchkeywords", keywords.join(" "));
  }
  
-+// Folio ships its own defaults as policies (distribution/policies.json: Brave Search, no studies, no Mozilla
++// Dutil ships its own defaults as policies (distribution/policies.json: Brave Search, no studies, no Mozilla
 +// messaging). Those are not an organization managing the browser, so the "managed" banner only shows when a
 +// policy outside that set is active.
 +const FOLIO_OWN_POLICIES = new Set([
@@ -1124,9 +1124,9 @@
 -      Ci.nsIUserIdleService
 -    );
 -    idleService.addIdleObserver(this, lazy.idleDelay);
-+    // Folio (2026-11-27): the idle service refuses to start once shutdown has begun (nsUserIdleServiceGTK::GetInstance
++    // Dutil (2026-11-27): the idle service refuses to start once shutdown has begun (nsUserIdleServiceGTK::GetInstance
 +    // returns null). When the first window was set up in that state, this threw, and the exception aborted the whole
-+    // session restore: Folio came back with a single New Tab and the saved tabs were dropped (the "lost tabs" bug,
++    // session restore: Dutil came back with a single New Tab and the saved tabs were dropped (the "lost tabs" bug,
 +    // 13 times in Sammy's profile). Idle tracking only tunes how often the session is saved, so it is optional here.
 +    try {
 +      let idleService = Cc["@mozilla.org/widget/useridleservice;1"].getService(
@@ -1146,7 +1146,7 @@
      }
  
 -    if (aWindow.document.documentElement.hasAttribute("mini-window")) {
-+    // Little Folio (folio-little) is never saved or restored either
++    // Little Dutil (folio-little) is never saved or restored either
 +    if (
 +      aWindow.document.documentElement.hasAttribute("mini-window") ||
 +      aWindow.document.documentElement.hasAttribute("folio-little")
@@ -1160,7 +1160,7 @@
    if (!commandPath) return false;
  
    bool matches = mAppPath.Equals(commandPath);
-+  // Folio: the desktop entry starts Folio through folio-launch (CPU/RAM limits), so that counts as Folio too.
++  // Dutil: the desktop entry starts Dutil through folio-launch (CPU/RAM limits), so that counts as Dutil too.
 +  if (!matches) {
 +    gchar* base = g_path_get_basename(commandPath);
 +    matches = g_strcmp0(base, "folio-launch") == 0;
@@ -1176,7 +1176,7 @@
    align-self: end;
  }
 +
-+/* Folio: hide the tool icons (bookmarks, history, ...) from the Appearance page. */
++/* Dutil: hide the tool icons (bookmarks, history, ...) from the Appearance page. */
 +@media -moz-pref("folio.hide.sidebartools") {
 +  .buttons-wrapper, #sidebar-tools-and-extensions-splitter { display: none !important; }
 +}
@@ -1186,7 +1186,7 @@
        return;
      }
  
-+    // Folio: the new tab page is laid out for 100%. The default page size (125%) is for websites, so this page
++    // Dutil: the new tab page is laid out for 100%. The default page size (125%) is for websites, so this page
 +    // always starts at 100%, like the PDF viewer above.
 +    if (/^about:folio-newtab([?#]|$)/.test(aURI.spec)) {
 +      this._applyPrefToZoom(
@@ -1206,7 +1206,7 @@
        tab.initialize();
      }
  
-+    // Folio (2026-12-22): a session saved while a split view was changing (a crash) can name more tabs than it holds. Its
++    // Dutil (2026-12-22): a session saved while a split view was changing (a crash) can name more tabs than it holds. Its
 +    // node is then never made and its tabs would be dropped without a word: they come back as normal tabs instead.
 +    for (const splitView of splitViewWorkingData.values()) {
 +      if (!splitView.node) {
@@ -1227,7 +1227,7 @@
     */
    // eslint-disable-next-line complexity
    pickResult({ result, event, element = null, browserId = null }) {
-+    // Folio: a bang completion row fills the input with the bang instead of loading anything.
++    // Dutil: a bang completion row fills the input with the bang instead of loading anything.
 +    if (result?.payload?.folioFill) {
 +      this.value = result.payload.folioFill;
 +      this.focus();
@@ -1245,7 +1245,7 @@
      l10nCommands: ["quickactions-cmd-firefoxview"],
      icon: "chrome://browser/skin/firefox-view.svg",
      label: "quickactions-firefoxview",
-+    // Folio (2026-12-15, hunter B): Firefox View is turned off in Folio; this action still offered it, Firefox-branded.
++    // Dutil (2026-12-15, hunter B): Firefox View is turned off in Dutil; this action still offered it, Firefox-branded.
 +    isUnsupported: () => true,
      onPick: (_queryContext, controller) => {
        controller.browserWindow.FirefoxViewHandler.openTab();
@@ -1283,7 +1283,7 @@
      type: "object",
      required: ["url"],
      properties: {
-+      // Folio: a bang completion row; picking it fills the input with this text.
++      // Dutil: a bang completion row; picking it fills the input with this text.
 +      folioFill: {
 +        type: "string",
 +      },
@@ -1296,9 +1296,9 @@
  # License, v. 2.0. If a copy of the MPL was not distributed with this
  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
  
-+# Folio (2026-12-02): ipp-activator (Mozilla IP Protection promo, fetches remote breakage lists, may hook all
++# Dutil (2026-12-02): ipp-activator (Mozilla IP Protection promo, fetches remote breakage lists, may hook all
 +# media/frame/XHR requests) and search-detection (reports search redirects to Mozilla telemetry) are not built:
-+# no feature for Folio users, cost memory/CPU in the add-on process. Folders kept (glean metrics_index reads
++# no feature for Dutil users, cost memory/CPU in the add-on process. Folders kept (glean metrics_index reads
 +# search-detection/metrics.yaml).
  DIRS += [
      "formautofill",
@@ -1316,7 +1316,7 @@
  
  .logo-and-wordmark {
 -  $logo-size: 64px;
-+  // Folio: bigger cut-out Folio mark, no wordmark (see browser/branding/folio)
++  // Dutil: bigger cut-out Dutil mark, no wordmark (see browser/branding/folio)
 +  $logo-size: 104px;
    $wordmark-size: 105px;
  
@@ -1365,9 +1365,9 @@
  #endif
  
 -#if defined(BUILT_BY_MOZILLA)
-+; Folio (2026-11-28): ALWAYS ship distribution/ (policies.json = Folio's search engines + Brave default + privacy policies,
++; Dutil (2026-11-28): ALWAYS ship distribution/ (policies.json = Dutil's search engines + Brave default + privacy policies,
 +; and the bundled extensions). Upstream packs it only for BUILT_BY_MOZILLA, so beta 1's Linux tarball AND Windows installer
-+; went out without it: Google default, Folio engines missing.
++; went out without it: Google default, Dutil engines missing.
  @RESPATH@/distribution/*
 -#endif
 --- a/browser/installer/windows/app.tag
@@ -1375,7 +1375,7 @@
 @@ -1,4 +1,4 @@
  ;!@Install@!UTF-8!
 -Title="Mozilla Firefox"
-+Title="Folio"
++Title="Dutil"
  RunProgram="setup.exe"
  ;!@InstallEnd@!
 \ No newline at end of file
@@ -1408,7 +1408,7 @@
  
 -  _newTabURL: ABOUT_URL,
 -  _newTabURLOverridden: false,
-+  _newTabURL: "about:folio-newtab", // Folio: our own page is the new tab
++  _newTabURL: "about:folio-newtab", // Dutil: our own page is the new tab
 +  _newTabURLOverridden: true,
  
    /**
@@ -1418,7 +1418,7 @@
  
      // More initialization happens here
 -    this.toggleActivityStream(true);
-+    // Folio (2026-12-02): Folio never shows Firefox's new tab (about:folio-newtab is the only one), so Activity
++    // Dutil (2026-12-02): Dutil never shows Firefox's new tab (about:folio-newtab is the only one), so Activity
 +    // Stream (top sites, stories, weather, messaging feeds, ranking workers) is not started: it only cost memory and
 +    // CPU in the main process. folio.activitystream.enabled=true brings it back.
 +    if (Services.prefs.getBoolPref("folio.activitystream.enabled", false)) {
@@ -1455,7 +1455,7 @@
     * onBrowserReady - Continues the initialization of Activity Stream after browser is ready.
     */
    async onBrowserReady() {
-+    // Folio (2026-12-03): the startup observer calls this whether or not init() enabled Activity Stream, so the
++    // Dutil (2026-12-03): the startup observer calls this whether or not init() enabled Activity Stream, so the
 +    // 2026-12-02 "not started" change alone did nothing (its feeds and ranking worker still ran). Stop here too.
 +    if (!Services.prefs.getBoolPref("folio.activitystream.enabled", false)) {
 +      this._activityStreamResolver?.();
@@ -1522,7 +1522,7 @@
      ["@RESPATH@/browser/chrome/", "@RESPATH@/chrome/"],
  )
 +
-+# Folio (2026-12-13, real Windows test): with --with-app-basename=Folio the UA ended in "Folio/161.0" with no
++# Dutil (2026-12-13, real Windows test): with --with-app-basename=Dutil the UA ended in "Dutil/161.0" with no
 +# "Firefox/" token (AMO said "Download Firefox", sites served fallback pages). Report Firefox, like stock Firefox.
 +imply_option("MOZ_APP_UA_NAME", "Firefox")
 --- a/browser/themes/BuiltInThemeConfig.sys.mjs
@@ -1556,7 +1556,7 @@
 -    },
 -  ],
 -]);
-+// Folio (2026-12-22): none. Light, Dark and Alpenglow are gone; Folio's own look is Settings > Look and Feel.
++// Dutil (2026-12-22): none. Light, Dark and Alpenglow are gone; Dutil's own look is Settings > Look and Feel.
 +export const BuiltInThemeConfig = new Map();
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
@@ -1635,9 +1635,9 @@
    --menuitem-icon: url("chrome://browser/skin/places/bookmarksToolbar.svg");
  }
 +
-+/* ---- Folio: Arc-style window ---------------------------------------------------- */
++/* ---- Dutil: Arc-style window ---------------------------------------------------- */
 +/* No close / minimize / maximize buttons on a tiling window manager (it handles windows). On floating desktops they
-+   stay: Folio draws its own title bar there, so they are the only way to close or maximize. (folio-tiling: folio-sidebar.js) */
++   stay: Dutil draws its own title bar there, so they are the only way to close or maximize. (folio-tiling: folio-sidebar.js) */
 +:root[folio-tiling] .titlebar-buttonbox-container,
 +:root[folio-tiling] .titlebar-spacer { display: none !important; }
 +:root:not([folio-tiling]) .titlebar-spacer { display: none !important; }
@@ -1674,7 +1674,7 @@
 +  box-shadow: inset 2px 0 0 var(--folio-accent) !important;
 +}
 +
-+/* ---- Folio: element switches. Each one is a pref; the Appearance page flips them. ---- */
++/* ---- Dutil: element switches. Each one is a pref; the Appearance page flips them. ---- */
 +@media -moz-pref("folio.hide.back") { #back-button { display: none !important; } }
 +@media -moz-pref("folio.hide.forward") { #forward-button { display: none !important; } }
 +@media -moz-pref("folio.hide.reload") { #stop-reload-button, #reload-button, #stop-button { display: none !important; } }
@@ -1694,7 +1694,7 @@
 +@media -moz-pref("folio.hide.linkaddress") { #statuspanel { visibility: hidden !important; } }
 +@media -moz-pref("folio.hide.gaps") { #tabbrowser-tabbox { margin: 0 !important; border-radius: 0 !important; } }
 +
-+/* ---- Folio: drag toolbar buttons anytime ---- */
++/* ---- Dutil: drag toolbar buttons anytime ---- */
 +.folio-dragging { opacity: 0.25 !important; }
 +.folio-drag-ghost {
 +  position: fixed !important; z-index: 2147483647; pointer-events: none !important; margin: 0 !important;
@@ -1720,7 +1720,7 @@
 +  background: var(--folio-accent); color: #fff; font: inherit; font-weight: 600;
 +}
 +
-+/* ---- Folio: toolbar at the bottom (drag the address bar to the bottom edge) ---- */
++/* ---- Dutil: toolbar at the bottom (drag the address bar to the bottom edge) ---- */
 +@media -moz-pref("folio.toolbar.bottom") {
 +  #navigator-toolbox { order: 1; }
 +  #tabbrowser-tabbox { margin: 8px 8px 0 2px; }
@@ -1728,7 +1728,7 @@
 +/* While dragging, the toolbar you can drop on glows faintly. */
 +[folio-drop-target] { box-shadow: inset 0 0 0 1px rgba(206, 92, 170, 0.5) !important; border-radius: 10px; }
 +
-+/* ---- Folio: toolbar at the top of the sidebar (Zen / Vivaldi layout) ---- */
++/* ---- Dutil: toolbar at the top of the sidebar (Zen / Vivaldi layout) ---- */
 +/* The toolbar stays in its usual place in the DOM and is drawn over the sidebar's top area. */
 +:root[folio-sidebar-toolbar] #navigator-toolbox {
 +  position: fixed !important;
@@ -1765,11 +1765,11 @@
 +/* Nothing is left above the page, so the card gets an even gap all around. */
 +:root[folio-sidebar-toolbar] #tabbrowser-tabbox { margin: 8px 8px 8px 2px; }
 +
-+/* ---- Folio: back / forward only show when there is somewhere to go. Reload always stays. ---- */
++/* ---- Dutil: back / forward only show when there is somewhere to go. Reload always stays. ---- */
 +#back-button[disabled],
 +#forward-button[disabled] { display: none !important; }
 +
-+/* ---- Folio: address bar at the BOTTOM of the sidebar, just above the bookmarks/history icons.
++/* ---- Dutil: address bar at the BOTTOM of the sidebar, just above the bookmarks/history icons.
 +   The button row stays at the top of the sidebar; only the address bar moves down. ---- */
 +:root[folio-sidebar-toolbar-bottom] #nav-bar #urlbar-container {
 +  position: fixed !important;
@@ -1783,7 +1783,7 @@
 +:root[folio-sidebar-toolbar-bottom] #folio-sidebar-body { padding-bottom: 56px; }
 +
 +
-+/* ---- Folio sidebar (folio-sidebar.js): our own, the only sidebar. Ctrl+S hides it ---- */
++/* ---- Dutil sidebar (folio-sidebar.js): our own, the only sidebar. Ctrl+S hides it ---- */
 +/* Firefox's vertical-tabs sidebar and its horizontal tab strip are replaced by ours. */
 +#sidebar-container, #sidebar-box, #sidebar-launcher-splitter, #sidebar-splitter { display: none !important; }
 +:root:not([folio-sidebar-hidden]) #TabsToolbar { display: none !important; }
@@ -1890,7 +1890,7 @@
 +  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216px%22 height=%2216px%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22black%22 d=%22M8.488281.019531C4.359375.019531 1 3.375 1 7.507812c0 4.128907 3.359375 7.484376 7.488281 7.484376 4.128907 0 7.488281-3.355469 7.488281-7.484376 0-4.132812-3.359374-7.48828-7.488281-7.48828m0 1.972657C11.539062 1.992188 14 4.457031 14 7.507812c0 3.046876-2.460938 5.511719-5.511719 5.511719s-5.511719-2.464843-5.511719-5.511719c0-3.050781 2.460938-5.515624 5.511719-5.515624M11.496094 4c-.03125 0-.066406 0-.101563.007812-.097656.023438-.183593.078126-.25.15625l-2.65625 2.65625-1.65625-1.65625c-.109375-.179687-.3125-.269531-.515625-.234374-.207031.039062-.363281.199218-.402344.402343s.054688.410157.230469.519531l2 2c.191407.179688.496094.179688.6875 0l3-3c.136719-.140624.179688-.351562.109375-.535156-.074218-.183594-.246094-.308594-.445312-.316406m0 0%22/%3E%3C/svg%3E");
 +}
 +
-+/* ---- Folio sidebar views (History, Downloads) inside the sidebar. Colors are tokens for the theme editor. ---- */
++/* ---- Dutil sidebar views (History, Downloads) inside the sidebar. Colors are tokens for the theme editor. ---- */
 +:root {
 +  --folio-accent: #7aa2f7;
 +  --folio-accent-soft: color-mix(in srgb, var(--folio-accent) 22%, transparent);
@@ -1977,7 +1977,7 @@
 +.folio-dl-btn.danger:hover { background: rgba(255, 90, 90, .18); }
 +.folio-dl-btn.folio-dl-danger:hover { background: rgba(255, 90, 90, .18); }
 +
-+/* ---- Folio Essentials: tiles with the site's own icon and color (folio-sidebar.js) ---- */
++/* ---- Dutil Essentials: tiles with the site's own icon and color (folio-sidebar.js) ---- */
 +.folio-ess-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--folio-grid); }
 +.folio-ess-tile {
 +  position: relative; height: 56px; border-radius: 12px; cursor: pointer;
@@ -1994,7 +1994,7 @@
 +  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216px%22 height=%2216px%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22black%22 d=%22M4 4h1.03125c.253906.011719.511719.128906.6875.3125L8 6.59375l2.3125-2.28125c.265625-.230469.445312-.304688.6875-.3125h1v1c0 .285156-.035156.550781-.25.75L9.46875 8.03125l2.25 2.25c.1875.1875.28125.453125.28125.71875v1h-1c-.265625 0-.53125-.09375-.71875-.28125L8 9.4375l-2.28125 2.28125C5.53125 11.90625 5.265625 12 5 12H4v-1c0-.265625.09375-.53125.28125-.71875l2.28125-2.25L4.28125 5.75C4.070312 5.554688 3.976562 5.28125 4 5zm0 0%22/%3E%3C/svg%3E"); background-size: 10px; background-position: center; background-repeat: no-repeat;
 +}
 +.folio-ess-tile:hover .folio-ess-remove { opacity: 1; }
-+/* ---- Folio empty state: no real tabs open (folio-sidebar.js). The window stays open. ---- */
++/* ---- Dutil empty state: no real tabs open (folio-sidebar.js). The window stays open. ---- */
 +#folio-empty { display: none; }
 +:root[folio-empty] #tabbrowser-tabbox { position: relative; }
 +:root[folio-empty] #folio-empty {
@@ -2141,7 +2141,7 @@
 +.folio-space-add { margin-inline-start: auto; width: 24px; font-size: 16px; color: var(--folio-muted); background: transparent; opacity: 0.8; filter: none; }
 +.folio-space-add:hover { background: var(--folio-surface); }
 +
-+/* ---- Folio sidebar, dark palette (until the theme editor). Tokens: change these to re-theme. ---- */
++/* ---- Dutil sidebar, dark palette (until the theme editor). Tokens: change these to re-theme. ---- */
 +:root {
 +  --folio-sidebar-bg: #17171b;
 +  --folio-text: #ececf1;
@@ -2275,7 +2275,7 @@
 +.folio-swatch-row { display: flex; gap: 8px; padding: 6px; }
 +.folio-color-pop { min-width: 0; }
 +
-+/* ---- Folio wallpaper theme: one wallpaper behind the whole window. The sidebar is a blurred, tinted
++/* ---- Dutil wallpaper theme: one wallpaper behind the whole window. The sidebar is a blurred, tinted
 +   glass layer over the same wallpaper (its left part), and the page card sits on the right. ---- */
 +:root[folio-wallpaper] #browser {
 +  background-image: var(--folio-wallpaper);
@@ -2302,13 +2302,13 @@
 +#folio-spaces .folio-space-icon.folio-icon-none, #folio-spaces .folio-space.active .folio-icon-none { background: var(--folio-accent); }
 +.folio-space-dot { background: var(--folio-accent); }
 +
-+/* The Folio F in a tab row (the new tab page's icon): the accent color through the F's shape; the white image is moved out of view. */
++/* The Dutil F in a tab row (the new tab page's icon): the accent color through the F's shape; the white image is moved out of view. */
 +.folio-side-tab-icon[folio-mark] {
 +  object-fit: none; object-position: 40px 0; background-color: var(--folio-accent);
 +  -webkit-mask: url("chrome://branding/content/folio-mark.svg") center / contain no-repeat; mask: url("chrome://branding/content/folio-mark.svg") center / contain no-repeat;
 +}
 +
-+/* ---- Folio: See-through window. The window is transparent; the OS blurs what is behind it.
++/* ---- Dutil: See-through window. The window is transparent; the OS blurs what is behind it.
 +   Layer 1: one tint over the whole window (sidebar, toolbar, gaps) at --folio-st-sidebar.
 +   Layer 2: the page card, at --folio-st-card, so its TOTAL opacity is the "page opacity" setting. ---- */
 +:root[folio-seethrough] {
@@ -2330,7 +2330,7 @@
 +}
 +:root[folio-seethrough] #tabbrowser-tabpanels { background: transparent !important; }
 +
-+/* ---- Folio: hibernated tabs and the hover card (memory / CPU) ---- */
++/* ---- Dutil: hibernated tabs and the hover card (memory / CPU) ---- */
 +.folio-side-tab[hibernated] { opacity: 0.55; }
 +.folio-side-tab[hibernated] .folio-side-tab-icon { filter: grayscale(1); }
 +.folio-side-tab[hibernated] .folio-side-tab-title { font-style: italic; }
@@ -2469,10 +2469,10 @@
 +.folio-side-tab-close[folio-pulso] { display: flex; align-items: center; justify-content: center; }
 +.folio-space-add .folio-pulso { margin: auto; }
 +
-+/* Folio: no zoom badge ("100%", Reset zoom level) on Folio's new tab. folio-sidebar.js sets folio-on-newtab. */
++/* Dutil: no zoom badge ("100%", Reset zoom level) on Dutil's new tab. folio-sidebar.js sets folio-on-newtab. */
 +:root[folio-on-newtab] #urlbar-zoom-button { display: none !important; }
 +
-+/* Folio: "This site" section in the Trust panel (folio-sidebar.js FolioSite). */
++/* Dutil: "This site" section in the Trust panel (folio-sidebar.js FolioSite). */
 +#folio-site-section { display: flex; flex-direction: column; gap: 6px; padding: 10px 16px 12px; border-top: 1px solid var(--panel-separator-color, rgba(128,128,128,.25)); }
 +.folio-site-head { font-weight: 600; margin-bottom: 2px; }
 +.folio-site-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
@@ -2486,9 +2486,9 @@
 +.folio-site-pct { min-width: 56px; font-variant-numeric: tabular-nums; }
 +
 +
-+/* ---- Folio: menus and panels wear the sidebar's palette (night shift 2026-11-24) ----
++/* ---- Dutil: menus and panels wear the sidebar's palette (night shift 2026-11-24) ----
 +   Every popup (right-click menus, the app menu, site info, downloads, extensions, the address bar results) used
-+   the system's gray. Now they use Folio's tokens, so they also follow the wallpaper palette FolioTheme sets on the root.
++   the system's gray. Now they use Dutil's tokens, so they also follow the wallpaper palette FolioTheme sets on the root.
 +   Slightly lighter than the sidebar = raised above it. Rounded corners only show where the OS allows transparent
 +   popups (Wayland, compositing X11); elsewhere Firefox forces square ones. */
 +:root:not([lwtheme]) :is(menupopup, panel):not(#autoscroller) {
@@ -2517,7 +2517,7 @@
 +  background-color: color-mix(in srgb, var(--folio-accent) 28%, transparent);
 +}
 +
-+/* ---- Folio: private windows (night shift 2026-11-24) ----
++/* ---- Dutil: private windows (night shift 2026-11-24) ----
 +   With the address bar in the sidebar, Firefox's mask badge wrapped onto the address bar's row and squeezed it.
 +   It is hidden there; instead the whole sidebar takes a violet tint, so a private window is obvious at a glance. */
 +@media -moz-pref("folio.toolbar.sidebar") {
@@ -2532,7 +2532,7 @@
 +  background-image: linear-gradient(180deg, rgba(128, 0, 215, 0.16), rgba(128, 0, 215, 0.04) 60%, transparent);
 +}
 +
-+/* ---- Folio: address bar results float over the page (night shift 2026-11-24, Zen's "floating" URL bar) ----
++/* ---- Dutil: address bar results float over the page (night shift 2026-11-24, Zen's "floating" URL bar) ----
 +   In the sidebar layout the results were squeezed into the sidebar's 250 px (titles cut, URLs on a second line).
 +   While results show, the address bar lifts out of the sidebar into a wide card centered over the page; Esc, a click
 +   elsewhere or opening a result puts it back. The sidebar keeps the empty slot so nothing below it moves. */
@@ -2557,16 +2557,16 @@
 +}
 +@keyframes folio-results-in { from { opacity: 0; transform: translateY(-4px); } }
 +@media (prefers-reduced-motion: reduce) { .urlbarView:popover-open { animation: none !important; } }
-+/* Selected result: Folio's accent as a soft fill with light text (the default was dark purple text on a
++/* Selected result: Dutil's accent as a soft fill with light text (the default was dark purple text on a
 +   bright fill, hard to read). */
 +:root:not([lwtheme]) .urlbarView {
 +  --urlbarview-background-color-selected: color-mix(in srgb, var(--folio-accent) 30%, transparent) !important;
 +  --urlbarview-text-color-selected: var(--folio-text) !important;
 +}
 +
-+/* ---- Folio: find in page = a compact floating card at the page's top right (night shift 2026-11-24) ----
++/* ---- Dutil: find in page = a compact floating card at the page's top right (night shift 2026-11-24) ----
 +   Firefox's find bar was a full-width gray strip glued to the bottom of the page card. Now it floats over the
-+   page like Chrome's / Arc's, in Folio's colors; the page keeps its full height. */
++   page like Chrome's / Arc's, in Dutil's colors; the page keeps its full height. */
 +:root:not([lwtheme]) .browserContainer > findbar {
 +  position: absolute;
 +  grid-area: auto; /* not the "findbar" grid row: then top/right are measured from the page card */
@@ -2631,8 +2631,8 @@
 +:root:not([lwtheme]) .browserContainer > findbar .findbar-entire-word > .checkbox-label-box::after { content: "ab"; text-decoration: underline; text-underline-offset: 3px; }
 +:root:not([lwtheme]) .browserContainer > findbar .findbar-find-status { color: var(--folio-muted); margin-inline: 8px 4px; }
 +
-+/* ---- Folio: loading spinner in the tab row (night shift 2026-11-24) ----
-+   Firefox's tab throbber lives in the hidden tab strip, so a loading page gave no sign in Folio's list.
++/* ---- Dutil: loading spinner in the tab row (night shift 2026-11-24) ----
++   Firefox's tab throbber lives in the hidden tab strip, so a loading page gave no sign in Dutil's list.
 +   Connecting = a muted ring, loading (bytes arriving) = the accent ring. */
 +.folio-side-tab-spinner { display: none; }
 +.folio-side-tab[busy] > .folio-side-tab-icon { display: none; }
@@ -2655,7 +2655,7 @@
 +}
 +.folio-side-tab-icon[default-favicon] { -moz-context-properties: fill; fill: var(--folio-muted); }
 +
-+/* ---- Folio: download progress ring on the sidebar's Downloads button (folio-sidebar.js watchDownloads) ---- */
++/* ---- Dutil: download progress ring on the sidebar's Downloads button (folio-sidebar.js watchDownloads) ---- */
 +#folio-side-downloads { position: relative; }
 +#folio-side-downloads[folio-dl-active]::before {
 +  /* A fixed circle centered on the button (2026-12-16, Sammy: on Windows the button is not square, so "inset" drew an
@@ -2669,7 +2669,7 @@
 +#folio-side-downloads[folio-dl-active] { color: var(--folio-accent); }
 +.folio-menu-sep { height: 1px; margin: 4px 8px; background: rgb(var(--folio-ink, 255 255 255) / 0.08); }
 +/* Empty state: the placeholder's page (a remote browser) painted over the "No tabs open" overlay despite its
-+   z-index, so the overlay was never seen. While Folio is empty the placeholder page is simply not drawn, and
++   z-index, so the overlay was never seen. While Dutil is empty the placeholder page is simply not drawn, and
 +   Back/Forward hide (they would navigate the hidden placeholder back to the closed page). */
 +:root[folio-empty] #tabbrowser-tabpanels > .deck-selected { visibility: hidden; }
 +:root[folio-empty] :is(#back-button, #forward-button) { display: none !important; }
@@ -2680,7 +2680,7 @@
 +  mask: url("chrome://browser/skin/sidebar/firefox.svg") center / contain no-repeat;
 +}
 +
-+/* ---- Folio: the system accent (GTK blue on most desktops) is replaced by Folio's in the browser UI: primary
++/* ---- Dutil: the system accent (GTK blue on most desktops) is replaced by Dutil's in the browser UI: primary
 +   buttons (Allow, Save, Install…), checked boxes, focus rings. Follows the wallpaper palette like the rest. ---- */
 +:root:not([lwtheme]), :root:not([lwtheme]) :is(panel, menupopup) {
 +  --color-accent-primary: var(--folio-accent);
@@ -2690,7 +2690,7 @@
 +  --focus-outline-color: var(--folio-accent);
 +}
 +
-+/* ---- Folio: peek (folio-sidebar.js FolioPeek) — the hidden sidebar floats in from the left edge ---- */
++/* ---- Dutil: peek (folio-sidebar.js FolioPeek) — the hidden sidebar floats in from the left edge ---- */
 +#folio-edge { display: none; }
 +:root[folio-sidebar-hidden]:not([inFullscreen]) #folio-edge {
 +  display: block; position: fixed; left: 0; top: 0; bottom: 0; width: 6px; z-index: 30;
@@ -2728,15 +2728,15 @@
 +.folio-side-tab:focus:not(:focus-visible) { outline: none; }
 +.folio-menu-item:focus-visible { background: var(--folio-accent-soft); outline: none; }
 +
-+/* ---- Folio: the browser frame is always dark (night shift 2026-11-24) ----
-+   Folio's sidebar and frame are drawn dark whatever the OS says, but with the default theme on a LIGHT desktop
-+   Firefox resolved the toolbar's own colors as light: near-black icons and address text on Folio's dark sidebar
++/* ---- Dutil: the browser frame is always dark (night shift 2026-11-24) ----
++   Dutil's sidebar and frame are drawn dark whatever the OS says, but with the default theme on a LIGHT desktop
++   Firefox resolved the toolbar's own colors as light: near-black icons and address text on Dutil's dark sidebar
 +   (nearly invisible). The frame now resolves its colors as dark; web pages still follow the OS setting. */
 +:root:not([lwtheme]) :is(#navigator-toolbox, #folio-sidebar, #folio-empty, #tabbrowser-tabbox > findbar) {
 +  color-scheme: var(--folio-scheme, dark);
 +}
 +/* The toolbar's text (and so its icons, fill: currentColor) comes from GTK's light system colors there, which
-+   color-scheme does not flip: on a light desktop only, give the frame Folio's own text color. */
++   color-scheme does not flip: on a light desktop only, give the frame Dutil's own text color. */
 +@media (prefers-color-scheme: light) {
 +  :root:not([lwtheme]) :is(#navigator-toolbox, #folio-sidebar) {
 +    color: var(--folio-text) !important;
@@ -2754,7 +2754,7 @@
 +}
 +.folio-view-row-iconed > :not(.folio-view-row-icon) { grid-column: 2; min-width: 0; }
 +
-+/* ---- Folio: sound indicator in the tab row (folio-sidebar.js makeRow/updateRow) ---- */
++/* ---- Dutil: sound indicator in the tab row (folio-sidebar.js makeRow/updateRow) ---- */
 +#folio-sidebar .folio-side-tab > .folio-side-tab-audio {
 +  display: none; appearance: none; flex: none;
 +  width: 22px; height: 22px; min-width: 22px; padding: 3px; margin: 0 2px 0 0;
@@ -2791,15 +2791,15 @@
 +   1 px wide and the top of the sidebar was an empty block on every floating desktop (Windows, GNOME, KDE). min-width is
 +   not set by xul.css, so a full-row min-width forces the toolbar onto its own line under the window buttons. */
 +:root:not([folio-tiling])[folio-sidebar-toolbar] #nav-bar > #nav-bar-customization-target { min-width: 100% !important; }
-+/* Firefox shows window buttons only in the "first visible toolbar" and thinks its (Folio-hidden) tab strip is that one,
++/* Firefox shows window buttons only in the "first visible toolbar" and thinks its (Dutil-hidden) tab strip is that one,
 +   so in the Horizontal and Compact layouts they never appeared. On floating desktops: always in the nav bar. */
 +:root:not([folio-tiling]) #nav-bar > .titlebar-buttonbox-container { display: flex !important; }
 +:root:not([folio-tiling]) #TabsToolbar > .titlebar-buttonbox-container { display: none !important; }
 +
-+/* ---- Folio: menu bar (Alt) leftovers (night shift 2026-11-24) ----
++/* ---- Dutil: menu bar (Alt) leftovers (night shift 2026-11-24) ----
 +   New Container Tab (containers are an internal detail of "Separate logins" spaces), Email Link (dated; Email Image is
-+   gone from the page menu too), Sync promos shown to signed-out people, Firefox View (off in Folio) and Report Broken
-+   Site (sends to Mozilla; Firefox re-shows it after Folio's buildHelpMenu hides it). */
++   gone from the page menu too), Sync promos shown to signed-out people, Firefox View (off in Dutil) and Report Broken
++   Site (sends to Mozilla; Firefox re-shows it after Dutil's buildHelpMenu hides it). */
 +#menu_newUserContext,
 +#menu_sendLink,
 +#bookmarksRemoteTabsPromo,
@@ -2808,8 +2808,8 @@
 +#help_reportBrokenSite,
 +#appMenu_help_reportBrokenSite { display: none !important; }
 +
-+/* ---- Folio: fullscreen (night shift 2026-11-24) ----
-+   Firefox hides its own sidebar and toolbars in fullscreen, but Folio's sidebar is its own element: a fullscreen video
++/* ---- Dutil: fullscreen (night shift 2026-11-24) ----
++   Firefox hides its own sidebar and toolbars in fullscreen, but Dutil's sidebar is its own element: a fullscreen video
 +   (DOM fullscreen) stayed framed by the sidebar and the card's margins and rounded corners. Video fullscreen = page only.
 +   F11 fullscreen with the toolbars slid away = sidebar hidden too (it comes back with the toolbars at the top edge). */
 +:root[inDOMFullscreen] :is(#folio-sidebar, #folio-edge, #folio-empty),
@@ -2818,7 +2818,7 @@
 +  margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: none !important;
 +}
 +
-+/* ---- Folio: icons-only sidebar (folio.sidebar.icons; Brave's collapsed vertical tabs) ----
++/* ---- Dutil: icons-only sidebar (folio.sidebar.icons; Brave's collapsed vertical tabs) ----
 +   56 px: favicons only, centered; the title is in the hover card. Close with middle-click or the tab menu. */
 +:root[folio-sidebar-icons] #folio-sidebar { padding: 8px 6px 10px !important; }
 +:root[folio-sidebar-icons] #folio-sidebar .folio-side-tab {
@@ -2845,10 +2845,10 @@
 +:root[folio-sidebar-icons] .folio-folder-head > :not(.folio-folder-icon, .folio-island-faces, .folio-folder-input) { display: none !important; }
 +:root[folio-sidebar-icons] #folio-sidebar-view { display: none !important; }
 +
-+/* ---- Folio: LIGHT mode (2026-11-24, Sammy: "I switched to light and our sidebar was still dark") ----
-+   Folio follows the Appearance choice in Settings (website appearance Light / Dark / System; System = the desktop).
++/* ---- Dutil: LIGHT mode (2026-11-24, Sammy: "I switched to light and our sidebar was still dark") ----
++   Dutil follows the Appearance choice in Settings (website appearance Light / Dark / System; System = the desktop).
 +   folio-sidebar.js FolioScheme sets [folio-light] on the window. A wallpaper theme keeps its own palette (its inline
-+   colors win). Hard-coded white tints in Folio's CSS go through --folio-ink (white on dark, black on light). */
++   colors win). Hard-coded white tints in Dutil's CSS go through --folio-ink (white on dark, black on light). */
 +:root { --folio-ink: 255 255 255; --folio-scheme: dark; }
 +:root[folio-light] {
 +  --folio-ink: 0 0 0;
@@ -2863,7 +2863,7 @@
 +  --folio-accent-soft: color-mix(in srgb, var(--folio-accent) 20%, transparent);
 +  --folio-empty-bg: #f7f6fa;
 +}
-+/* The frame's text and icons (fill: currentColor) follow Folio's palette in both modes, whatever the desktop's
++/* The frame's text and icons (fill: currentColor) follow Dutil's palette in both modes, whatever the desktop's
 +   GTK colors say. */
 +:root:not([lwtheme]) :is(#navigator-toolbox, #folio-sidebar) {
 +  color: var(--folio-text) !important;
@@ -2906,7 +2906,7 @@
 +#folio-zoom-pop:not(:has(.folio-zoom-reset:not([hidden]))) { padding-right: 14px; }
 +@media (prefers-reduced-motion: reduce) { #folio-zoom-pop { transition: opacity 0.1s linear; } }
 +
-+/* ---- Folio Glance (folio-glance.js, 2026-11-25): Alt+click a link -> floating preview card over the page ---- */
++/* ---- Dutil Glance (folio-glance.js, 2026-11-25): Alt+click a link -> floating preview card over the page ---- */
 +#folio-glance { position: fixed; z-index: 150; }
 +#folio-glance .folio-glance-shade {
 +  position: absolute; inset: 0; border-radius: 12px;
@@ -2937,7 +2937,7 @@
 +#folio-glance .folio-glance-btn.close::before { content: "\2715"; }
 +#folio-glance .folio-glance-btn.expand::before { content: "\2922"; font-size: 18px; }
 +
-+/* ---- Folio space routing card (folio-routing.js, 2026-11-25; Zen's "Edit route") ---- */
++/* ---- Dutil space routing card (folio-routing.js, 2026-11-25; Zen's "Edit route") ---- */
 +#folio-route-card {
 +  position: fixed; z-index: 210; left: 50%; top: 22%; transform: translateX(-50%);
 +  width: min(420px, 90vw); padding: 18px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px;
@@ -3027,7 +3027,7 @@
 +  transform: scaleX(0); transition: transform 0.05s linear;
 +}
 +
-+/* ---- Folio Share card (folio-share.js) + split-view rows ---- */
++/* ---- Dutil Share card (folio-share.js) + split-view rows ---- */
 +#folio-share-card {
 +  position: fixed; z-index: 210; left: 50%; top: 18%; transform: translateX(-50%);
 +  width: min(360px, 90vw); padding: 18px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px;
@@ -3065,13 +3065,13 @@
 +   out of its tile while resizing the sidebar, 2026-12-12). It must only resize. */
 +#folio-sidebar-resizer { -moz-window-dragging: no-drag; }
 +/* Windows (2026-12-11, Sammy tested it): the OS treats a drag region as the window's caption. It swallows right-clicks
-+   (system menu instead of Folio's space/tab menus) and turns a double-click into Maximize, and the page never sees
++   (system menu instead of Dutil's space/tab menus) and turns a double-click into Maximize, and the page never sees
 +   either event. So on Windows the sidebar is NOT a drag area: double-click opens a tab, right-click opens the menus.
 +   The window is still movable by the slim strip along the sidebar's very top (its own 8px padding, nothing sits there). */
 +@media (-moz-platform: windows) {
 +  /* 2026-12-14, measured on a real Windows 11 runner (folio-wintest dragexp.py): a drag region INSIDE a no-drag sidebar never
 +     moves the window (the window-button row, the toolbar gaps and Island's #folio-winbar all failed); with the sidebar itself
-+     draggable they all work. So the sidebar is a drag area again and only the TAB LIST stays no-drag, which is where Folio's
++     draggable they all work. So the sidebar is a drag area again and only the TAB LIST stays no-drag, which is where Dutil's
 +     right-click menus and double-click-for-a-new-tab live (the 2026-12-11 reason for no-drag). */
 +  #folio-sidebar { -moz-window-dragging: drag; }
 +  #folio-sidebar-tabs { -moz-window-dragging: no-drag; }
@@ -3446,8 +3446,8 @@
 +  position: absolute !important; left: calc(50% - max(280px, min(760px, 100% - 600px)) / 2); transform: none !important;
 +  width: max(280px, min(760px, 100% - 600px)) !important; max-width: none !important; min-width: 0 !important; flex: none !important;
 +}
-+/* Firefox's own downloads button appears after the first download, next to Folio's: two identical icons in the bar
-+   (same report). Folio's button (#folio-side-downloads) opens the same downloads panel, so Firefox's stays hidden. */
++/* Firefox's own downloads button appears after the first download, next to Dutil's: two identical icons in the bar
++   (same report). Dutil's button (#folio-side-downloads) opens the same downloads panel, so Firefox's stays hidden. */
 +#downloads-button { display: none !important; }
 +
 +/* See-through + wallpaper (2026-11-26, Sammy: "see-through only works on the left sidebar, not on the right or the top bar").
@@ -3529,13 +3529,13 @@
 +#folio-side-menu > .toolbarbutton-text { display: none; }
 +
 +/* Sammy (2026-11-26): the Zen button takes the bookmark star's place in the address bar. Bookmarking stays on Ctrl+D
-+   and in the menu. (The Zen button shows on websites; Folio's own pages have nothing to Zen.) */
++   and in the menu. (The Zen button shows on websites; Dutil's own pages have nothing to Zen.) */
 +#star-button-box { display: none !important; }
 +
 +/* Sammy (2026-11-26): no copy-link button in the address bar; only the Zen lotus (in the star's place). */
 +#folio-copy-button { display: none !important; }
 +
-+/* ---- Folio: the sidebar's sound button + its panel (folio-music.js, 2026-11-27) ---- */
++/* ---- Dutil: the sidebar's sound button + its panel (folio-music.js, 2026-11-27) ---- */
 +#folio-side-sounds > .toolbarbutton-icon { list-style-image: none !important; width: 16px; height: 16px; padding: 0 !important;
 +  background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%205%206%209H3v6h3l5%204z%22/%3E%3Cpath%20d%3D%22M15.5%208.5a5%205%200%200%201%200%207%22/%3E%3Cpath%20d%3D%22M18.5%205.5a9%209%200%200%201%200%2013%22/%3E%3C/svg%3E") center / 16px no-repeat; }
 +#folio-side-sounds > .toolbarbutton-text { display: none; }
@@ -3586,7 +3586,7 @@
 +.folio-side-tab-close[folio-locked] { opacity: .28 !important; cursor: default; }
 +.folio-side-tab:hover > .folio-side-tab-close[folio-locked] { background: none !important; }
 +
-+/* ---- Folio split view controls (FolioSplit, 2026-11-27): drop zones, drag chip, pane grips ---- */
++/* ---- Dutil split view controls (FolioSplit, 2026-11-27): drop zones, drag chip, pane grips ---- */
 +/* Panes 3 and 4 (Firefox orders only the first two). */
 +#tabbrowser-tabpanels[splitview] .split-view-panel[column="2"] { order: 3; }
 +#tabbrowser-tabpanels[splitview] .split-view-panel[column="3"] { order: 4; }
@@ -3741,7 +3741,7 @@
 +/* Settings > Toolbar buttons > Extensions must still hide it in the address bar (the rule above forces display:flex). */
 +@media -moz-pref("folio.hide.extensions") { #urlbar #unified-extensions-button.folio-urlbar-ext { display: none !important; } }
 +/* If Sound is hidden, the FIRST VISIBLE button of the right group takes the push-right margin (Back/Forward hide while
-+   disabled). They are neighbours in a fixed order (Folio places its own buttons first, see folio-sidebar.js). */
++   disabled). They are neighbours in a fixed order (Dutil places its own buttons first, see folio-sidebar.js). */
 +@media -moz-pref("folio.hide.sidebarbtn") {
 +  :root[folio-sidebar-toolbar] #nav-bar-customization-target > #back-button:not([disabled]),
 +  :root[folio-sidebar-toolbar] #nav-bar-customization-target > #back-button[disabled] + #forward-button:not([disabled]),
@@ -3769,13 +3769,13 @@
 +#fxa-toolbar-menu-button { display: none !important; }
 +
 +
-+/* ---- Folio: no "under remote control" cue (2026-12-01, Sammy) ----
-+   Firefox stripes the address bar red and shows a robot while Marionette runs. In Folio that is only the user's own
++/* ---- Dutil: no "under remote control" cue (2026-12-01, Sammy) ----
++   Firefox stripes the address bar red and shows a robot while Marionette runs. In Dutil that is only the user's own
 +   Claude-control setting (folio.ai.control), so the cue is just noise. */
 +:root[remotecontrol] #remote-control-box { display: none !important; }
 +:root[remotecontrol] #urlbar > .urlbar-background { background-image: none !important; }
 +
-+/* ---- Folio: the menu (≡) at the right end of the sidebar's bottom row in EVERY layout (2026-12-01, Sammy) ----
++/* ---- Dutil: the menu (≡) at the right end of the sidebar's bottom row in EVERY layout (2026-12-01, Sammy) ----
 +   It was only there in Vertical and the Compact peek; Horizontal and Island left the right end empty and the space
 +   dots off-centre. The top bar's own menu button stays where it is. */
 +:root:not([folio-sidebar-toolbar]):not([folio-sidebar-icons]) #folio-sidebar #folio-side-menu { display: flex !important; order: 99; margin: 0 !important; }
@@ -3789,7 +3789,7 @@
 +:root:not([folio-sidebar-toolbar]):not([folio-sidebar-icons]) #folio-sidebar-bottom > #folio-spaces { grid-column: 2; justify-self: center; margin: 0 !important; }
 +:root:not([folio-sidebar-toolbar]):not([folio-sidebar-icons]) #folio-sidebar-bottom > #folio-side-menu { grid-column: 3; justify-self: end; }
 +
-+/* ---- Folio: Island layout (folio.island) ----
++/* ---- Dutil: Island layout (folio.island) ----
 +   The sidebar stays; the top bar is replaced by a floating pill, centered over the page like Zen's Ctrl+T search.
 +   Idle: a small pill (favicon + address). Wide while used: the address bar has focus or results, the pointer is on it,
 +   or for ~2 s after a tab switch / navigation (folio-island-awake, set in folio-drag.js). left + width animate together. */
@@ -3898,7 +3898,7 @@
 +#folio-space-name .folio-space-name-icon { color: var(--folio-accent); opacity: 1; }
 +.folio-swatch-auto { background: conic-gradient(from 200deg, #f7a27a, #f7e27a, #7af7b2, #7aa2f7, #b07af7, #f77ab8, #f7a27a) !important; }
 +
-+/* ---- Folio Downloads as a popup (2026-12-02): the sidebar's own Downloads view, under the toolbar button, when the
++/* ---- Dutil Downloads as a popup (2026-12-02): the sidebar's own Downloads view, under the toolbar button, when the
 +   sidebar is hidden or collapsed (folio-sidebar.js FolioSidebar.downloadsPopup). Same classes as the sidebar view. ---- */
 +#folio-downloads-popup {
 +  --panel-background: color-mix(in srgb, var(--folio-sidebar-bg, #1b1a22) 90%, black);
@@ -3936,7 +3936,7 @@
 +.folio-winbar-max { --folio-winbar-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='1.5' y='1.5' width='9' height='9' rx='1'/%3E%3C/svg%3E"); }
 +.folio-winbar-close { --folio-winbar-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E"); }
 +
-+/* ---- 2026-12-14 night: menu updates section, update dot, "Folio has been updated" card, Island buttons ---- */
++/* ---- 2026-12-14 night: menu updates section, update dot, "Dutil has been updated" card, Island buttons ---- */
 +.folio-menu-item.folio-menu-accent { color: var(--folio-accent, #8b7dfb); font-weight: 600; }
 +.folio-menu-item.folio-menu-accent .folio-menu-icon { background-color: var(--folio-accent, #8b7dfb); }
 +/* Firefox's update dot was its fixed blue: now the theme's accent, ringed with the bar color so it reads on any wallpaper. */
@@ -3949,7 +3949,7 @@
 +  content: ""; position: absolute; top: 4px; inset-inline-end: 4px; width: 8px; height: 8px; border-radius: 99px;
 +  background: var(--folio-accent, #8b7dfb); box-shadow: 0 0 0 2px var(--folio-sidebar-bg, #17171b);
 +}
-+/* Firefox's own Settings entry in its full menu: Folio's settings are about:folio (Folio's ≡ menu has them). */
++/* Firefox's own Settings entry in its full menu: Dutil's settings are about:folio (Dutil's ≡ menu has them). */
 +#appMenu-settings-button { display: none !important; }
 +/* Island: the sidebar already carries the window buttons (#folio-winbar); the pill showed a second set. */
 +:root[folio-island]:has(#folio-winbar) #nav-bar .titlebar-buttonbox-container { display: none !important; }
@@ -3995,7 +3995,7 @@
 +:root[folio-sidebar-icons] #folio-sidebar-bottom > #folio-spaces { max-width: none !important; }
 +:root[folio-sidebar-icons] #folio-sidebar-bottom > #folio-spaces .folio-spaces-list { overflow: visible; mask-image: none; }
 +
-+/* ---- Folio command bar (2026-12-15) ---- */
++/* ---- Dutil command bar (2026-12-15) ---- */
 +.folio-cmd { position: fixed; inset: 0; z-index: 2147483001; display: grid; justify-items: center; align-items: start;
 +  padding-top: 14vh; background: rgb(0 0 0 / 0.28); animation: folio-wn-fade 140ms ease both; }
 +.folio-cmd.closing { animation: folio-wn-fade 140ms ease reverse both; }
@@ -4014,7 +4014,7 @@
 +@keyframes folio-cmd-in { from { opacity: 0; transform: translateY(-8px) scale(0.985); } }
 +@media (prefers-reduced-motion: reduce) { .folio-cmd, .folio-cmd-card { animation: none !important; } }
 +
-+/* ---- "Folio has been updated" moment (2026-12-15): drawn green check, then the changelog opens ---- */
++/* ---- "Dutil has been updated" moment (2026-12-15): drawn green check, then the changelog opens ---- */
 +.folio-updated { position: fixed; inset: 0; z-index: 2147483002; display: grid; place-items: center; pointer-events: auto;
 +  background: rgb(0 0 0 / 0.22); animation: folio-wn-fade 220ms ease both; }
 +.folio-updated.closing { animation: folio-wn-fade 300ms ease reverse both; }
@@ -4044,7 +4044,7 @@
 +.folio-archive-when > button.on { background: color-mix(in srgb, var(--folio-accent, #8b7dfb) 40%, transparent); }
 +.folio-archive-when > button:hover:not(.on) { background: rgb(var(--folio-ink, 255 255 255) / 0.1); }
 +
-+/* ---- Folio's CSS editor (2026-12-15) ---- */
++/* ---- Dutil's CSS editor (2026-12-15) ---- */
 +.folio-css-head { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
 +.folio-css-title { flex: 1; font-weight: 650; font-size: 14px; }
 +.folio-css-switch { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--folio-muted, #aaa); }
@@ -4053,7 +4053,7 @@
 +.folio-css-area { flex: 1; resize: none; border: 0; outline: 0; padding: 12px 16px; background: rgb(0 0 0 / 0.22); color: inherit;
 +  font: 13px/1.55 ui-monospace, "JetBrains Mono", monospace; tab-size: 2; }
 +
-+/* ---- Folio: floating address bar (0.4.1b, folio-drag.js FolioFloat; pref folio.urlbar.float) ----
++/* ---- Dutil: floating address bar (0.4.1b, folio-drag.js FolioFloat; pref folio.urlbar.float) ----
 +   The bar is lifted into the top layer and centered over the page, a little above the middle (like Spotlight / Zen).
 +   Its slot keeps its height so the sidebar doesn't move; the page dims behind it; the results drop straight under it. */
 +:root[folio-float] #urlbar-container { min-height: var(--folio-float-slot, 32px); }
@@ -4135,7 +4135,7 @@
 +:root:is([folio-float="newtab"], [folio-float="page"]) #urlbar:popover-open #page-action-buttons { display: none !important; }
 +:root[folio-island][folio-float] #navigator-toolbox { opacity: 0 !important; pointer-events: none !important; transition: opacity 150ms ease !important; }
 +
-+/* ---- Link address in the corner (2026-12-20, Discord suzumio): Firefox's grey system box -> a small chip in Folio's colors,
++/* ---- Link address in the corner (2026-12-20, Discord suzumio): Firefox's grey system box -> a small chip in Dutil's colors,
 +   off the window edge. Settings > Look and Feel > Page card hides it (folio.hide.linkaddress, rule near the top). ---- */
 +#statuspanel:not([hidden]) { padding: 2em 8px 8px !important; }
 +#statuspanel > #statuspanel-label {
@@ -4157,7 +4157,7 @@
 +/* Resting on a tab or folder: it opens up to take the tab in. */
 +.folio-side-tab, .folio-folder-head, .folio-split-row { transition-property: height, opacity, margin, box-shadow, background-color, scale; transition-duration: 0.18s; }
 +.folio-drop-into { background: color-mix(in srgb, var(--folio-accent) 26%, transparent) !important; box-shadow: inset 0 0 0 2px var(--folio-accent) !important; }
-+/* Panes on the move: nothing inside takes the pointer, the gap shows Folio's own background. */
++/* Panes on the move: nothing inside takes the pointer, the gap shows Dutil's own background. */
 +:root[folio-tiling-now] .folio-split-grip { opacity: 0 !important; }
 +:root[folio-tiling-now] #tabbrowser-tabpanels { pointer-events: none; }
 +:root[folio-tiling-now] #tabbrowser-tabpanels > * { overflow: visible !important; }
@@ -4250,10 +4250,10 @@
 +:root[folio-tabs-quiet]:not([folio-sidebar-icons]) #folio-sidebar .folio-side-tab[selected]:not(.folio-drop-before, .folio-drop-after, [split-first], [split-second]) {
 +  box-shadow: inset 3px 0 var(--folio-accent); }
 +
-+/* Mozilla's own sign-in (0.5.2b): Folio Sync replaced it, so it only shows for people already signed in to Mozilla. */
++/* Mozilla's own sign-in (0.5.2b): Dutil Sync replaced it, so it only shows for people already signed in to Mozilla. */
 +:root:is(:not([fxastatus]), [fxastatus="not_configured"]) :is(#appMenu-fxa-status2, #appMenu-fxa-separator, .sync-ui-item) { display: none !important; }
 +
-+/* ---- Little Folio (0.5.2b): the small window for links from other apps. folio-little.js draws the bar. ---- */
++/* ---- Little Dutil (0.5.2b): the small window for links from other apps. folio-little.js draws the bar. ---- */
 +:root[folio-little] :is(#navigator-toolbox, #folio-sidebar, #folio-winbar) { display: none !important; }
 +:root[folio-little] #tabbrowser-tabbox { margin: 0 8px 8px !important; border-radius: 10px !important; overflow: clip !important; }
 +:root[folio-little] :is(#tabbrowser-tabpanels, .browserContainer, .browserStack, browser) { border-radius: 10px !important; }
@@ -4279,7 +4279,7 @@
 +#folio-little-bar .fl-pick[hidden] { display: none; }
 +#folio-little-bar .fl-x { width: 34px; height: 34px; border-radius: 9px; background: url("chrome://global/skin/icons/close.svg") center / 16px no-repeat; -moz-context-properties: fill; fill: currentColor; }
 +
-+/* Window buttons always take Folio's own ink (suzumio, 2026-12-21: they vanished in the light look, white on white) */
++/* Window buttons always take Dutil's own ink (suzumio, 2026-12-21: they vanished in the light look, white on white) */
 +:root .titlebar-buttonbox-container { color: var(--folio-text, currentColor) !important; }
 +
 +:is(.folio-side-tab-icon:not([default-favicon]), .folio-view-row-icon) { -moz-context-properties: fill; fill: currentColor; }
@@ -4290,9 +4290,9 @@
    }
  }
 +
-+/* Folio: opened from Folio Settings = this one page only (preferences.js, folio-single). */
++/* Dutil: opened from Dutil Settings = this one page only (preferences.js, folio-single). */
 +:root[folio-single] :is(#categories, #searchInput, .sticky-inner-container > search-container, #nav-separator) { display: none !important; }
-+/* Folio suggests no extensions and collects nothing (Sammy 2026-12-22): no switches for Mozilla's versions of either. */
++/* Dutil suggests no extensions and collects nothing (Sammy 2026-12-22): no switches for Mozilla's versions of either. */
 +:root[folio-single] :is(#dataCollectionCategory, #cfrRecommendations, #cfrRecommendations-features) { display: none !important; }
 --- a/browser/themes/shared/sidebar/firefox.svg
 +++ b/browser/themes/shared/sidebar/firefox.svg
@@ -4300,7 +4300,7 @@
 -<!-- This Source Code Form is subject to the terms of the Mozilla Public
 -   - License, v. 2.0. If a copy of the MPL was not distributed with this
 -   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
-+<!-- Folio mark, one color (replaces Firefox's logo glyph wherever Firefox drew it: Settings > About Folio, sidebar). -->
++<!-- Dutil mark, one color (replaces Firefox's logo glyph wherever Firefox drew it: Settings > About Dutil, sidebar). -->
  <svg width="26" height="26" viewBox="0 0 26 26" fill="context-fill" xmlns="http://www.w3.org/2000/svg">
 -  <path d="M24.3095 8.8538C23.7791 7.57797 22.7049 6.20058 21.8613 5.76523C22.5478 7.11119 22.9452 8.46136 23.097 9.46901C23.097 9.47099 23.0978 9.47592 23.0994 9.48932C21.7194 6.04976 19.3795 4.66282 17.4687 1.64296C17.3723 1.49026 17.2755 1.33716 17.1813 1.17577C17.1333 1.09335 17.0885 1.00913 17.0469 0.923289C16.9675 0.770024 16.9063 0.60802 16.8645 0.440563C16.8647 0.432635 16.8621 0.424884 16.8569 0.418833C16.8518 0.412782 16.8446 0.408868 16.8367 0.40786C16.8292 0.405713 16.8213 0.405713 16.8138 0.40786C16.8121 0.408469 16.8096 0.410449 16.8077 0.41116C16.805 0.412227 16.8016 0.414664 16.7988 0.416238C16.8002 0.41441 16.803 0.410297 16.8039 0.409332C13.7382 2.20475 12.6982 5.5261 12.6026 7.18782C12.7448 7.17797 12.8866 7.16603 13.0313 7.16603C15.3192 7.16603 17.3117 8.42388 18.3786 10.2883C17.727 9.83052 16.5601 9.37842 15.436 9.57393C19.8256 11.7684 18.6471 19.3252 12.5646 19.04C12.0229 19.0179 11.4876 18.9146 10.9766 18.7337C10.8557 18.6882 10.7362 18.6394 10.6181 18.5871C10.5492 18.5558 10.4804 18.524 10.4124 18.4889C10.4149 18.4906 10.4182 18.4924 10.4207 18.494C10.3611 18.4653 10.3018 18.4358 10.243 18.4054C10.3001 18.4327 10.3537 18.4625 10.4123 18.4887C8.92186 17.7184 7.69123 16.2628 7.53751 14.4951C7.53751 14.4951 8.10083 12.396 11.5712 12.396C11.9463 12.396 13.0189 11.3492 13.0387 11.0456C13.0342 10.9465 10.9101 10.1016 10.0821 9.28574C9.63965 8.84984 9.42957 8.63965 9.24351 8.48198C9.14257 8.39672 9.03704 8.31704 8.92739 8.2433C8.64923 7.27013 8.63741 6.24012 8.89317 5.26082C7.63948 5.83165 6.66438 6.73398 5.95547 7.53074H5.94984C5.46604 6.91796 5.50017 4.89657 5.52774 4.47452C5.52195 4.44837 5.16684 4.65886 5.12032 4.6906C4.69341 4.99532 4.29431 5.33723 3.92768 5.71232C3.51059 6.13547 3.12951 6.59266 2.7884 7.07915C2.7884 7.07975 2.78804 7.08047 2.78784 7.08107C2.78784 7.08041 2.7882 7.07975 2.7884 7.07915C2.00364 8.19123 1.44707 9.44781 1.15086 10.7763C1.14502 10.8027 1.14009 10.8302 1.1344 10.8568C1.11145 10.9643 1.00816 11.5095 0.993738 11.6265C0.992621 11.6354 0.994805 11.6175 0.993738 11.6265C0.899547 12.1899 0.839448 12.7585 0.81377 13.3291C0.81377 13.35 0.8125 13.3706 0.8125 13.3915C0.8125 20.1305 6.27656 25.5937 13.0165 25.5937C19.0526 25.5937 24.0644 21.2119 25.0456 15.4562C25.0663 15.3 25.0828 15.143 25.1011 14.9854C25.3437 12.8927 25.0742 10.6931 24.3095 8.8538ZM23.0989 9.48049C23.0995 9.48481 23.1002 9.48932 23.1009 9.49364L23.1005 9.49232L23.0989 9.48049Z"/>
 +  <path fill-rule="evenodd" d="M9 2.5H23a1.5 1.5 0 0 1 1.5 1.5V7.5A1.5 1.5 0 0 1 23 9H2.5V8.5C2.5 4.9 5.4 2.5 9 2.5ZM15.6 4.6a.6.6 0 0 0-.6.6v1.6c0 .33.27.6.6.6h.8a.6.6 0 0 0 .6-.6V5.2a.6.6 0 0 0-.6-.6ZM18.6 4.6a.6.6 0 0 0-.6.6v1.6c0 .33.27.6.6.6h.8a.6.6 0 0 0 .6-.6V5.2a.6.6 0 0 0-.6-.6ZM21.6 4.6a.6.6 0 0 0-.6.6v1.6c0 .33.27.6.6.6h.8a.6.6 0 0 0 .6-.6V5.2a.6.6 0 0 0-.6-.6Z"/>
@@ -4313,7 +4313,7 @@
  #if MOZ_UPDATER
  [AppUpdate]
 -URL=https://@MOZ_APPUPDATE_HOST@/update/6/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%SYSTEM_CAPABILITIES%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml
-+URL=https://folio-browser.github.io/update/%CHANNEL%/%BUILD_TARGET%/%BUILD_ID%/update.xml
++URL=https://github.com/hamedbarzegarofficial/desktop/releases/%CHANNEL%/%BUILD_TARGET%/%BUILD_ID%/update.xml
  #endif
 --- a/build/moz.configure/android-sdk.configure
 +++ b/build/moz.configure/android-sdk.configure
@@ -4326,7 +4326,7 @@
  @imports(_from="mozboot.android", _import="AndroidPackageList")
  def android_emulator(sdk_root, android_os_info, want_bootstrap, avd_manifest):
      prefix = "emulator"
-+    # Folio (2026-11-25): optional. Only automated tests use it; Folio for Android is tested on a real phone.
++    # Dutil (2026-11-25): optional. Only automated tests use it; Dutil for Android is tested on a real phone.
 +    if not exists(os.path.join(sdk_root, prefix)) and not want_bootstrap("android-sdk"):
 +        return None
      return _ensure_android_package(
@@ -4337,7 +4337,7 @@
  check_android_tools("zipalign", android_build_tools)
  check_android_tools("adb", android_platform_tools)
 -check_android_tools("emulator", android_emulator)
-+# Folio (2026-11-25): the emulator is only used for automated tests; Folio for Android is tested on a real phone,
++# Dutil (2026-11-25): the emulator is only used for automated tests; Dutil for Android is tested on a real phone,
 +# so it is not required (saves a ~300 MB download).
 +# check_android_tools("emulator", android_emulator)
  check_file("android.jar", android_platforms)
@@ -4350,7 +4350,7 @@
      new Item(
        "http://localhost:8000/index.html?startAutomatically=true",
 -      extendedTimeout,
-+      extendedTimeout, // Folio 2026-12-06: back to Mozilla default 2 min (6 min grew the training browser to 8+ GB, builds OOM-killed)
++      extendedTimeout, // Dutil 2026-12-06: back to Mozilla default 2 min (6 min grew the training browser to 8+ GB, builds OOM-killed)
        "benchmark"
      ),
      new Item(
@@ -4396,7 +4396,7 @@
  /* static */
  bool Navigator::Webdriver() {
  #ifdef ENABLE_WEBDRIVER
-+  // Folio (2026-11-27): Claude control (folio.ai.control) runs Marionette in the user's own everyday browser. Firefox
++  // Dutil (2026-11-27): Claude control (folio.ai.control) runs Marionette in the user's own everyday browser. Firefox
 +  // then reports navigator.webdriver = true to every page, and Cloudflare's "confirm you're human" check loops forever
 +  // on it (ChatGPT, Discord, shops...). This is a real person's browser, not a test bot, so while Claude control is on
 +  // the flag stays hidden from websites. folio.ai.hideWebdriver = false restores Firefox's behaviour.
@@ -4423,7 +4423,7 @@
          MakeRefPtr<nsPluginElement>(this, aWindow, kExtraPluginNames[i]);
    }
 +
-+  // Folio: per-site random subset of the extra PDF entries.
++  // Dutil: per-site random subset of the extra PDF entries.
 +  uint64_t seed = FontVisibilityProvider::FarbleSeedForDocument(
 +      aWindow ? aWindow->GetExtantDoc() : nullptr, RFPTarget::PluginFarbling);
 +  if (seed) {
@@ -4490,7 +4490,7 @@
    RefPtr<nsMimeTypeArray> mMimeTypeArray;
    nsCOMPtr<nsPIDOMWindowInner> mWindow;
    mozilla::Array<RefPtr<nsPluginElement>, 5> mPlugins;
-+  // Folio: which of the 5 standard PDF entries this site is shown (Brave-style plugin farbling; entry 0 always).
++  // Dutil: which of the 5 standard PDF entries this site is shown (Brave-style plugin farbling; entry 0 always).
 +  uint32_t mVisible[5] = {0, 1, 2, 3, 4};
 +  uint32_t mVisibleCount = 5;
  };
@@ -4513,7 +4513,7 @@
        float* jsData = JS_GetFloat32ArrayData(array, &isShared, nogc);
        MOZ_ASSERT(!isShared);  // Was created as unshared above
        CopyChannelDataToFloat(mSharedChannels, i, 0, jsData, Length());
-+      // Folio: Brave-style audio farbling. Tiny per-site, per-session noise (about 1 part in 2 million, inaudible)
++      // Dutil: Brave-style audio farbling. Tiny per-site, per-session noise (about 1 part in 2 million, inaudible)
 +      // so the AudioContext fingerprint differs between sites.
 +      if (RefPtr<nsPIDOMWindowInner> win = GetParentObject()) {
 +        uint64_t seed = FontVisibilityProvider::FarbleSeedForDocument(win->GetExtantDoc(), RFPTarget::AudioFarbling);
@@ -4545,7 +4545,7 @@
      (void)unclampedHardwareConcurrency.compareExchange(0, numberOfProcessors);
    }
  
-+  // Folio: per-site random core count between 2 and the real number (at most 16).
++  // Dutil: per-site random core count between 2 and the real number (at most 16).
 +  if (MOZ_UNLIKELY(aFarbleSeed != 0) && unclampedHardwareConcurrency > 2) {
 +    uint32_t top = std::min(uint32_t(unclampedHardwareConcurrency), uint32_t(16));
 +    return 2 + uint32_t(aFarbleSeed >> 8) % (top - 1);
@@ -4593,7 +4593,7 @@
                   : FontVisibility::User;
    cacheKey.Append(':');
    cacheKey.AppendInt(int(vis));
-+  if (aFontVisibilityProvider) {  // Folio: per-site font farbling must not be shared between sites
++  if (aFontVisibilityProvider) {  // Dutil: per-site font farbling must not be shared between sites
 +    cacheKey.Append(':');
 +    cacheKey.AppendInt(int64_t(aFontVisibilityProvider->GetFontFarbleSeed() >> 1));
 +  }
@@ -4676,7 +4676,7 @@
  
    // Return whether the given font-family record should be visible to CSS,
    // in a context with the given FontVisibility setting.
-+  // Folio: Brave-style font farbling. True if this (non OS-base) family should be invisible to this page.
++  // Dutil: Brave-style font farbling. True if this (non OS-base) family should be invisible to this page.
 +  static bool IsFarbledOutFamily(FontVisibilityProvider* aProvider,
 +                                 FontVisibility aFamilyVisibility,
 +                                 const nsACString& aFamilyKey);
@@ -4721,7 +4721,7 @@
  
    FONT_VISIBILITY_PROVIDER_IMPL
 +  uint64_t GetFontFarbleSeed() const override;
-+  // Folio: the seed is asked for on every font family lookup; the document's site never changes, so compute it once.
++  // Dutil: the seed is asked for on every font family lookup; the document's site never changes, so compute it once.
 +  mutable mozilla::Maybe<uint64_t> mFontFarbleSeed;
  
    enum nsPresContextType : uint8_t {
@@ -4732,7 +4732,7 @@
  #endif
  
  #ifndef XP_WIN
-+// Folio (2026-12-03): pull in the system's MADV_* definitions BEFORE overriding MADV_FREE. Without this, unified builds
++// Dutil (2026-12-03): pull in the system's MADV_* definitions BEFORE overriding MADV_FREE. Without this, unified builds
 +// include this header first (BaseAlloc.cpp) and <sys/mman.h> later (Chunk.cpp), which silently redefines MADV_FREE to 8:
 +// purged pages then stayed in RSS until memory pressure (measured: 126 MB of "LazyFree" across 9 tabs).
 +#  include <sys/mman.h>
@@ -4745,7 +4745,7 @@
    value: false
    mirror: always
  
-+# Folio: the built-in blocker (test_block engine) also checks a site's own
++# Dutil: the built-in blocker (test_block engine) also checks a site's own
 +# subresource requests, like uBlock does. Never the top-level document.
 +- name: privacy.trackingprotection.content.folio.first_party
 +  type: RelaxedAtomicBool
@@ -4762,7 +4762,7 @@
                      raise Exception("Cannot find pgo-extended-corpus.")
  
 -            append_env = {"MOZ_PROFILE_GENERATE": "1"}
-+            # Folio: "cross" = train the Rust code too (Stylo, layout), like Arch's and Mozilla's release builds.
++            # Dutil: "cross" = train the Rust code too (Stylo, layout), like Arch's and Mozilla's release builds.
 +            append_env = {"MOZ_PROFILE_GENERATE": "cross"}
              status = instr.build(
                  command_context.metrics,
@@ -4782,7 +4782,7 @@
          Services.obs.removeObserver(this, topic);
  
          this.enabled = subject.handleFlag("marionette", false);
-+        // Folio (2026-11-27): Settings > Privacy and security > "Let Claude control Folio" turns this on at the next
++        // Dutil (2026-11-27): Settings > Privacy and security > "Let Claude control Dutil" turns this on at the next
 +        // start, with no command-line flags (same on Linux and Windows). Off by default; the striped robot address bar
 +        // shows while it is on. RemoteAgent.sys.mjs reads the same pref for WebDriver BiDi.
 +        if (!this.enabled && Services.prefs.getBoolPref("folio.ai.marionette", false)) {
@@ -4797,7 +4797,7 @@
        enabled = cmdLine.handleFlag("remote-debugging-port", false);
      }
  
-+    // Folio: "Let Claude control Folio" (folio.ai.control) starts WebDriver BiDi on its default port too (see Marionette).
++    // Dutil: "Let Claude control Dutil" (folio.ai.control) starts WebDriver BiDi on its default port too (see Marionette).
 +    if (!enabled && Services.prefs.getBoolPref("folio.ai.marionette", false)) {
 +      enabled = true;
 +      this.folioOnlyFromPref = true;
@@ -4810,10 +4810,10 @@
        await this.#webDriverBiDi?.start();
      } catch (e) {
        await this.#stop();
-+      // Folio (2026-12-15, hunter A): when only Folio's "Let Claude control Folio" switch started the agent, a busy port
-+      // (another browser with remote debugging) must not kill Folio at every launch: keep browsing without the agent.
++      // Dutil (2026-12-15, hunter A): when only Dutil's "Let Claude control Dutil" switch started the agent, a busy port
++      // (another browser with remote debugging) must not kill Dutil at every launch: keep browsing without the agent.
 +      if (this.folioOnlyFromPref) {
-+        lazy.logger.warn(`Folio: Claude control could not start (${e.message}); Folio keeps running without it`);
++        lazy.logger.warn(`Dutil: Claude control could not start (${e.message}); Dutil keeps running without it`);
 +        return;
 +      }
        lazy.logger.error(
@@ -4825,7 +4825,7 @@
     *   The collection metadata, that contains the signature payload.
     */
    async validateCollectionSignature(records, timestamp, metadata) {
-+    // Folio: with "Security updates" off, only the data shipped inside the app is used (as trusted as the binary),
++    // Dutil: with "Security updates" off, only the data shipped inside the app is used (as trusted as the binary),
 +    // so there is nothing to verify and no certificate chain to download from Mozilla's CDN.
 +    if (!Services.prefs.getBoolPref("folio.safety.updates", true)) {
 +      return;
@@ -4839,7 +4839,7 @@
      if (REMOTE_ACTIVITY_DISABLED) {
        return true;
      }
-+    // Folio: Settings > Privacy and security > "Security updates". Off = no connection to Mozilla at all.
++    // Dutil: Settings > Privacy and security > "Security updates". Off = no connection to Mozilla at all.
 +    if (!Services.prefs.getBoolPref("folio.safety.updates", true)) {
 +      return true;
 +    }
@@ -4852,9 +4852,9 @@
  user_pref("dom.timeout.enable_budget_timer_throttling", false);
  // Turn off update
  user_pref("app.update.disabledForTesting", true);
-+// Folio 2026-12-06: Folio Pages (built-in Dark Reader) off during PGO training. On the talos style-cache pages (1000 shadow
++// Dutil 2026-12-06: Dutil Pages (built-in Dark Reader) off during PGO training. On the talos style-cache pages (1000 shadow
 +// stylesheets) the slow instrumented build cannot keep up with Dark Reader's rewrites: its content process grew to 8+ GB and
-+// OOM-killed every build since 2026-12-05. Dark Reader is JS (PGO trains C++), so nothing is lost. Release Folio is fine there.
++// OOM-killed every build since 2026-12-05. Dark Reader is JS (PGO trains C++), so nothing is lost. Release Dutil is fine there.
 +user_pref("folio.pages.enabled", false);
 --- a/third_party/zucchini/chromium/components/zucchini/zucchini_integration.cc
 +++ b/third_party/zucchini/chromium/components/zucchini/zucchini_integration.cc
@@ -4862,7 +4862,7 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
  
-+// Folio (2026-11-28): the system clang 23.1.4 refuses `__try` around objects with destructors ("'__try' is not permitted in
++// Dutil (2026-11-28): the system clang 23.1.4 refuses `__try` around objects with destructors ("'__try' is not permitted in
 +// functions that require object unwinding", even with /EHa), so the SEH page-error filter is switched off here, the same
 +// way Mozilla's own builds without SEH do. Cost: an I/O error on a memory-mapped update file crashes the updater instead of
 +// returning a clean error. Revert with a clang that supports it.
@@ -4921,7 +4921,7 @@
   * License, v. 2.0. If a copy of the MPL was not distributed with this
   * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
  
-+// Folio (2026-11-28): the system clang 23.1.4 refuses `__try` around objects with destructors ("'__try' is not permitted in
++// Dutil (2026-11-28): the system clang 23.1.4 refuses `__try` around objects with destructors ("'__try' is not permitted in
 +// functions that require object unwinding", even with /EHa), so the SEH page-error filter is switched off here, the same
 +// way Mozilla's own builds without SEH do. Cost: an I/O error on a memory-mapped update file crashes the updater instead of
 +// returning a clean error. Revert with a clang that supports it.
@@ -4953,7 +4953,7 @@
  
    const ContentClassifierFeature& Feature() const { return mFeature; }
  
-+  // Folio: cosmetic filtering (newline-joined lists). Callers hold the
++  // Dutil: cosmetic filtering (newline-joined lists). Callers hold the
 +  // service lock, which serializes every engine call.
 +  nsresult CosmeticResources(const nsACString& aUrl, nsACString& aHide,
 +                             nsACString& aExceptions, nsACString& aScript,
@@ -4970,7 +4970,7 @@
 +    aScript.Assign(script);
 +    return NS_OK;
 +  }
-+  // Folio: scriptlet resources (Brave adblock-resources JSON) from a file.
++  // Dutil: scriptlet resources (Brave adblock-resources JSON) from a file.
 +  // Only while the engine is being built (not yet shared).
 +  nsresult UseResourcesFile(const nsACString& aPath) {
 +    if (!mEngine) {
@@ -5002,7 +5002,7 @@
          .collect();
  
 -    let engine = Engine::from_rules(rules_vec, etp_engine::lists::ParseOptions::default());
-+    // Folio: its own lists (uBlock's defaults, marked by the "! folio-resources-file:" line) are trusted like uBlock
++    // Dutil: its own lists (uBlock's defaults, marked by the "! folio-resources-file:" line) are trusted like uBlock
 +    // trusts its own lists, so their trusted scriptlets (YouTube fixes) apply. Mozilla's tracker lists stay default.
 +    let folio = rules_vec.iter().any(|r| r.starts_with("! folio-resources-file: "));
 +    let opts = if folio {
@@ -5022,7 +5022,7 @@
      }
  }
 +
-+// ---- Folio (2026-11-24): cosmetic filtering for the built-in ad blocker ----
++// ---- Dutil (2026-11-24): cosmetic filtering for the built-in ad blocker ----
 +// Lists are newline-joined (CSS selectors never contain a newline), so no JSON dependency is needed.
 +
 +fn folio_join(set: &std::collections::HashSet<String>) -> String {
@@ -5085,7 +5085,7 @@
 +    NS_OK
 +}
 +
-+/// Folio: load scriptlet/redirect resources (Brave's adblock-resources JSON format) from a local file into the
++/// Dutil: load scriptlet/redirect resources (Brave's adblock-resources JSON format) from a local file into the
 +/// engine, so `url_cosmetic_resources` can return injected scriptlet code (YouTube / anti-adblock fixes).
 +#[no_mangle]
 +pub unsafe extern "C" fn content_classifier_engine_use_resources_file(
@@ -5121,7 +5121,7 @@
  }
  
  /* static */
-+// Folio: its own block lists also apply to first-party subresources (never the document itself).
++// Dutil: its own block lists also apply to first-party subresources (never the document itself).
 +// Firefox 161 renamed IsThirdPartyUnlessAnnotating to ShouldClassifyForETP and added AddonMayLoad: kept for both paths.
 +bool ContentClassifierFeatureUtils::IsFolioBlockable(
 +    const ContentClassifierRequest& aRequest, ClassifyMode aMode) {
@@ -5143,7 +5143,7 @@
    // media) in every mode.
    static bool ShouldClassifyNonPassiveForETP(
        const ContentClassifierRequest& aRequest, ClassifyMode aMode);
-+  // Folio's built-in blocker (test_block): uBlock-style lists also block a site's own ad/tracker requests, never
++  // Dutil's built-in blocker (test_block): uBlock-style lists also block a site's own ad/tracker requests, never
 +  // the page document itself (pref privacy.trackingprotection.content.folio.first_party, default on).
 +  static bool IsFolioBlockable(const ContentClassifierRequest& aRequest,
 +                               ClassifyMode aMode);
@@ -5165,7 +5165,7 @@
      if (HasAnyActiveRemoteSettingsFeatures()) {
        service->InitRSClient();
      }
-+    // Folio: and (re)load the ad blocker's local lists (Settings switch turned back on).
++    // Dutil: and (re)load the ad blocker's local lists (Settings switch turned back on).
 +    service->MaybeLoadFolioLists();
      return;
    }
@@ -5174,7 +5174,7 @@
      InitRSClient();
    }
  
-+  // Folio: the built-in ad blocker (FolioBlocker.sys.mjs) keeps its filter lists as local files named in
++  // Dutil: the built-in ad blocker (FolioBlocker.sys.mjs) keeps its filter lists as local files named in
 +  // ...protection.test_list_urls. Upstream only loads those when that pref CHANGES; load them at startup too.
 +  MaybeLoadFolioLists();
 +
@@ -5205,7 +5205,7 @@
      aEngineOutput = nullptr;
 +    return rv;
 +  }
-+  // Folio: a list line "! folio-resources-file: <path>" (a comment to the
++  // Dutil: a list line "! folio-resources-file: <path>" (a comment to the
 +  // filter parser) names the scriptlet resources JSON written by
 +  // FolioBlocker.sys.mjs. Read here, on the build thread, with the engine not
 +  // yet shared.
@@ -5216,7 +5216,7 @@
 +      path.Trim(" \t\r\n");
 +      nsresult rrv = aEngineOutput->UseResourcesFile(path);
 +      MOZ_LOG_FMT(gContentClassifierLog, LogLevel::Info,
-+                  "BuildEngineFromRules - Folio resources {}: {:#x}",
++                  "BuildEngineFromRules - Dutil resources {}: {:#x}",
 +                  path.get(), static_cast<uint32_t>(rrv));
 +      break;
 +    }
@@ -5230,7 +5230,7 @@
 +
 +namespace mozilla {
 +
-+// ---- Folio: cosmetic filtering for the built-in ad blocker (2026-11-24) ----
++// ---- Dutil: cosmetic filtering for the built-in ad blocker (2026-11-24) ----
 +// Sync on the main thread, under mLock like every engine call (the engine's
 +// regex cache is not thread-safe; the lock serializes it with classification).
 +
@@ -5275,7 +5275,7 @@
    void ProcessListChanges(const nsTArray<nsCString>& aUpdated,
                            const nsTArray<nsCString>& aRemoved);
  
-+  // Folio: load the built-in ad blocker's local filter lists (test_block
++  // Dutil: load the built-in ad blocker's local filter lists (test_block
 +  // engine, ...protection.test_list_urls) if protection is on. Main thread.
 +  void MaybeLoadFolioLists();
 +
@@ -5289,7 +5289,7 @@
          let mut specific_hide_selectors = HashSet::new();
          let mut procedural_actions = HashSet::new();
 -        let mut script_injections = HashMap::<&str, PermissionMask>::new();
-+        // Folio 2026-12-04: a Vec keeps filter-list order. The HashMap gave a new random scriptlet order on every page load,
++        // Dutil 2026-12-04: a Vec keeps filter-list order. The HashMap gave a new random scriptlet order on every page load,
 +        // so the per-process compiled-script cache never hit and order-dependent scriptlets behaved differently per load.
 +        let mut script_injections: Vec<(&str, PermissionMask)> = Vec::new();
 +        let mut script_index = HashMap::<&str, usize>::new();
@@ -5336,8 +5336,8 @@
          in nsIContentClassifierProbeRequest aRequest);
 +
 +    /**
-+     * Folio's built-in ad blocker: cosmetic resources for a page URL from the
-+     * "test_block" engine (Folio's filter lists). Lists are newline-joined.
++     * Dutil's built-in ad blocker: cosmetic resources for a page URL from the
++     * "test_block" engine (Dutil's filter lists). Lists are newline-joined.
 +     * Throws NS_ERROR_NOT_AVAILABLE when that engine isn't built.
 +     */
 +    void folioCosmetic(in ACString aUrl, out ACString aHide,
@@ -5345,7 +5345,7 @@
 +                       out boolean aGenerichide);
 +
 +    /**
-+     * Folio: generic hide selectors for the classes/ids seen on a page
++     * Dutil: generic hide selectors for the classes/ids seen on a page
 +     * (newline-joined), minus aExceptions from folioCosmetic.
 +     */
 +    ACString folioClassIdSelectors(in ACString aClasses, in ACString aIds,
@@ -5359,9 +5359,9 @@
  ]
  
  USE_STATIC_MSVCRT = True
-+# Folio (2026-12-18): no Control Flow Guard for this STATIC-CRT program. Cross-built (clang-cl + lld + xwin CRT), the static
++# Dutil (2026-12-18): no Control Flow Guard for this STATIC-CRT program. Cross-built (clang-cl + lld + xwin CRT), the static
 +# CRT's startup table holds functions missing from the CFG table, so Windows kills it at start (0xC0000409,
-+# FAST_FAIL_GUARD_ICALL_CHECK_FAILURE): every Windows update failed and Folio would not start after one.
++# FAST_FAIL_GUARD_ICALL_CHECK_FAILURE): every Windows update failed and Dutil would not start after one.
 +LDFLAGS += ["-guard:no"]
  
  if CONFIG["CC_TYPE"] == "clang-cl":
@@ -5373,7 +5373,7 @@
    return FontVisibility(level);
  }
 +
-+// Folio: font farbling seed = random per-session secret mixed with the site (same idea as Brave's session token + eTLD+1).
++// Dutil: font farbling seed = random per-session secret mixed with the site (same idea as Brave's session token + eTLD+1).
 +#include "mozilla/RandomNum.h"
 +#include "mozilla/HashFunctions.h"
 +#include "prtime.h"
@@ -5429,7 +5429,7 @@
    virtual nsICookieJarSettings* GetCookieJarSettings() const = 0;
    virtual mozilla::Maybe<FontVisibility> MaybeInheritFontVisibility() const = 0;
    virtual void UserFontSetUpdated(gfxUserFontEntry* aUpdatedFont = nullptr) = 0;
-+  // Folio: 0 = no font farbling; otherwise a seed that is stable for one site during one browser session.
++  // Dutil: 0 = no font farbling; otherwise a seed that is stable for one site during one browser session.
 +  virtual uint64_t GetFontFarbleSeed() const { return 0; }
 +  static uint64_t FarbleSeedForSite(const nsACString& aSite);
 +  // Mix a per-feature salt into a seed (so audio/plugins/cores do not share one random stream).
@@ -5458,10 +5458,10 @@
  ITEM_VALUE(WebGLRendererConstant,       80)
  // How IME software in use chooses to style composition (exposed via EditContext)
  ITEM_VALUE(IMEStyle,                    81)
-+// Folio's own targets sit at 120+ so new upstream targets (numbered upward from 82) never collide with them.
-+// Folio: per-site, per-session random subset of non-OS fonts is hidden from pages (Brave-style font farbling)
++// Dutil's own targets sit at 120+ so new upstream targets (numbered upward from 82) never collide with them.
++// Dutil: per-site, per-session random subset of non-OS fonts is hidden from pages (Brave-style font farbling)
 +ITEM_VALUE(FontFarbling,                120)
-+// Folio: per-site, per-session random noise (Brave-style) so trackers cannot link a browser across sites
++// Dutil: per-site, per-session random noise (Brave-style) so trackers cannot link a browser across sites
 +ITEM_VALUE(AudioFarbling,               121)
 +ITEM_VALUE(PluginFarbling,              122)
 +ITEM_VALUE(HWConcurrencyFarbling,       123)
@@ -5526,7 +5526,7 @@
 -</g>
 -</g>
 +<svg xmlns="http://www.w3.org/2000/svg" width="204" height="182" viewBox="0 0 204 182" fill="none">
-+<!-- Folio illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
++<!-- Dutil illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
  <defs>
 -<linearGradient id="paint0_linear_17800_12771" x1="50.0707" y1="5.93393" x2="171.435" y2="109.351" gradientUnits="userSpaceOnUse">
 -<stop stop-color="#FFB029"/>
@@ -5891,7 +5891,7 @@
      lazy.TelemetryController.observe(null, aTopic, null);
    }
 -  if (aTopic == "profile-after-change") {
-+  // Folio: no crash reporter is built, so building the whole environment just to annotate
++  // Dutil: no crash reporter is built, so building the whole environment just to annotate
 +  // crash reports cost ~50 ms of startup for nothing.
 +  if (aTopic == "profile-after-change" && AppConstants.MOZ_CRASHREPORTER) {
      annotateEnvironment();
@@ -5903,7 +5903,7 @@
    "browser.netError.illustration.enabled",
    true
  );
-+// Folio (2026-12-05): the error page shows the new tab's F, tinted with the window's accent (folio.ui.palette).
++// Dutil (2026-12-05): the error page shows the new tab's F, tinted with the window's accent (folio.ui.palette).
 +const FOLIO_ACCENT = (() => {
 +  try {
 +    const c = JSON.parse(RPMGetStringPref("folio.ui.palette") || "{}").accent;
@@ -6138,7 +6138,7 @@
  # ”Home" can be localized, “Firefox” must be treated as a brand
  # and kept in English.
 --firefox-home-brand-name = Firefox Home
-+-firefox-home-brand-name = Folio Home
++-firefox-home-brand-name = Dutil Home
  
  # View" can be localized, “Firefox” must be treated as a brand
  # and kept in English.
@@ -6159,7 +6159,7 @@
      }
      const manager = lazy.LightweightThemeManager;
  
-+    // Folio (2026-12-22): no Firefox theme ever paints the window, not an installed one and not one an extension makes (browser.theme.update).
++    // Dutil (2026-12-22): no Firefox theme ever paints the window, not an installed one and not one an extension makes (browser.theme.update).
 +    if (themeData?.theme && themeData.theme.id !== DEFAULT_THEME_ID) {
 +      themeData = { theme: null };
 +    }
@@ -6173,7 +6173,7 @@
          "browser.netError.searchCTA.enabled",
          "browser.netError.illustration.enabled",
        ],
-+      // Folio (2026-12-05): the window's accent color only, so the error page's F matches the new tab.
++      // Dutil (2026-12-05): the window's accent color only, so the error page's F matches the new tab.
 +      RPMGetStringPref: ["folio.ui.palette"],
        RPMGetIntPref: [
          "security.dialog_enable_delay",
@@ -6182,7 +6182,7 @@
          "browser.netError.searchCTA.enabled",
          "browser.netError.illustration.enabled",
        ],
-+      // Folio (2026-12-05): the window's accent color only, so the error page's F matches the new tab.
++      // Dutil (2026-12-05): the window's accent color only, so the error page's F matches the new tab.
 +      RPMGetStringPref: ["folio.ui.palette"],
        RPMGetHostForDisplay: ["*"],
        RPMGetInnermostAsciiHost: ["*"],
@@ -6217,7 +6217,7 @@
 -    );
 -    emptyExtensionsListPromo.append(promoBoxBtn);
 -
-+    // Folio: nobody is told to go and get extensions (Sammy 2026-12-22): one plain line, no fox, no button.
++    // Dutil: nobody is told to go and get extensions (Sammy 2026-12-22): one plain line, no fox, no button.
      const emptyStateFragment = document.createDocumentFragment();
 -    emptyStateFragment.appendChild(messageContainer);
 -    emptyStateFragment.appendChild(emptyExtensionsListPromo);
@@ -6290,7 +6290,7 @@
 -    // the Firefox Settings page to be opened using the logic provided
 -    // by default by the moz-page-nav component instead.
 -    if (openAboutSettingsInTab()) {
-+    // Folio: straight to Folio's own Settings
++    // Dutil: straight to Dutil's own Settings
 +    const win = window.windowRoot.ownerGlobal;
 +    if (win.switchToTabHavingURI) {
        e.preventDefault();
@@ -6304,7 +6304,7 @@
  
    loadView(viewId, replace = false) {
      viewId = viewId.startsWith("addons://") ? viewId : `addons://${viewId}`;
-+    // Folio: no themes, and no Plugins page (DRM has its own switch in Settings), so no page for them (old links and restored tabs land on Extensions)
++    // Dutil: no themes, and no Plugins page (DRM has its own switch in Settings), so no page for them (old links and restored tabs land on Extensions)
 +    if (/^addons:\/\/[^/]+\/(theme|plugin)$/.test(viewId)) {
 +      viewId = "addons://list/extension";
 +    }
@@ -6317,7 +6317,7 @@
     *        True if the add-on should not be appDisabled
     */
    isUsableAddon(aAddon) {
-+    // Folio has no Firefox themes (Sammy 2026-12-22): it has its own looks, and themes broke the sidebar and window buttons.
++    // Dutil has no Firefox themes (Sammy 2026-12-22): it has its own looks, and themes broke the sidebar and window buttons.
 +    if (aAddon.type === "theme" && aAddon.id !== DEFAULT_THEME_ID) {
 +      return false;
 +    }
@@ -6335,7 +6335,7 @@
 -        this.addon.type !== "extension"
 +        (AppConstants.platform == "android" &&
 +          this.addon.type !== "extension") ||
-+        this.addon.type === "theme" // Folio: no Firefox themes
++        this.addon.type === "theme" // Dutil: no Firefox themes
        ) {
          return Promise.reject([
            AddonManager.ERROR_UNSUPPORTED_ADDON_TYPE,
@@ -6343,9 +6343,9 @@
        return null;
      }
  
-+    // Folio (2026-11-27): Proton VPN ships with Folio like uBlock, but installed switched OFF, so it never opens a tab,
++    // Dutil (2026-11-27): Proton VPN ships with Dutil like uBlock, but installed switched OFF, so it never opens a tab,
 +    // sends a notification or contacts Proton until you enable it in Extensions and themes.
-+    // 2026-12-02: Proton VPN removed from Folio entirely (no longer in distribution/extensions).
++    // 2026-12-02: Proton VPN removed from Dutil entirely (no longer in distribution/extensions).
 +
      // Install the add-on
      addon.sourceBundle = location.installer.installAddon({
@@ -6356,8 +6356,8 @@
          );
        }
  
-+      // Folio: site theming (Folio Pages, the WhatsApp skin) is native now (FolioPages.sys.mjs window actor), no add-ons.
-+      // Folio ships no extensions at all (Sammy 2026-12-22): WhatsApp Audio Stickers is gone; folio-window.js takes it out of old profiles.
++      // Dutil: site theming (Dutil Pages, the WhatsApp skin) is native now (FolioPages.sys.mjs window actor), no add-ons.
++      // Dutil ships no extensions at all (Sammy 2026-12-22): WhatsApp Audio Stickers is gone; folio-window.js takes it out of old profiles.
 +
        resolveProviderReady(Promise.all(this.startupPromises));
  
@@ -6370,7 +6370,7 @@
  if CONFIG["MOZ_UPDATE_CHANNEL"] in ("beta", "release", "esr"):
 -    primary_cert.inputs += ["release_primary.der"]
 -    secondary_cert.inputs += ["release_secondary.der"]
-+    # Folio: updates are signed with Folio's own keys (~/.folio-signing on the release machine), never Mozilla's.
++    # Dutil: updates are signed with Dutil's own keys (~/.folio-signing on the release machine), never Mozilla's.
 +    primary_cert.inputs += ["folio_primary.der"]
 +    secondary_cert.inputs += ["folio_secondary.der"]
  elif CONFIG["MOZ_UPDATE_CHANNEL"] in (
@@ -6382,9 +6382,9 @@
      DEFINES["UNICODE"] = True
      DEFINES["_UNICODE"] = True
      USE_STATIC_MSVCRT = True
-+    # Folio (2026-12-18): no Control Flow Guard for this STATIC-CRT program. Cross-built (clang-cl + lld + xwin CRT), the static
++    # Dutil (2026-12-18): no Control Flow Guard for this STATIC-CRT program. Cross-built (clang-cl + lld + xwin CRT), the static
 +    # CRT's startup table holds functions missing from the CFG table, so Windows kills it at start (0xC0000409,
-+    # FAST_FAIL_GUARD_ICALL_CHECK_FAILURE): every Windows update failed and Folio would not start after one.
++    # FAST_FAIL_GUARD_ICALL_CHECK_FAILURE): every Windows update failed and Dutil would not start after one.
 +    LDFLAGS += ["-guard:no"]
  
      # Pick up nsWindowsRestart.cpp
@@ -6395,7 +6395,7 @@
        throw Components.Exception("", Cr.NS_ERROR_INVALID_ARG);
      }
  
-+    // Folio: Settings > Privacy and security > "Check for Folio updates". Off = no automatic checks at all;
++    // Dutil: Settings > Privacy and security > "Check for Dutil updates". Off = no automatic checks at all;
 +    // "Check for updates" pressed by hand (a foreground check) still works.
 +    if (
 +      checkType == Ci.nsIUpdateChecker.BACKGROUND_CHECK &&
@@ -6415,7 +6415,7 @@
    }
  }
 +
-+/* Folio (2026-11-26): the illustration is as big as the new tab's F (150 px), centered beside the text. */
++/* Dutil (2026-11-26): the illustration is as big as the new tab's F (150 px), centered beside the text. */
 +.felt-privacy-container { align-items: center; }
 +.img-container > img, .img-container > img.no-connection {
 +  width: 230px !important; height: auto; margin-block-start: 0 !important; margin-inline-end: 24px !important;
@@ -6425,7 +6425,7 @@
 +/* Centered in the page like the new tab's logo and clock. */
 +body.felt-privacy-body { justify-content: center !important; padding-block: 0 !important; }
 +
-+/* Folio (2026-12-05): like the new tab: the F (150 px, the window's accent) ABOVE the text, both centered.
++/* Dutil (2026-12-05): like the new tab: the F (150 px, the window's accent) ABOVE the text, both centered.
 +   Before, a fixed lavender/orange picture sat small and left of the text. */
 +.felt-privacy-container { flex-direction: column !important; align-items: center !important; }
 +.felt-privacy-container > .container { width: fit-content !important; max-width: min(640px, 92vw); }
@@ -6455,7 +6455,7 @@
 -   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
 -<svg xmlns="http://www.w3.org/2000/svg" width="50" height="40" fill="none"><g clip-path="url(#a)"><path fill="url(#b)" d="M1.922 30.304c.01.067-.048.155-.211.279l-.002-.001c-.445.338-1.745 1.147-1.706 2.427.048 1.596 2.905.358 3.142 1.122.204.657-1.16 1.136-.707 1.923.866 1.505 4.237-.034 6.092 1.137 3.249 2.051 1.34 5.125-.292 8.605-.705 1.503-1.505 2.977-2.121 4.796 1.051.224 2.087.406 3.121.563 8.611 1.304 16.571.868 21.74.212 2.788-.353 4.792-.793 5.582-1.007.004 0 .445-3.11.655-4.41.738-4.58 3.894-10.886 6.772-14.095 5.403-6.02 6.2-4.493 5.862-6.296-.135-.717-1.733-.714-1.881-1.428-.108-.523 2.115-.483 1.818-1.615-.334-1.271-2.177-.812-2.808-1.13-6.035 1.22-10.764-.046-16.144 1.13l-6.384 7.831c-7.323-2.085-13.194-2.489-22.528-.043Z"/><path fill="url(#c)" d="M1.706 30.587c.163-.124.22-.212.212-.28 9.335-2.445 15.207-2.04 22.532.044 4.664 1.328 16.838-7.81 22.532-8.96.632.317 2.474-.142 2.809 1.129.297 1.132-1.927 1.092-1.818 1.614.147.715 1.746.712 1.88 1.429.339 1.803-.458.275-5.862 6.297-2.88 3.208-6.035 9.514-6.773 14.093-.206 1.281-.673 4.404-.673 4.404s-.207.063-.582.144c-.243.053-.899.207-1.9.388-.808.146-1.84.307-3.065.462-5.449.69-14.672 1.242-24.564-.672a4.47 4.47 0 0 1-.357-.094s.245-.693.66-1.638c.458-1.044 1.104-2.382 1.472-3.167 1.63-3.48 3.476-6.51.32-8.584-1.833-1.206-5.227.367-6.093-1.137-.453-.787.91-1.266.707-1.923-.237-.765-3.094.474-3.142-1.122-.04-1.28 1.261-2.09 1.706-2.427Z" opacity=".6"/><path fill="url(#d)" d="M.83 29.235c.347-1.823 3.68-2.746 5.362-4.788.986-1.197.866-4.897.918-6.282l.002-.063c.081-2.104.256-3.778.689-7.648.41-3.669 1.445-6.641 3.002-7.312 1.445-.623 3.476 1.116 6.285 4.323 1.662 1.896 3.239 4.025 3.335 4.134.153.175.383.285.985.259.133-.006.243-.026.337-.062.733-.284.371-1.607.901-5.618C23.16 2.291 24.14-.01 25.934 0c1.559.01 4.506 3.198 6.838 6.15 1.931 2.446 2.082 2.7 2.828 3.577.872 1.023 2.346 2.968 3.825 4.733 1.347 1.607 2.7 3.067 3.605 3.544 2.413 1.275 3.794.538 4.606 1.808.727 1.136-1.057 1.17-.797 1.476.035.041.084.072.14.1-4.067.823-5.87 5.127-7.557 4.225-.464-.951-1.02-1.586-1.696-1.968-.966-.546-2.179-.583-3.723-.302-2.294.417-3.988 2.818-6.1 5.311-.232.276-.46.555-.676.838a1.826 1.826 0 0 0-.225.389c-.643.758-.957.932-1.513.774-7.323-2.085-14.234-2.797-23.568-.351-.038-.284-1.252-.235-1.092-1.07Z"/><path fill="url(#e)" d="M18.471 23.301s4.58-2.436 6.133-3.116c1.583-.692 2.715-1.49 3.463-1.929 1.83-1.071.157-4.833 3.874-5.969 3.562-1.088 12.53 4.224 6.858 10.322-5.671 6.098-17.15 7.048-19.224 5.096-2.074-1.951-1.165-4.16-1.104-4.404Z" opacity=".7"/><path fill="url(#f)" d="M36.956 14.155c-1.635-1.635-3.991-2.872-6.118-1.585-2.126 1.286-2.13 4.167-1.734 5.501.396 1.335 1.236 3.651 1.781 4.196.545.544 4.072-1.253 6.001-2.638 1.93-1.385 2.989-2.556.07-5.473v-.001Z" opacity=".7"/><path fill="url(#g)" d="M33.975 12.238c-1.027-.318-2.109-.288-3.136.333a3.41 3.41 0 0 0-.319.221c-3.286-.594-7.399-.901-8.776-.992.733-.284.372-1.607.901-5.618.513-3.887 1.494-6.189 3.289-6.178 1.558.01 4.506 3.198 6.838 6.15 1.93 2.446 2.081 2.7 2.828 3.577.871 1.023 2.345 2.968 3.824 4.733l-.95-.037c-1.31-1.15-3.011-1.937-4.499-2.19Z"/><path fill="url(#h)" d="M7.112 18.105c.081-2.104.256-3.778.688-7.648.41-3.669 1.446-6.641 3.003-7.312 1.445-.623 3.476 1.116 6.284 4.322 1.663 1.897 2.078 2.46 3.064 3.75.109.142.175.275.27.385a340.715 340.715 0 0 0-5.438 2.133c-3.515 1.418-6.46 3.362-7.872 4.369h.001Z"/><path fill="url(#i)" d="M23.575 25.516c-.9.3-2.062-.132-2.606-2.234-.08-.311-.285-.89-.123-1.063.321-.347 1.088-.668 2.25-1.212.376-.176.793-.461.964-.396.286.11.451.664.735 1.81.515 2.074-.553 2.873-1.22 3.095Z"/><path fill="#fff" d="M23.336 23.423a.68.68 0 1 1 1.336-.251.68.68 0 0 1-1.336.25Z"/><path fill="url(#j)" d="M34.57 15.462c1.077-.037 1.933 1.163 2.522 2.903.123.362.189.677.213.953.108 1.227-.629 1.671-1.158 1.847-.319.105-.923.227-1.537-.125-.47-.27-.945-.817-1.3-1.866-.78-2.297-.539-3.651 1.26-3.712Z"/><path fill="#fff" d="M36.005 18.657a.653.653 0 1 1 .347 1.258.653.653 0 0 1-.347-1.258Z"/><path fill="#FFC635" d="M26.863 28.348c2.11-2.493 4.844-4.587 7.138-5.004 1.545-.28 2.757-.244 3.724.302.677.382 1.233 1.017 1.695 1.968.027.055.055.105.08.162 1.274 2.778.637 7.178-5.586 8.539-3.453.755-8.996-2.319-7.954-4.74.057-.131.128-.261.225-.389.216-.283.445-.562.678-.838Z"/><path fill="#00073A" d="M35.591 26.513c-1.43.12-2.343-.987-2.209-1.665.095-.482.608-1.086 1.69-1.174 1.224-.1 1.933.367 2.164.838.286.58-.14 1.875-1.645 2Z"/></g><defs><linearGradient id="b" x1="25.145" x2="24.446" y1="6.967" y2="91.615" gradientUnits="userSpaceOnUse"><stop stop-color="#F60"/><stop offset=".207" stop-color="#FF9C00"/><stop offset=".519" stop-color="#F60"/><stop offset=".856" stop-color="#FB2872"/></linearGradient><linearGradient id="c" x1="24.234" x2="31.416" y1="23.247" y2="72.496" gradientUnits="userSpaceOnUse"><stop offset=".151" stop-color="#FFEB49"/><stop offset=".343" stop-color="#FFC735" stop-opacity=".73"/><stop offset=".581" stop-color="#FF9D1E" stop-opacity=".421"/><stop offset=".778" stop-color="#FF7F0E" stop-opacity=".194"/><stop offset=".923" stop-color="#FF6D03" stop-opacity=".053"/><stop offset="1" stop-color="#F60" stop-opacity="0"/></linearGradient><linearGradient id="d" x1="24.162" x2="24.65" y1="6.606" y2="65.617" gradientUnits="userSpaceOnUse"><stop stop-color="#FE5B15"/><stop offset=".075" stop-color="#FE6F0E"/><stop offset=".213" stop-color="#FE8F03"/><stop offset=".289" stop-color="#FF9C00"/><stop offset=".519" stop-color="#F60"/><stop offset=".856" stop-color="#FB2872"/></linearGradient><linearGradient id="g" x1="29.976" x2="25.888" y1="10.934" y2="-3.838" gradientUnits="userSpaceOnUse"><stop stop-color="#F60" stop-opacity="0"/><stop offset=".016" stop-color="#F60" stop-opacity=".172"/><stop offset=".036" stop-color="#F60" stop-opacity=".364"/><stop offset=".057" stop-color="#F60" stop-opacity=".535"/><stop offset=".079" stop-color="#F60" stop-opacity=".679"/><stop offset=".102" stop-color="#F60" stop-opacity=".796"/><stop offset=".125" stop-color="#F60" stop-opacity=".886"/><stop offset=".151" stop-color="#F60" stop-opacity=".95"/><stop offset=".18" stop-color="#F60" stop-opacity=".988"/><stop offset=".217" stop-color="#F60"/><stop offset=".611" stop-color="#FD4737"/><stop offset=".995" stop-color="#FB2872"/></linearGradient><linearGradient id="h" x1="13.304" x2="8.292" y1="13.683" y2="1.022" gradientUnits="userSpaceOnUse"><stop stop-color="#F60" stop-opacity="0"/><stop offset=".029" stop-color="#F60" stop-opacity=".172"/><stop offset=".067" stop-color="#F60" stop-opacity=".364"/><stop offset=".106" stop-color="#F60" stop-opacity=".535"/><stop offset=".147" stop-color="#F60" stop-opacity=".679"/><stop offset=".189" stop-color="#F60" stop-opacity=".796"/><stop offset=".234" stop-color="#F60" stop-opacity=".886"/><stop offset=".282" stop-color="#F60" stop-opacity=".95"/><stop offset=".335" stop-color="#F60" stop-opacity=".988"/><stop offset=".405" stop-color="#F60"/><stop offset=".706" stop-color="#FD4737"/><stop offset="1" stop-color="#FB2872"/></linearGradient><linearGradient id="i" x1="22.205" x2="23.372" y1="19.387" y2="25.513" gradientUnits="userSpaceOnUse"><stop offset=".157" stop-color="#A030B9"/><stop offset=".875" stop-color="#00073A"/></linearGradient><linearGradient id="j" x1="34.417" x2="35.482" y1="13.835" y2="20.897" gradientUnits="userSpaceOnUse"><stop offset=".157" stop-color="#A030B9"/><stop offset=".875" stop-color="#00073A"/></linearGradient><radialGradient id="e" cx="0" cy="0" r="1" gradientTransform="matrix(-8.68143 0 0 -10.9212 21.594 14.586)" gradientUnits="userSpaceOnUse"><stop stop-color="#D81F60" stop-opacity=".5"/><stop offset=".221" stop-color="#D81F60" stop-opacity=".486"/><stop offset=".389" stop-color="#D81F60" stop-opacity=".441"/><stop offset=".541" stop-color="#D81F60" stop-opacity=".366"/><stop offset=".681" stop-color="#D81F60" stop-opacity=".259"/><stop offset=".814" stop-color="#D81F60" stop-opacity=".123"/><stop offset=".91" stop-color="#D81F60" stop-opacity="0"/></radialGradient><radialGradient id="f" cx="0" cy="0" r="1" gradientTransform="rotate(180 17.005 10.255) scale(8.63633)" gradientUnits="userSpaceOnUse"><stop offset=".628" stop-color="#D81F60" stop-opacity="0"/><stop offset=".704" stop-color="#D81F60" stop-opacity=".017"/><stop offset=".775" stop-color="#D81F60" stop-opacity=".069"/><stop offset=".843" stop-color="#D81F60" stop-opacity=".156"/><stop offset=".911" stop-color="#D81F60" stop-opacity=".279"/><stop offset=".976" stop-color="#D81F60" stop-opacity=".435"/><stop offset="1" stop-color="#D81F60" stop-opacity=".5"/></radialGradient><clipPath id="a"><path fill="#fff" d="M0 0h50v40H0z"/></clipPath></defs></svg>
 +<svg xmlns="http://www.w3.org/2000/svg" width="50" height="40" viewBox="0 0 50 40" fill="none">
-+<!-- Folio illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
++<!-- Dutil illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
 +<defs>
 +  <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b4f5"/><stop offset="1" stop-color="#5f50a3"/></linearGradient>
 +  <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9cffa"/><stop offset="1" stop-color="#7a6bbf"/></linearGradient>
@@ -6474,7 +6474,7 @@
 -   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 -<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" fill="none" viewBox="0 0 80 60"><g clip-path="url(#a)"><mask id="b" width="80" height="60" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:luminance"><path fill="#fff" d="M80 0H0v60h80z"/></mask><g mask="url(#b)"><path fill="url(#c)" fill-opacity=".2" d="M80 0H0v60h80z"/><path fill="url(#d)" d="M28.44 132.378a18.9 18.9 0 0 0 4.095-3.117c2.04-2.055 3.283-3.791 3.023-6.854-.324-3.855-2.514-7.9-5.312-10.519-3.127-2.923-6.903-2.524-10.669-4.025-15.542-6.21-16.15-22.002-15.128-37.3C5.242 58.747-7.856 53.7-7.856 53.7S-4.2 59.91-10.6 65.655c-7.402 6.649-14.53 16.151-14.225 30.436.015.669.14 2.38.14 2.38s-.494-.24-1.143-.913c-.833-.863-1.162-1.412-1.162-1.412s-.27 4.075 1.646 10.285c2.853 9.248 8.779 17.363 17.902 22.949 9.651 5.911 25.523 8.894 35.878 2.998z"/><path fill="url(#e)" d="M69.85 50.503c-.629-1.606-4.414-.908-6.734-2.848-.883-.738-1.436-2.255-1.83-3.646-.215-.748-.384-1.462-.534-1.995-.908-3.213-1.162-4.779-2.634-9.468-1.317-4.2-2.878-7.69-4.683-7.87-1.79-.18-3.671 1.99-6.155 6.185-1.402 2.369-2.325 4.479-3.337 5.99-.05.075-.1.155-.15.224-.06.085-2.509-.124-3.621 0-.135.015-.25-.054-.36-.204-.503-.678-.947-3.008-2.847-6.838-2.305-4.644-4.085-5.732-6.096-5.303-1.695.36-3.7 5.268-5.097 9.762-1.058 3.402-.998 3.77-1.402 5.023-.424 1.336-.928 3.027-1.546 4.598-.673 1.716-1.486 3.282-2.489 4.08-2.444 1.94-4.853 1.297-5.686 2.804-.673 1.217.818 1.227.873 1.531 7.786-.574 13.572 8.828 16.355 10.759 12.43 8.624 21.623.534 23.932-.414 3.955-1.616 8.425-10.04 13.153-10.644-.33-.43 1.267-.748.883-1.736z"/><path fill="#ffc635" d="M40.944 52.745c-1.75.285-3.002 1.377-4.29 2.664-.977.977-1.98 2.075-3.246 3.012-2.823 2.095 1.326 9.248 10.245 8.305 6.494-.688 8.958-5.97 6.374-8.175-.05-.045-.11-.075-.164-.115-3.287-2.454-5.248-6.284-8.919-5.69"/><path fill="url(#f)" d="M48.991 52.343c1.686-.035 2.973.608 2.838-1.816-.194-3.417-1.172-4.32-2.898-4.21-1.86.12-2.204 1.686-2.254 4.4-.04 1.99 1.436 1.64 2.319 1.62z"/><path fill="#fff" d="M49.893 49.61a.813.813 0 1 0 0-1.626.813.813 0 0 0 0 1.626"/><path fill="url(#g)" d="M33.428 52.347c1.701-.035 2.778.394 2.863-1.078.185-3.202-.439-5.132-2.813-4.953-1.496.115-2.155 1.78-2.27 4.005-.14 2.744 1.317 2.04 2.22 2.02z"/><path fill="#fff" d="M34.586 49.558a.818.818 0 0 0 0-1.636.82.82 0 0 0-.818.818c0 .449.369.818.818.818"/><path fill="#00073a" d="M41.643 54.688c-1.407-.015-2.175.578-2.4 1.132-.279.688.315 2.13 2.04 2.15 1.642.02 2.594-1.317 2.385-2.08-.15-.544-.783-1.187-2.025-1.202"/><path fill="url(#h)" d="M61.286 44.007c-.214-.748-.384-1.461-.534-1.995-.907-3.212-1.162-4.778-2.633-9.467-1.317-4.2-2.878-7.691-4.684-7.87-1.79-.18-3.67 1.99-6.155 6.184-1.401 2.37-2.324 4.48-3.337 5.99 1.801.036 5.557.37 9.053 2.415 3.287 1.915 6.654 3.85 8.285 4.748z"/><path fill="url(#i)" d="M39.818 36.863c-.504-.678-.948-3.008-2.848-6.838-2.305-4.644-4.085-5.731-6.095-5.302-1.696.359-3.701 5.267-5.098 9.761-1.058 3.402-.998 3.77-1.402 5.023-.424 1.337-.927 3.027-1.546 4.599 1.541-.843 5.048-2.849 8.474-4.849 3.178-1.855 6.57-2.304 8.515-2.394"/><path fill="url(#j)" d="M71.705 54.23c-.145-1.456-1.9-1.526-2.474-1.81a.8.8 0 0 1-.264-.19c-4.729.604-9.821 3.94-13.777 5.557-2.31.943-4.03 1.023-5.162.758 2.583 2.205.12 7.487-6.375 8.175-8.913.943-13.068-6.21-10.245-8.304 1.267-.938 2.27-2.03 3.247-3.013-1.73 1.431-2.634 2.33-3.586 2.873-2.943 1.68-9.757-6.325-17.548-5.756 0 .025 0 .055-.015.085-.384.668-2.937.374-3.052 2.005-.095 1.336 2.394.823 2.384 1.431-.015.833-1.81 1.167-1.81 2.005 0 2.1 1.81.285 9.157 5.916 3.916 2.998 4.58 8.624 4.225 14.924-.18 3.162-1.482 10.16-1.666 13.866-.304 6.075.624 11.188-.31 15.203-.09.374-.199.738-.319 1.098a9.5 9.5 0 0 1-.638 1.476c-1.297 2.349-2.763 3.99-3.412 7.966-1.431 8.748 8.09 12.035 7.986 12.065-.02.005-.055.015-.09.02q.734.089 1.422.17c2.08.254 7.212.972 7.212.972s-.424 2.08-.658 2.769c-.06.179-.115.364-.165.543-.364 1.332-.364 2.569-.035 3.128.998 1.686 7.188 1.431 7.477-.559.14-.972.235-2.165.29-3.516.239-.01.478-.02.698-.02.17 0 .334.01.504.015.054 1.351.15 2.544.289 3.516.29 1.99 6.48 2.245 7.477.559.309-.524.324-1.671.015-2.918-.02-.075-.035-.145-.055-.22-.05-.174-.1-.349-.16-.528-.18-.524-.369-1.282-.524-2.04 2.045-.295 5.083-.823 9.592-1.736.22-.045.434-.08.644-.115.024-.04.08-.075.18-.105 4.04-1.396 8.628-7.586 6.508-13.372-1.212-3.312-3.461-4.883-4.723-7.093-2.609-4.579-.619-5.651-1.766-17.871-.499-5.323-1.895-11.592-2.464-14.84-1.122-6.444-.045-12.18 3.447-14.848 4.04-3.088 6.14-2.39 6.33-4.046.09-.783-1.178-.932-1.148-1.715.05-1.232 3.462-1.252 3.337-2.48z"/><path fill="url(#k)" d="m27.023-1.815 3.24-.779 1.276 5.31-3.24.779z"/><path fill="#2919ff" d="m27.023-1.815 3.24-.779 1.276 5.31-3.24.779z"/><path fill="#f942ff" d="m41.126 10.565-1.532-3.381-5.542 2.511 1.532 3.382z"/><path fill="url(#l)" d="m16.889 12.723-2.493 2.21 3.622 4.086 2.493-2.21z"/><path fill="#9a2fff" d="m16.889 12.723-2.493 2.21 3.622 4.086 2.493-2.21z"/><path fill="#f942ff" d="M67.58 14.8c-.54-.552-.76-.817-.716-1.008.043-.19.359-.329 1.088-.585.984-.337 2.464-.852 2.866-2.55.401-1.698-.7-2.816-1.432-3.557-.54-.55-.765-.812-.717-1.007l.01-.04c.052-.067.345-.203.526-.283.345-.153.824-.373 1.236-.76-.746-.583-1.477-1.177-2.15-1.834a7 7 0 0 1-.22.103c-.652.292-1.744.79-2.072 2.192-.401 1.698.7 2.816 1.432 3.556.54.551.765.813.717 1.008-.05.194-.36.329-1.089.585-.983.337-2.464.851-2.866 2.55-.277 1.197.181 2.108.737 2.802.232.29.482.54.695.755z"/><path fill="#9a2fff" d="M54.576 3.924c.61-.869 1.2-1.741 1.776-2.626-3.98-3.024-8.227-2.084-8.443-2.03l.715 3.073c.151-.036 3.126-.642 5.952 1.583"/><path fill="url(#m)" d="M68.294 31.812c.978-.41 1.944-.831 2.903-1.273-1.752-4.681-5.845-6.152-6.056-6.223l-1.037 2.98c.148.052 2.987 1.126 4.19 4.516"/><path fill="#9a2fff" d="M68.294 31.812c.978-.41 1.944-.831 2.903-1.273-1.752-4.681-5.845-6.152-6.056-6.223l-1.037 2.98c.148.052 2.987 1.126 4.19 4.516"/><path fill="#f942ff" d="M14.038 30.05q1.092-1.496 2.125-3.02c-4.57-3.604-9.527-2.6-9.784-2.542l.76 3.592c.18-.04 3.649-.676 6.893 1.97z"/><path fill="#2919ff" d="M18.017 10.13a1.567 1.567 0 1 0 0-3.134 1.567 1.567 0 0 0 0 3.134M73.34 22.153a1.567 1.567 0 1 0 0-3.134 1.567 1.567 0 0 0 0 3.134"/><path fill="url(#n)" d="M46.663 17.877a1.458 1.458 0 1 0 0-2.916 1.458 1.458 0 0 0 0 2.916"/><path fill="#9a2fff" d="M46.663 17.877a1.458 1.458 0 1 0 0-2.916 1.458 1.458 0 0 0 0 2.916"/><path fill="#bf46ff" d="M11.413 4.883c-.415.651-.578.955-.495 1.132l-2.484 1.16c-.733-1.583.113-2.903.678-3.775.415-.652.577-.95.495-1.133s-.422-.25-1.186-.35C7.387 1.789 5.83 1.59 5.097.006c-.608-1.304-.057-2.37.275-3.002.035-.065.072-.141.11-.218.935.1 1.877.117 2.823.115-.084.558-.325 1.027-.501 1.36-.094.175-.24.463-.24.548l.018.037c.082.184.42.25 1.186.35 1.033.13 2.59.328 3.323 1.912s-.113 2.903-.678 3.776"/><path fill="url(#o)" d="M11.413 4.883c-.415.651-.578.955-.495 1.132l-2.484 1.16c-.733-1.583.113-2.903.678-3.775.415-.652.577-.95.495-1.133s-.422-.25-1.186-.35C7.387 1.789 5.83 1.59 5.097.006c-.608-1.304-.057-2.37.275-3.002.035-.065.072-.141.11-.218.935.1 1.877.117 2.823.115-.084.558-.325 1.027-.501 1.36-.094.175-.24.463-.24.548l.018.037c.082.184.42.25 1.186.35 1.033.13 2.59.328 3.323 1.912s-.113 2.903-.678 3.776"/><path fill="#9a2fff" d="M11.413 4.883c-.415.651-.578.955-.495 1.132l-2.484 1.16c-.733-1.583.113-2.903.678-3.775.415-.652.577-.95.495-1.133s-.422-.25-1.186-.35C7.387 1.789 5.83 1.59 5.097.006c-.608-1.304-.057-2.37.275-3.002.035-.065.072-.141.11-.218.935.1 1.877.117 2.823.115-.084.558-.325 1.027-.501 1.36-.094.175-.24.463-.24.548l.018.037c.082.184.42.25 1.186.35 1.033.13 2.59.328 3.323 1.912s-.113 2.903-.678 3.776"/></g></g><defs><linearGradient id="c" x1="17.733" x2="88.895" y1="3.237" y2="12.445" gradientUnits="userSpaceOnUse"><stop stop-color="#b89cff"/><stop offset=".712" stop-color="#ff9565"/></linearGradient><linearGradient id="d" x1="-22.631" x2="17.028" y1="58.867" y2="137.581" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeb49"/><stop offset=".45" stop-color="#f60"/><stop offset=".53" stop-color="#fe6009"/><stop offset=".68" stop-color="#fd5322"/><stop offset=".86" stop-color="#fc3c4c"/><stop offset="1" stop-color="#fb2872"/></linearGradient><linearGradient id="e" x1="42.032" x2="42.925" y1="27.973" y2="157.408" gradientUnits="userSpaceOnUse"><stop stop-color="#f60"/><stop offset=".24" stop-color="#ff9c00"/><stop offset=".31" stop-color="#ff9200"/><stop offset=".44" stop-color="#ff7900"/><stop offset=".52" stop-color="#f60"/><stop offset=".96" stop-color="#fb2872"/></linearGradient><linearGradient id="f" x1="48.093" x2="49.644" y1="44.392" y2="52.537" gradientUnits="userSpaceOnUse"><stop offset=".16" stop-color="#a030b9"/><stop offset=".88" stop-color="#00073a"/></linearGradient><linearGradient id="g" x1="32.939" x2="33.997" y1="44.775" y2="51.793" gradientUnits="userSpaceOnUse"><stop offset=".16" stop-color="#a030b9"/><stop offset=".88" stop-color="#00073a"/></linearGradient><linearGradient id="h" x1="53.248" x2="57.324" y1="37.443" y2="19.418" gradientUnits="userSpaceOnUse"><stop stop-color="#f60" stop-opacity="0"/><stop offset=".03" stop-color="#f60" stop-opacity=".17"/><stop offset=".07" stop-color="#f60" stop-opacity=".36"/><stop offset=".11" stop-color="#f60" stop-opacity=".53"/><stop offset=".16" stop-color="#f60" stop-opacity=".68"/><stop offset=".2" stop-color="#f60" stop-opacity=".8"/><stop offset=".25" stop-color="#f60" stop-opacity=".89"/><stop offset=".3" stop-color="#f60" stop-opacity=".95"/><stop offset=".36" stop-color="#f60" stop-opacity=".99"/><stop offset=".43" stop-color="#f60"/><stop offset=".72" stop-color="#fd4737"/><stop offset="1" stop-color="#fb2872"/></linearGradient><linearGradient id="i" x1="30.549" x2="26.472" y1="36.959" y2="18.934" gradientUnits="userSpaceOnUse"><stop stop-color="#f60" stop-opacity="0"/><stop offset=".03" stop-color="#f60" stop-opacity=".17"/><stop offset=".07" stop-color="#f60" stop-opacity=".36"/><stop offset=".11" stop-color="#f60" stop-opacity=".53"/><stop offset=".16" stop-color="#f60" stop-opacity=".68"/><stop offset=".2" stop-color="#f60" stop-opacity=".8"/><stop offset=".25" stop-color="#f60" stop-opacity=".89"/><stop offset=".3" stop-color="#f60" stop-opacity=".95"/><stop offset=".36" stop-color="#f60" stop-opacity=".99"/><stop offset=".43" stop-color="#f60"/><stop offset=".71" stop-color="#fd4737"/><stop offset=".98" stop-color="#fb2872"/></linearGradient><linearGradient id="j" x1="42.885" x2="38.62" y1="31.421" y2="153.624" gradientUnits="userSpaceOnUse"><stop offset=".02" stop-color="#ff7408"/><stop offset=".03" stop-color="#ffaf28"/><stop offset=".04" stop-color="#ffc534"/><stop offset=".05" stop-color="#ffd63d"/><stop offset=".06" stop-color="#ffe244"/><stop offset=".07" stop-color="#ffe947"/><stop offset=".11" stop-color="#ffeb49"/><stop offset=".21" stop-color="#ffc936"/><stop offset=".43" stop-color="#ff7508"/><stop offset=".47" stop-color="#f60"/><stop offset=".85" stop-color="#fb2872"/></linearGradient><linearGradient id="k" x1="29.781" x2="28.522" y1="-8.59" y2="14.098" gradientUnits="userSpaceOnUse"><stop offset=".31" stop-color="#e752ff"/><stop offset=".35" stop-color="#dd4fff"/><stop offset=".42" stop-color="#c347ff"/><stop offset=".5" stop-color="#983bff"/><stop offset=".6" stop-color="#5e2aff"/><stop offset=".69" stop-color="#271aff"/></linearGradient><linearGradient id="l" x1="11.472" x2="22.824" y1="9.349" y2="33.125" gradientUnits="userSpaceOnUse"><stop offset=".31" stop-color="#e752ff"/><stop offset=".35" stop-color="#dd4fff"/><stop offset=".42" stop-color="#c347ff"/><stop offset=".5" stop-color="#983bff"/><stop offset=".6" stop-color="#5e2aff"/><stop offset=".69" stop-color="#271aff"/></linearGradient><linearGradient id="m" x1="55.514" x2="80.114" y1="26.785" y2="29.586" gradientUnits="userSpaceOnUse"><stop offset=".31" stop-color="#e752ff"/><stop offset=".35" stop-color="#dd4fff"/><stop offset=".42" stop-color="#c347ff"/><stop offset=".5" stop-color="#983bff"/><stop offset=".6" stop-color="#5e2aff"/><stop offset=".69" stop-color="#271aff"/></linearGradient><linearGradient id="n" x1="51.37" x2="46.363" y1="4.472" y2="17.18" gradientUnits="userSpaceOnUse"><stop offset=".31" stop-color="#e752ff"/><stop offset=".35" stop-color="#dd4fff"/><stop offset=".42" stop-color="#c347ff"/><stop offset=".5" stop-color="#983bff"/><stop offset=".6" stop-color="#5e2aff"/><stop offset=".69" stop-color="#271aff"/></linearGradient><linearGradient id="o" x1="21.43" x2="-15.815" y1="1.265" y2="-7.995" gradientUnits="userSpaceOnUse"><stop offset=".31" stop-color="#271aff"/><stop offset=".4" stop-color="#5e2aff"/><stop offset=".5" stop-color="#983bff"/><stop offset=".58" stop-color="#c347ff"/><stop offset=".65" stop-color="#dd4fff"/><stop offset=".69" stop-color="#e752ff"/></linearGradient><clipPath id="a"><path fill="#fff" d="M0 0h80v60H0z"/></clipPath></defs></svg>
 +<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60" fill="none">
-+<!-- Folio illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
++<!-- Dutil illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
 +<defs>
 +  <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b4f5"/><stop offset="1" stop-color="#5f50a3"/></linearGradient>
 +  <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9cffa"/><stop offset="1" stop-color="#7a6bbf"/></linearGradient>
@@ -6493,7 +6493,7 @@
 -   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
 -<svg xmlns="http://www.w3.org/2000/svg" width="50" height="40" fill="none"><g clip-path="url(#a)"><path fill="url(#b)" d="M44.334 5.63c-.848.998-.927 1.831-.927 1.831s-.082-.787-1.008-1.831c-1.47-1.649-5.76-1.182-5.102 2.753.631 3.792 6.103 7.91 6.11 7.914 0 0 5.47-4.208 6.112-7.996.653-3.853-3.795-4.312-5.185-2.671Z"/><path fill="url(#c)" d="M29.51.16c2.876.864-1.469 17.615-1.469 17.615l-14.814-3.82s2.326-3.064 5.924-6.812C22.508 3.646 27.055-.58 29.51.16Z"/><path fill="url(#d)" d="M34.055 55.455c-6.273-11.66-3.153-19.734-3.153-19.734.715-.075 11.192-5.641 11.83-6.121 1.412-1.067 5.236-5.7 2.073-6.91-2.021-.771-4.441-.057-6.563-1.245-3.792-2.126-3.95-6.061-8.381-8.277-3.587-1.795-7.465-2.043-7.465-2.043s.6-9.615-.919-10.864c-1.648-1.358-4.959.452-9.357 5.033-3.4 3.544-5.016 6.072-7.412 10.747C1.868 21.581.601 27.373.235 33.545c-.513 8.664-1.113 18.883 1.124 27.44 3.895.319 32.918-4.406 32.692-5.523l.003-.007Z"/><path fill="url(#e)" d="M34.384 55.587c-.732-.456-6.172-10.187-3.479-19.882.502.076 11.185-5.626 11.823-6.11.848-.64 2.565-2.568 3.118-4.266l-3.024-1.376c.122.299-6.165 5.272-14.743 2.876-3.608-1.009-7.717-2.37-11.508-2.132-8.438.524-11.062 3.827-10.2 5.044.56.79 2.56-.959 2.168-.269-.273.481-3.562 2.237-2.75 3.515.811 1.279 3.277-.732 3.235-.162-.04.546-2.833 1.94-2.044 2.916.931 1.153 4.643-2.039 6.819-.947 5.2 2.606-5.087 14.85-.962 24.416.37.854 22.71-2.91 21.555-3.627l-.008.004Z" opacity=".6"/><path fill="url(#f)" d="M32.294 27.476c-.391.018 1.724 3.328 6.187 4.581 1.95-.955 3.917-2.209 4.251-2.46 1.411-1.065 5.235-5.698 2.072-6.908-1.192-.456-2.525-.395-3.85-.513-4.254 1.67-3.073 5.066-8.663 5.3h.003Z"/><path fill="url(#g)" d="M32.27 52.086s-3.698-8.617-1.303-16.348c-3.393.345-6.078 3.06-7.87 5.76-1.56 2.348-4.158 7.16-3.337 10.14.866 3.145 12.51.452 12.51.452v-.004Z" opacity=".97"/><path fill="url(#h)" d="M29.524 21.908c.247.223.47-.254.255-.549-.506-.697-1.264-1.4-2.348-1.562-1.311-.198-2.172.384-2.733 1.052-.212.254.043.782.287.596.69-.535 1.638-.948 2.765-.6.69.215 1.297.636 1.774 1.063Z"/><path fill="#200041" d="M44.805 22.688a5.445 5.445 0 0 0-.954-.262c-.21.21-.356.476-.424.765-.155.736.491 2.162 1.914 2 .205-.024.405-.081.592-.17.24-1.004.018-1.895-1.13-2.333h.002Z"/></g><defs><linearGradient id="b" x1="36.079" x2="49.307" y1="2.531" y2="13.626" gradientUnits="userSpaceOnUse"><stop stop-color="#E752FF"/><stop offset=".11" stop-color="#DD4FFF"/><stop offset=".28" stop-color="#C347FF"/><stop offset=".51" stop-color="#983BFF"/><stop offset=".77" stop-color="#5E2AFF"/><stop offset="1" stop-color="#271AFF"/></linearGradient><linearGradient id="c" x1="26.026" x2="17.829" y1=".961" y2="23.614" gradientUnits="userSpaceOnUse"><stop offset=".01" stop-color="#FE5B15"/><stop offset=".39" stop-color="#E83C38"/><stop offset="1" stop-color="#FB2872"/></linearGradient><linearGradient id="d" x1="10.977" x2="32.239" y1="-4.931" y2="74.428" gradientUnits="userSpaceOnUse"><stop stop-color="#FC3953"/><stop offset=".12" stop-color="#FE561F"/><stop offset=".15" stop-color="#FE7112"/><stop offset=".19" stop-color="#FE8808"/><stop offset=".22" stop-color="#FE9702"/><stop offset=".25" stop-color="#FF9C00"/><stop offset=".36" stop-color="#F90"/><stop offset=".42" stop-color="#FF9100"/><stop offset=".48" stop-color="#FF8200"/><stop offset=".52" stop-color="#FF6E00"/><stop offset=".54" stop-color="#F60"/><stop offset="1" stop-color="#FB2872"/></linearGradient><linearGradient id="e" x1="24.845" x2="41.651" y1="24.447" y2="108.48" gradientUnits="userSpaceOnUse"><stop offset=".12" stop-color="#FFEB49"/><stop offset=".36" stop-color="#FFB52B" stop-opacity=".6"/><stop offset=".58" stop-color="#FF8A14" stop-opacity=".28"/><stop offset=".73" stop-color="#FF7005" stop-opacity=".08"/><stop offset=".8" stop-color="#F60" stop-opacity="0"/></linearGradient><linearGradient id="f" x1="35.741" x2="45.045" y1="23.144" y2="30.686" gradientUnits="userSpaceOnUse"><stop offset=".23" stop-color="#FFC638"/><stop offset="1" stop-color="#FFE85D"/></linearGradient><linearGradient id="g" x1="28.785" x2="37.633" y1="44.787" y2="29.027" gradientUnits="userSpaceOnUse"><stop offset=".11" stop-color="#FB2872" stop-opacity="0"/><stop offset=".21" stop-color="#F62670" stop-opacity=".05"/><stop offset=".38" stop-color="#EB206A" stop-opacity=".18"/><stop offset=".58" stop-color="#D81762" stop-opacity=".41"/><stop offset=".81" stop-color="#BE0B57" stop-opacity=".71"/><stop offset="1" stop-color="#A5004C"/></linearGradient><linearGradient id="h" x1="31.371" x2="26.467" y1="25.032" y2="18.22" gradientUnits="userSpaceOnUse"><stop offset=".16" stop-color="#A030B9"/><stop offset=".88" stop-color="#00073A"/></linearGradient><clipPath id="a"><path fill="#fff" d="M0 0h50v40H0z"/></clipPath></defs></svg>
 +<svg xmlns="http://www.w3.org/2000/svg" width="50" height="40" viewBox="0 0 50 40" fill="none">
-+<!-- Folio illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
++<!-- Dutil illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
 +<defs>
 +  <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b4f5"/><stop offset="1" stop-color="#5f50a3"/></linearGradient>
 +  <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9cffa"/><stop offset="1" stop-color="#7a6bbf"/></linearGradient>
@@ -6512,7 +6512,7 @@
 -   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 -<svg xmlns="http://www.w3.org/2000/svg" width="80" height="100" fill="none" viewBox="0 0 80 100"><g clip-path="url(#a)"><path fill="url(#b)" fill-opacity=".2" d="M0 0h80v100H0z"/><g clip-path="url(#c)"><path fill="url(#d)" d="M75.198 40.236c-.775-2.005-5.476-1.128-8.352-3.55-1.096-.923-1.786-2.81-2.272-4.545-.262-.93-.472-1.821-.656-2.494-1.123-4.005-1.445-5.958-3.263-11.797-1.635-5.232-3.578-9.586-5.817-9.817-2.22-.225-4.557 2.474-7.63 7.712-1.733 2.956-2.882 5.589-4.136 7.47-.065.085-.125.19-.184.276-.078.112-3.112-.152-4.49 0-.165.013-.309-.072-.453-.257-.624-.845-1.176-3.748-3.533-8.518-2.869-5.793-5.081-7.139-7.57-6.61-2.1.448-4.59 6.57-6.322 12.166-1.314 4.242-1.241 4.697-1.734 6.267-.532 1.67-1.155 3.774-1.917 5.734-.834 2.13-1.845 4.09-3.092 5.087-3.033 2.421-6.02 1.616-7.058 3.496-.834 1.518 1.01 1.531 1.083 1.914 9.658-.706 18.121 9.27 21.765 7.172 1.182-.68 3.757 1.167 5.904-.614 1.602-1.61 2.231-.071 4.41-.42 4.557-.74 3.662-1.062 7.733 2 .072.045 2.923-.683 2.996-.63 1.411.337 3.538.231 6.4-.95 4.905-2.012 11.221-6.175 17.091-6.928-.414-.534 1.576-.93 1.097-2.164"/><path fill="url(#e)" d="M30.02 42.542c2.108-.04 3.447.495 3.552-1.34.23-3.99-.545-6.392-3.493-6.168-1.851.145-2.678 2.21-2.823 4.995-.177 3.424 1.635 2.546 2.751 2.513zm1.432-5.516c.564 0 1.01.462 1.01 1.017s-.459 1.016-1.01 1.016a1.023 1.023 0 0 1-1.012-1.016c0-.555.46-1.017 1.012-1.017"/><path fill="url(#f)" d="M77.496 44.887c-.183-1.814-2.363-1.9-3.072-2.263q-.246-.118-.322-.237c-5.863.745-12.186 4.915-17.09 6.927-2.87 1.181-5.003 1.274-6.402.95-8.013-7.019-4.948-2.167-10.32-7.019-2.033-1.836-11.4 8.219-6.264 3.114-2.147 1.781-3.27 2.903-4.452 3.582-3.65 2.092-12.106-7.884-21.764-7.172 0 .033 0 .066-.013.106-.473.838-3.644.462-3.789 2.5-.118 1.663 2.974 1.03 2.955 1.782-.013 1.042-2.252 1.458-2.252 2.5 0 2.62 2.252.357 11.358 7.37 4.859 3.734 5.68 10.748 5.246 18.606-.223 3.939-1.838 12.668-2.068 17.286-.374 7.574.774 13.948-.381 18.955-.112.469-.243.924-.394 1.373-.217.64-.473 1.247-.794 1.841-1.609 2.929-3.428 4.974-4.242 9.929-1.786 10.906 10.039 15.01 9.914 15.036-.033 0-.065.014-.118.027q.908.108 1.766.218c2.58.316 4.826.62 6.75.89a19.7 19.7 0 0 0 2.462-7.099c.065 2.309.04 4.361-.086 6.011-.032.409-.105.89-.184 1.412-.203 1.22-.525 2.586-.814 3.457a9 9 0 0 0-.203.679c-.453 1.656-.453 3.207-.04 3.893 1.241 2.105 8.916 1.795 9.277-.699.178-1.208.296-2.699.368-4.381.302-.013.591-.027.873-.027.204 0 .42.007.624.027.072 1.682.184 3.167.368 4.387.367 2.481 8.036 2.798 9.277.7.387-.654.407-2.085.026-3.636-.026-.085-.046-.184-.072-.27-.053-.218-.125-.436-.197-.66-.223-.653-.46-1.597-.65-2.547 2.534-.363 6.296-1.029 11.903-2.164a48 48 0 0 1 .801-.145c.033-.046.105-.086.224-.139 5.016-1.741 10.701-9.461 8.075-16.672-1.503-4.124-4.294-6.083-5.856-8.834-3.244-5.708-.762-7.047-2.187-22.274-.623-6.638-2.35-14.45-3.06-18.494-1.391-8.023-.052-15.181 4.282-18.513 5.016-3.854 7.616-2.976 7.852-5.041.112-.97-1.458-1.161-1.418-2.144.052-1.538 4.294-1.564 4.143-3.095h.006-.033z"/><path fill="url(#g)" d="M30.5 43.26c1.267-.066 2.993-.693 3.072-2.065.23-3.992-.545-6.393-3.493-6.169-1.851.145-2.678 2.21-2.823 4.995-.085 1.656 1.103 3.127 2.79 3.233.139 0 .283.006.447 0h.007z"/><path fill="#ffc635" d="M39.351 43.033c-2.173.35-3.723 1.709-5.325 3.318-1.214 1.22-2.455 2.587-4.03 3.748-3.5 2.613 1.647 11.526 12.71 10.352 8.056-.858 11.115-7.443 7.905-10.194-.066-.053-.125-.112-.197-.165-4.07-3.054-6.513-7.818-11.07-7.072h.007z"/><path fill="#fff" d="M29.718 36.078c.565 0 1.011.462 1.011 1.016s-.46 1.016-1.01 1.016a1.023 1.023 0 0 1-1.012-1.016c0-.554.46-1.016 1.011-1.016"/><path fill="url(#h)" d="M50.4 43.239h.125c2.678-.106 3.184-2.527 2.908-4.777-.243-2.006-1.234-3.596-3.447-3.43-1.851.145-2.678 2.21-2.823 4.994-.092 1.88 1.431 3.233 3.244 3.226H50.4z"/><path fill="#fff" d="M49.625 36.078c.565 0 1.011.462 1.011 1.016s-.46 1.016-1.01 1.016a1.02 1.02 0 0 1-1.012-1.016c0-.554.453-1.016 1.011-1.016"/><path fill="url(#i)" d="M64.575 32.14c-.263-.93-.473-1.82-.663-2.493-1.123-4.005-1.445-5.958-3.263-11.797-1.635-5.232-3.579-9.587-5.824-9.818-2.22-.224-4.556 2.475-7.63 7.713-1.732 2.956-2.881 5.589-4.135 7.469 2.232.04 6.893.462 11.233 3.009 4.07 2.388 8.253 4.803 10.275 5.918z"/><path fill="url(#j)" d="M37.946 23.241c-.624-.844-1.176-3.747-3.533-8.517-2.869-5.787-5.081-7.14-7.57-6.611-2.1.448-4.59 6.571-6.322 12.166-1.314 4.242-1.241 4.698-1.734 6.268-.532 1.67-1.155 3.774-1.917 5.733 1.917-1.049 6.27-3.55 10.512-6.043 3.945-2.31 8.154-2.877 10.564-2.989z"/><path fill="#00073a" d="M40.204 45.469c-1.74-.013-2.699.72-2.981 1.418-.341.852.387 2.653 2.534 2.672 2.035.027 3.217-1.642 2.961-2.592-.184-.68-.965-1.478-2.514-1.498"/><path fill="url(#k)" d="M49.428 93.02c1.635-13.927-6.775-19.067-6.775-19.067s-7.978 5.925-5.824 19.76c1.72 11.085 3.132 13.638 4.215 20.678a1702 1702 0 0 1 2.245 15.148s.972-7.851 2.298-15.326c.946-5.344 2.83-12.543 3.835-21.192z" opacity=".6"/><path fill="url(#l)" d="m49.133 65.54-14.03 1.425-.585-5.793c-.388-3.892 2.442-7.37 6.31-7.765 3.873-.39 7.333 2.454 7.727 6.34l.584 5.793zM38.45 68.311l7.662-.778-.755-7.462c-.217-2.125-2.108-3.682-4.222-3.464s-3.657 2.117-3.447 4.242l.755 7.462z"/><path fill="url(#m)" d="m48.936 66.128-14.713 1.497-.617-6.076c-.414-4.078 2.56-7.726 6.605-8.135 4.057-.416 7.695 2.573 8.095 6.637l.61 6.076h.02m-11.194 2.91 8.036-.819-.781-7.818c-.223-2.224-2.213-3.854-4.419-3.63-2.212.225-3.834 2.224-3.61 4.441l.794 7.819h-.007z"/><path fill="url(#n)" d="m48.76 64.636-14.655 1.498a2.963 2.963 0 0 0-2.64 3.246l1.314 13.004a2.956 2.956 0 0 0 3.23 2.653l14.654-1.498a2.963 2.963 0 0 0 2.64-3.246l-1.314-13.004a2.956 2.956 0 0 0-3.23-2.653"/><path fill="url(#o)" fill-rule="evenodd" d="M41.293 69.834c.145-.014.296-.014.434 0 1.162.112 2.153 1.167 2.297 2.546h.007c.105.996-.263 1.927-.893 2.494l.932 4.942-2.567.27-.105-5.034a2.7 2.7 0 0 1-.735-.626c.21.257.46.475.735.633l.105 5.034-.873.086-.105-5.034c-.742-.422-1.294-1.254-1.392-2.257-.158-1.55.808-2.922 2.154-3.068z" clip-rule="evenodd"/><path fill="url(#p)" fill-rule="evenodd" d="M41.293 69.834c.145-.014.296-.014.434 0 1.162.112 2.153 1.167 2.297 2.546h.007c.105.996-.263 1.927-.893 2.494l.932 4.942-2.567.27-.105-5.034a2.7 2.7 0 0 1-.735-.626c.21.257.46.475.735.633l.105 5.034-.873.086-.105-5.034c-.742-.422-1.294-1.254-1.392-2.257-.158-1.55.808-2.922 2.154-3.068z" clip-rule="evenodd"/><path fill="url(#q)" d="m54.037 80.38-1.254-12.403c-.158-1.55-1.53-2.686-3.073-2.534l-.446-4.368c-.388-3.886-3.86-6.73-7.728-6.34s-6.697 3.88-6.31 7.765l.447 4.381a2.833 2.833 0 0 0-2.488 3.095l1.254 12.403a2.827 2.827 0 0 0 3.092 2.534l13.985-1.425a2.833 2.833 0 0 0 2.52-3.108m-12.16-22.439c2.114-.217 4.012 1.34 4.222 3.464l.447 4.368-7.663.779-.446-4.368c-.217-2.125 1.333-4.031 3.447-4.243z" opacity=".24" style="mix-blend-mode:multiply"/><path fill="url(#r)" d="M42.035 81.801c4.281 0 7.748-6.043 7.748-13.492s-3.467-13.493-7.748-13.493c-4.28 0-7.747 6.044-7.747 13.493S37.755 81.8 42.035 81.8" opacity=".31"/><path fill="url(#s)" d="M48.935 66.124 34.222 67.62l-.617-6.076c-.414-4.078 2.56-7.726 6.605-8.135 4.057-.416 7.695 2.573 8.095 6.637l.61 6.077h.02m-11.194 2.91 8.036-.819-.781-7.818c-.223-2.224-2.213-3.853-4.419-3.629-2.212.224-3.834 2.223-3.61 4.44l.794 7.819h-.007z"/><path fill="url(#t)" d="M48.758 64.632 34.104 66.13a2.963 2.963 0 0 0-2.64 3.246l1.314 13.004a2.956 2.956 0 0 0 3.23 2.653l14.654-1.498a2.963 2.963 0 0 0 2.64-3.246l-1.314-13.004a2.956 2.956 0 0 0-3.23-2.653"/><path fill="url(#u)" fill-rule="evenodd" d="M41.292 69.834c.145-.014.296-.014.433 0 1.163.112 2.154 1.167 2.298 2.546h.007c.105.996-.263 1.927-.893 2.494l.932 4.942-2.567.27-.105-5.034a2.7 2.7 0 0 1-.735-.626c.21.257.46.475.735.633l.105 5.034-.873.086-.105-5.034c-.742-.422-1.293-1.254-1.392-2.257-.157-1.55.808-2.922 2.154-3.068z" clip-rule="evenodd"/><path fill="#ffc635" d="M32.836 54.719c1.024.706 9.356 5.647 14.838-.746l-6.789-1.61-8.042 2.356z"/></g></g><defs><linearGradient id="b" x1="17.733" x2="89.653" y1="5.396" y2="10.979" gradientUnits="userSpaceOnUse"><stop stop-color="#b89cff"/><stop offset=".712" stop-color="#ff9565"/></linearGradient><linearGradient id="d" x1="40.689" x2="41.584" y1="11.305" y2="140.549" gradientUnits="userSpaceOnUse"><stop stop-color="#f60"/><stop offset=".24" stop-color="#ff9c00"/><stop offset=".31" stop-color="#ff9200"/><stop offset=".44" stop-color="#ff7900"/><stop offset=".52" stop-color="#f60"/><stop offset=".96" stop-color="#fb2872"/></linearGradient><linearGradient id="e" x1="30.244" x2="31.072" y1="9.91" y2="146.437" gradientUnits="userSpaceOnUse"><stop stop-color="#fe5b15"/><stop offset=".2" stop-color="#ff9c00"/><stop offset=".29" stop-color="#ff9200"/><stop offset=".43" stop-color="#ff7900"/><stop offset=".52" stop-color="#f60"/><stop offset="1" stop-color="#fb2872"/></linearGradient><linearGradient id="f" x1="41.767" x2="36.41" y1="16.451" y2="168.778" gradientUnits="userSpaceOnUse"><stop offset=".02" stop-color="#ff7408"/><stop offset=".03" stop-color="#ffaf28"/><stop offset=".04" stop-color="#ffc534"/><stop offset=".05" stop-color="#ffd63d"/><stop offset=".06" stop-color="#ffe244"/><stop offset=".07" stop-color="#ffe947"/><stop offset=".11" stop-color="#ffeb49"/><stop offset=".21" stop-color="#ffc936"/><stop offset=".43" stop-color="#ff7508"/><stop offset=".47" stop-color="#f60"/><stop offset=".85" stop-color="#fb2872"/></linearGradient><linearGradient id="g" x1="29.43" x2="30.822" y1="32.994" y2="42.216" gradientUnits="userSpaceOnUse"><stop offset=".16" stop-color="#a030b9"/><stop offset=".88" stop-color="#00073a"/></linearGradient><linearGradient id="h" x1="49.33" x2="50.728" y1="32.986" y2="42.208" gradientUnits="userSpaceOnUse"><stop offset=".16" stop-color="#a030b9"/><stop offset=".88" stop-color="#00073a"/></linearGradient><linearGradient id="i" x1="54.641" x2="59.744" y1="24.006" y2="1.544" gradientUnits="userSpaceOnUse"><stop stop-color="#f60" stop-opacity="0"/><stop offset=".03" stop-color="#f60" stop-opacity=".17"/><stop offset=".07" stop-color="#f60" stop-opacity=".36"/><stop offset=".11" stop-color="#f60" stop-opacity=".53"/><stop offset=".16" stop-color="#f60" stop-opacity=".68"/><stop offset=".2" stop-color="#f60" stop-opacity=".8"/><stop offset=".25" stop-color="#f60" stop-opacity=".89"/><stop offset=".3" stop-color="#f60" stop-opacity=".95"/><stop offset=".36" stop-color="#f60" stop-opacity=".99"/><stop offset=".43" stop-color="#f60"/><stop offset=".72" stop-color="#fd4737"/><stop offset="1" stop-color="#fb2872"/></linearGradient><linearGradient id="j" x1="26.43" x2="21.327" y1="23.413" y2=".952" gradientUnits="userSpaceOnUse"><stop stop-color="#f60" stop-opacity="0"/><stop offset=".03" stop-color="#f60" stop-opacity=".17"/><stop offset=".07" stop-color="#f60" stop-opacity=".36"/><stop offset=".11" stop-color="#f60" stop-opacity=".53"/><stop offset=".16" stop-color="#f60" stop-opacity=".68"/><stop offset=".2" stop-color="#f60" stop-opacity=".8"/><stop offset=".25" stop-color="#f60" stop-opacity=".89"/><stop offset=".3" stop-color="#f60" stop-opacity=".95"/><stop offset=".36" stop-color="#f60" stop-opacity=".99"/><stop offset=".43" stop-color="#f60"/><stop offset=".71" stop-color="#fd4737"/><stop offset=".98" stop-color="#fb2872"/></linearGradient><linearGradient id="k" x1="42.889" x2="45.276" y1="85.77" y2="138.28" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeb49"/><stop offset=".09" stop-color="#ffe545" stop-opacity=".96"/><stop offset=".24" stop-color="#ffd63d" stop-opacity=".84"/><stop offset=".44" stop-color="#ffbd2f" stop-opacity=".66"/><stop offset=".68" stop-color="#ff9a1c" stop-opacity=".4"/><stop offset=".94" stop-color="#ff6f05" stop-opacity=".07"/><stop offset="1" stop-color="#f60" stop-opacity="0"/></linearGradient><linearGradient id="l" x1="32.522" x2="50.531" y1="50.246" y2="73.729" gradientUnits="userSpaceOnUse"><stop stop-color="#9d2fb8"/><stop offset=".1" stop-color="#6e23b7"/><stop offset=".19" stop-color="#4619b5"/><stop offset=".29" stop-color="#2711b4"/><stop offset=".38" stop-color="#110bb3"/><stop offset=".46" stop-color="#0408b3"/><stop offset=".54" stop-color="#0007b3"/><stop offset=".99" stop-color="#00073a"/></linearGradient><linearGradient id="m" x1="41.609" x2="40.946" y1="53.341" y2="71.847" gradientUnits="userSpaceOnUse"><stop stop-color="#7442e1"/><stop offset="1" stop-color="#3a0f6e"/></linearGradient><linearGradient id="n" x1="41.977" x2="42.779" y1="66.174" y2="82.938" gradientUnits="userSpaceOnUse"><stop offset=".07" stop-color="#9578ff"/><stop offset="1" stop-color="#684cf8"/></linearGradient><linearGradient id="o" x1="42.225" x2="41.337" y1="80.047" y2="69.828" gradientUnits="userSpaceOnUse"><stop stop-color="#7442e1"/><stop offset=".12" stop-color="#6434c2"/><stop offset=".27" stop-color="#5526a3"/><stop offset=".43" stop-color="#491c8c"/><stop offset=".59" stop-color="#40147b"/><stop offset=".77" stop-color="#3b1071"/><stop offset="1" stop-color="#3a0f6e"/></linearGradient><linearGradient id="p" x1="40.289" x2="43.27" y1="67.914" y2="79.908" gradientUnits="userSpaceOnUse"><stop stop-color="#7442e1"/><stop offset=".12" stop-color="#6434c2"/><stop offset=".27" stop-color="#5526a3"/><stop offset=".43" stop-color="#491c8c"/><stop offset=".59" stop-color="#40147b"/><stop offset=".77" stop-color="#3b1071"/><stop offset="1" stop-color="#3a0f6e"/></linearGradient><linearGradient id="q" x1="30.401" x2="54.112" y1="59.01" y2="83.761" gradientUnits="userSpaceOnUse"><stop stop-color="#a030b9" stop-opacity=".55"/><stop offset=".31" stop-color="#501bb6" stop-opacity=".77"/><stop offset=".65" stop-color="#0007b3"/><stop offset=".99" stop-color="#00073a" stop-opacity="0"/></linearGradient><linearGradient id="r" x1="27.552" x2="46.49" y1="49.584" y2="73.834" gradientUnits="userSpaceOnUse"><stop stop-color="#9c2fb8"/><stop offset=".16" stop-color="#2c12b4"/><stop offset=".23" stop-color="#0007b3"/><stop offset=".73" stop-color="#00073a" stop-opacity="0"/></linearGradient><linearGradient id="s" x1="39.008" x2="45.013" y1="52.394" y2="82.316" gradientUnits="userSpaceOnUse"><stop stop-color="#9d2fb8"/><stop offset=".1" stop-color="#6e23b7"/><stop offset=".19" stop-color="#4619b5"/><stop offset=".29" stop-color="#2711b4"/><stop offset=".38" stop-color="#110bb3"/><stop offset=".46" stop-color="#0408b3"/><stop offset=".54" stop-color="#0007b3"/><stop offset=".99" stop-color="#00073a"/></linearGradient><linearGradient id="t" x1="27.276" x2="68.641" y1="45.499" y2="125.021" gradientUnits="userSpaceOnUse"><stop stop-color="#f589ff"/><stop offset=".32" stop-color="#e552f6"/><stop offset="1" stop-color="#271af4"/></linearGradient><linearGradient id="u" x1="25.535" x2="45.188" y1="65.69" y2="77.132" gradientUnits="userSpaceOnUse"><stop stop-color="#9d2fb8"/><stop offset=".1" stop-color="#6e23b7"/><stop offset=".19" stop-color="#4619b5"/><stop offset=".29" stop-color="#2711b4"/><stop offset=".38" stop-color="#110bb3"/><stop offset=".46" stop-color="#0408b3"/><stop offset=".54" stop-color="#0007b3"/><stop offset=".99" stop-color="#00073a"/></linearGradient><clipPath id="a"><path fill="#fff" d="M0 0h80v100H0z"/></clipPath><clipPath id="c"><path fill="#fff" d="M4 8h116v143H4z"/></clipPath></defs></svg>
 +<svg xmlns="http://www.w3.org/2000/svg" width="80" height="100" viewBox="0 0 80 100" fill="none">
-+<!-- Folio illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
++<!-- Dutil illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
 +<defs>
 +  <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b4f5"/><stop offset="1" stop-color="#5f50a3"/></linearGradient>
 +  <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9cffa"/><stop offset="1" stop-color="#7a6bbf"/></linearGradient>
@@ -6531,7 +6531,7 @@
 -   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 -<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" fill="none"><circle cx="53.455" cy="53.455" r="53.455" fill="url(#a)" fill-opacity=".15" style="mix-blend-mode:multiply" transform="matrix(-1 0 0 1 113.433 6.806)"/><mask id="b" width="120" height="120" x="-2" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#d9d9d9" d="M112.866 60.687c0 29.444-23.87 53.313-53.313 53.313-23.45 0-43.363-15.14-50.5-36.178H-1.8V51.165h8.04V0h106.626z"/></mask><g mask="url(#b)"><path fill="url(#c)" d="M1.181 60.414c.229-2.862 6.597-3.58 9.361-7.787.864-1.32 1.093-3.49 1.1-5.862 0-2.071-.17-4.29-.244-6.222-.18-4.55.008-7.044-.032-14.742-.041-6.107.717-12.875 3.53-14.465 2.61-1.475 6.817 1.395 12.793 6.89 3.335 3.066 5.52 5.716 7.804 7.608.138.114.277.236.415.342.139.106 3.556-.782 5.561-1.182.432-.09.693-.587.913-1.484.49-1.998.742-5.993 2.137-11.831C46.256 4.414 48.612.867 52.02.573 54.89.33 59.872 7.561 63.713 13.62c3.18 5.014 3.416 5.528 4.656 7.33.905 1.313 1.94 2.878 3.066 4.435 2.323 3.221 4.99 6.434 7.558 7.453 4.835 1.916 8.57-.669 10.372 1.566 1.728 2.144-.147 2.535-.538 2.902C78.47 39.924 75.984 53.72 71.198 52.521c-4.085-1.019-6.776 3.319-15.182 4.37-8.366 1.044-9.32 5.553-15.599 4.387-13.2-2.454-24.24-3.057-37.059 1.607.653-1.003-2.315-.628-2.168-2.47z"/><path fill="url(#d)" d="M22.357 34.567c-4.338 5.031-8.814 10.119-10.722 12.198 0-2.07-.172-4.289-.245-6.221-.18-4.55.008-7.045-.033-14.742-.04-6.107.718-12.875 3.53-14.465 2.61-1.476 6.817 1.394 12.794 6.89 3.335 3.066 5.52 5.716 7.803 7.607-2.723.979-8.643 3.547-13.127 8.741z"/><path fill="url(#e)" d="M42.374 23.51c.489-1.998.742-5.993 2.136-11.831C46.247 4.414 48.603.867 52.012.573c2.87-.244 7.852 6.988 11.692 13.047 3.18 5.014 3.417 5.528 4.656 7.33.905 1.313 1.94 2.878 3.066 4.435-3.286-.546-9.165-1.59-14.913-2.666-5.667-1.052-10.943-.098-14.14.783z"/><path fill="url(#f)" d="M3.35 62.893c12.467-4.534 23.377-4.085 36.276-1.745 1.297.236 2.357.448 3.784.26-2.887 3.075 5.512 11.025 15.508 9.117 3.408-.652 6.164-1.696 8.366-2.976 7.38-4.297 8.219-11.106 5.536-14.58-.114-.154-.244-.31-.375-.472 4.06-1.166 6.964-12.802 16.39-15.182-.082.081-.098.154 0 .244.929.88 4.859-.823 5.83 1.72.798 2.08-3.425 2.463-3.115 3.433.424 1.321 3.457.987 3.856 2.316.677 2.226-.766 2.087-4.452 5.422-1.859 1.68-4.28 4.24-7.29 8.431-4.794 6.67-5.12 21.95-4.525 32.444.294 5.251 2.969 16.936 3.278 23.092.318 6.343-.342 12.051-.505 17.074-.041 2.47 0 5.903.579 8.341 1.435 7.233 5.707 8.39 7.265 17.898 2.34 14.301-13.226 19.675-13.055 19.724.033.008.09.024.147.032-.799.098-1.573.188-2.323.278-3.4.415-6.352.807-8.896 1.166-.979.138-2.023.269-2.895.399.261 1.566.677 3.376 1.076 4.55.563 1.639 1.142 4.623.326 5.993-1.63 2.756-11.75 2.34-12.222-.913-.228-1.59-.383-3.531-.473-5.732v.024c-1.15-.049-1.223-.032-1.973 0-.008.326-.13 3.351-.473 5.7-.473 3.253-10.592 3.669-12.223.913-.807-1.362-.236-4.346.327-5.993.26-.767.538-1.859.782-2.976-1.272-.261-15.965-3.262-17.196-3.458q-.024-.085-.245-.171c-6.735-2.324-14.375-12.638-10.844-22.268 2.022-5.512 5.765-8.129 7.86-11.815 4.346-7.623 1.027-9.409 2.944-29.761.831-8.863 3.155-19.308 4.1-24.714 1.876-10.73-.553-10.665-6.873-12.427-8.162-2.275-10.942-.84-12.043-3.392-.522-1.206 1.427-2.054.995-3.285-.669-1.941-6.124-.327-6.523-2.34-.514-2.585 2.682-3.409 3.318-4.38z"/><path fill="url(#g)" d="M3.35 62.893c12.467-4.534 23.377-4.085 36.276-1.745 1.297.236 2.357.448 3.784.26-2.887 3.075 5.512 11.025 15.508 9.117 3.408-.652 6.164-1.696 8.366-2.976 7.38-4.297 8.219-11.106 5.536-14.58-.114-.154-.244-.31-.375-.472 4.06-1.166 6.964-12.802 16.39-15.182-.082.081-.098.154 0 .244.929.88 4.859-.823 5.83 1.72.798 2.08-3.425 2.463-3.115 3.433.424 1.321 3.457.987 3.856 2.316.677 2.226-.766 2.087-4.452 5.422-1.859 1.68-4.28 4.24-7.29 8.431-4.794 6.67-5.12 21.95-4.525 32.444.294 5.251 2.969 16.936 3.278 23.092.318 6.343-.342 12.051-.505 17.074-.041 2.47 0 5.903.579 8.341 1.435 7.233 5.707 8.39 7.265 17.898 2.34 14.301-13.226 19.675-13.055 19.724.033.008.09.024.147.032-.799.098-1.573.188-2.323.278-3.4.415-6.352.807-8.896 1.166-.979.138-2.023.269-2.895.399.261 1.566.677 3.376 1.076 4.55.563 1.639 1.142 4.623.326 5.993-1.63 2.756-11.75 2.34-12.222-.913-.228-1.59-.383-3.531-.473-5.732v.024c-1.15-.049-1.223-.032-1.973 0-.008.326-.13 3.351-.473 5.7-.473 3.253-10.592 3.669-12.223.913-.807-1.362-.236-4.346.327-5.993.26-.767.538-1.859.782-2.976-1.272-.261-15.965-3.262-17.196-3.458q-.024-.085-.245-.171c-6.735-2.324-14.375-12.638-10.844-22.268 2.022-5.512 5.765-8.129 7.86-11.815 4.346-7.623 1.027-9.409 2.944-29.761.831-8.863 3.155-19.308 4.1-24.714 1.876-10.73-.553-10.665-6.873-12.427-8.162-2.275-10.942-.84-12.043-3.392-.522-1.206 1.427-2.054.995-3.285-.669-1.941-6.124-.327-6.523-2.34-.514-2.585 2.682-3.409 3.318-4.38z" opacity=".6"/><path fill="url(#h)" d="M76.694 177.478q-.098-.022-.147-.032c-.171-.049 15.403-5.423 13.054-19.724-1.035-6.328-3.335-9.035-5.414-12.72a5 5 0 0 1-.318-.669c-.212-.538-.522-1.419-.75-2.063 1.606-.326 3.58-.832 6.384-1.949 25.408-10.151 26.402-35.966 24.731-60.974-1.297-19.316 20.115-27.568 20.115-27.568s-5.976 10.152 4.485 19.545c12.1 10.869 23.752 26.402 23.254 49.754-.024 1.093-.228 3.89-.228 3.89s.807-.392 1.867-1.492c1.362-1.411 1.9-2.308 1.9-2.308s.441 6.662-2.691 16.813c-4.663 15.117-14.35 28.384-29.264 37.516-14.53 8.896-26.32 9.426-47.691 9.458 0-.815-.359-1.802-1.386-3.066-2.92-3.571-6.923-4.215-7.901-4.419z"/><path fill="url(#i)" d="M51.31 89.075s10.707 7.917 7.828 26.402c-2.307 14.799-4.207 18.223-5.658 27.616a2093 2093 0 0 0-3.017 20.238s-1.313-10.486-3.082-20.482c-1.264-7.143-3.8-16.756-5.154-28.31-2.185-18.607 9.092-25.473 9.092-25.473z" opacity=".6"/><path fill="#ffc635" d="M61.805 47.555c-6.14.824-10.51 10.307-17.343 13.144-5.455 2.267 3.555 11.905 14.448 9.826C73.58 67.728 76.392 57.6 72.804 52.969c-1.924-2.486-5.846-6.107-11.007-5.414z"/><path fill="#00073a" d="M62.14 49.097c2.234-.702 3.742-.131 4.37.652.774.962.53 3.547-2.218 4.411-2.61.824-4.77-.848-4.803-2.169-.024-.938.677-2.275 2.65-2.895"/><path fill="url(#j)" d="M38.468 43.29c-2.682.727-3.693 2.953-1.533 7.87 1.696 3.864 3.368 3.701 5.904 2.992 1.32-.375 2.984-2.357 1.696-5.308-1.745-4.028-3.254-6.311-6.067-5.553"/><path fill="#fff" d="M40.294 46.903c.27.653 1.02 1.02 1.672.824s.962-.889.693-1.541c-.27-.653-1.02-1.02-1.672-.824s-.962.889-.693 1.541"/><path fill="url(#k)" d="M60.859 34.355c-3.53.782-3.286 3.84-1.109 8.39 1.362 2.846 2.992 2.797 5.512 2.087 1.313-.367 3.107-1.777 1.264-5.683-1.492-3.172-3.441-5.292-5.667-4.803z"/><path fill="#fff" d="M62.066 38.13c.277.668 1.043 1.052 1.712.848s.986-.913.71-1.582c-.278-.669-1.044-1.052-1.713-.848s-.987.913-.71 1.582"/></g><defs><linearGradient id="a" x1="117.707" x2="108.412" y1="12.901" y2="108.691" gradientUnits="userSpaceOnUse"><stop stop-color="#945af2"/><stop offset=".712" stop-color="#f37e49"/></linearGradient><linearGradient id="c" x1="29.72" x2="59.913" y1="-.601" y2="92.116" gradientUnits="userSpaceOnUse"><stop offset=".17" stop-color="#f60"/><stop offset=".54" stop-color="#ff9c00"/><stop offset=".9" stop-color="#ff6700"/><stop offset=".91" stop-color="#f60"/></linearGradient><linearGradient id="d" x1="21.563" x2="5.426" y1="33.263" y2="7.705" gradientUnits="userSpaceOnUse"><stop stop-color="#f60" stop-opacity="0"/><stop offset=".11" stop-color="#f60" stop-opacity=".3"/><stop offset=".23" stop-color="#f60" stop-opacity=".6"/><stop offset=".32" stop-color="#f60" stop-opacity=".82"/><stop offset=".4" stop-color="#f60" stop-opacity=".95"/><stop offset=".43" stop-color="#f60"/><stop offset=".72" stop-color="#fd4737"/><stop offset="1" stop-color="#fb2872"/></linearGradient><linearGradient id="e" x1="56.772" x2="53.187" y1="22.276" y2="-7.796" gradientUnits="userSpaceOnUse"><stop stop-color="#f60" stop-opacity="0"/><stop offset=".03" stop-color="#f60" stop-opacity=".17"/><stop offset=".07" stop-color="#f60" stop-opacity=".36"/><stop offset=".11" stop-color="#f60" stop-opacity=".53"/><stop offset=".15" stop-color="#f60" stop-opacity=".68"/><stop offset=".2" stop-color="#f60" stop-opacity=".8"/><stop offset=".24" stop-color="#f60" stop-opacity=".89"/><stop offset=".29" stop-color="#f60" stop-opacity=".95"/><stop offset=".35" stop-color="#f60" stop-opacity=".99"/><stop offset=".42" stop-color="#f60"/><stop offset=".7" stop-color="#fd4737"/><stop offset=".97" stop-color="#fb2872"/></linearGradient><linearGradient id="f" x1="47.764" x2="47.764" y1="34.485" y2="201.157" gradientUnits="userSpaceOnUse"><stop stop-color="#f60"/><stop offset=".01" stop-color="#ff7408"/><stop offset=".04" stop-color="#ff8a14"/><stop offset=".07" stop-color="#ff9b1d"/><stop offset=".11" stop-color="#ffa724"/><stop offset=".17" stop-color="#ffae27"/><stop offset=".33" stop-color="#ffb029"/><stop offset=".46" stop-color="#ff9218"/><stop offset=".63" stop-color="#f60"/><stop offset=".64" stop-color="#fe5d0f"/><stop offset=".69" stop-color="#fd4a32"/><stop offset=".74" stop-color="#fc3b4e"/><stop offset=".79" stop-color="#fb3062"/><stop offset=".84" stop-color="#fb2a6e"/><stop offset=".89" stop-color="#fb2872"/></linearGradient><linearGradient id="g" x1="47.764" x2="47.764" y1="34.485" y2="201.157" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeb49" stop-opacity=".8"/><stop offset=".23" stop-color="#ffc836" stop-opacity=".59"/><stop offset=".6" stop-color="#ff9319" stop-opacity=".28"/><stop offset=".87" stop-color="#ff7207" stop-opacity=".08"/><stop offset="1" stop-color="#f60" stop-opacity="0"/></linearGradient><linearGradient id="h" x1="161.028" x2="96.614" y1="61.539" y2="189.391" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeb49"/><stop offset=".45" stop-color="#f60"/><stop offset=".53" stop-color="#fe6009"/><stop offset=".68" stop-color="#fd5322"/><stop offset=".86" stop-color="#fc3c4c"/><stop offset="1" stop-color="#fb2872"/></linearGradient><linearGradient id="i" x1="51.001" x2="47.813" y1="104.868" y2="175.024" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeb49"/><stop offset=".09" stop-color="#ffe847" stop-opacity=".96"/><stop offset=".24" stop-color="#ffe143" stop-opacity=".84"/><stop offset=".44" stop-color="#ffd63d" stop-opacity=".66"/><stop offset=".67" stop-color="#ffc735" stop-opacity=".4"/><stop offset=".94" stop-color="#ffb42b" stop-opacity=".07"/><stop offset="1" stop-color="#ffb029" stop-opacity="0"/></linearGradient><linearGradient id="j" x1="38.411" x2="41.518" y1="39.516" y2="54.339" gradientUnits="userSpaceOnUse"><stop offset=".16" stop-color="#a030b9"/><stop offset=".88" stop-color="#00073a"/></linearGradient><linearGradient id="k" x1="60.623" x2="63.713" y1="31.452" y2="43.813" gradientUnits="userSpaceOnUse"><stop offset=".16" stop-color="#a030b9"/><stop offset=".88" stop-color="#00073a"/></linearGradient></defs></svg>
 +<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
-+<!-- Folio illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
++<!-- Dutil illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
 +<defs>
 +  <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b4f5"/><stop offset="1" stop-color="#5f50a3"/></linearGradient>
 +  <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9cffa"/><stop offset="1" stop-color="#7a6bbf"/></linearGradient>
@@ -6722,7 +6722,7 @@
 -        </clipPath>
 -    </defs>
 +<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250" viewBox="0 0 250 250" fill="none">
-+<!-- Folio illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
++<!-- Dutil illustration (replaces Firefox's fox). Generated by night/art/kitgen.py -->
 +<defs>
 +  <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b4f5"/><stop offset="1" stop-color="#5f50a3"/></linearGradient>
 +  <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9cffa"/><stop offset="1" stop-color="#7a6bbf"/></linearGradient>
@@ -6785,7 +6785,7 @@
 -  <path d="M79.8932 133.669C79.8297 133.156 80.3378 132.739 80.8966 132.84L89.553 134.459C89.9023 134.522 90.1627 134.781 90.2071 135.097L90.0928 134.124C90.0547 133.795 89.788 133.523 89.426 133.46L80.7696 131.841C80.2107 131.74 79.709 132.158 79.7662 132.67L79.8868 133.662L79.8932 133.669Z" fill="url(#g38)"/>
 -  <path d="M87.9776 127.655L79.6007 125.993C79.1942 125.91 78.8894 125.62 78.8449 125.265L78.4956 122.522C78.4194 121.94 79.0418 121.472 79.7086 121.605L88.0855 123.268C88.492 123.35 88.7968 123.641 88.8413 123.995L89.1906 126.739C89.2668 127.32 88.6444 127.788 87.9776 127.655Z" fill="url(#g39)"/>
 -  <path d="M78.6294 123.255C78.5976 122.73 79.1311 122.313 79.6837 122.421L88.3464 124.14C88.6957 124.21 88.9433 124.475 88.9751 124.798L88.9116 123.812C88.8925 123.477 88.6321 123.205 88.2765 123.129L79.6138 121.409C79.0549 121.302 78.5214 121.719 78.5595 122.244L78.6294 123.255Z" fill="url(#g40)"/>
-+<!-- Folio: "can't reach the page" illustration. The Folio mark with its top bar (the address bar) come loose. -->
++<!-- Dutil: "can't reach the page" illustration. The Dutil mark with its top bar (the address bar) come loose. -->
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" fill="none">
    <defs>
 -    <linearGradient id="g0" x1="201.667" y1="109.623" x2="124.873" y2="154.16" gradientUnits="userSpaceOnUse">
@@ -7181,7 +7181,7 @@
 -  <path fill="#fff" d="M147.866 72.377a1.974 1.974 0 1 1 1.051 3.805 1.974 1.974 0 0 1-1.051-3.805Z"/>
 -  <path fill="#FFC635" d="M120.22 101.67c6.378-7.538 14.641-13.862 21.581-15.13 4.666-.852 8.335-.734 11.253.915 2.047 1.15 3.759 3.057 5.163 5.938.081.163.163.317.245.489 3.85 8.399 1.885 21.714-16.924 25.827-9.763 2.136-32.273-6.148-21.309-18.039h-.009Z"/>
 -  <path fill="#00073A" d="M146.604 96.125c-4.322.362-7.085-2.98-6.678-5.028.29-1.459 1.84-3.28 5.11-3.552 3.697-.299 5.844 1.105 6.542 2.537.861 1.758-.426 5.672-4.965 6.052l-.009-.009Z"/>
-+<!-- Folio: security warning illustration. The Folio mark behind a shield with a warning sign. -->
++<!-- Dutil: security warning illustration. The Dutil mark behind a shield with a warning sign. -->
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" fill="none">
    <defs>
 -    <linearGradient id="a" x1="194.205" x2="-7.565" y1="139.161" y2="158.831" gradientUnits="userSpaceOnUse">
@@ -7300,8 +7300,8 @@
    flex: 1 1 65%;
  }
 +
-+/* Folio (2026-11-26, Sammy: "the logo is so small"): the Folio illustration on error / info pages is as big as the new
-+   tab's F (150 px), with the text on its right. The page paints no background of its own: Folio's window puts the
++/* Dutil (2026-11-26, Sammy: "the logo is so small"): the Dutil illustration on error / info pages is as big as the new
++   tab's F (150 px), with the text on its right. The page paints no background of its own: Dutil's window puts the
 +   wallpaper (or the see-through window) behind error pages, and the normal page color everywhere else. */
 +:root { --info-pages-title-space-image-offset: 186px; }
 +html, body { background-color: transparent !important; }
@@ -7326,7 +7326,7 @@
  
    StartupTimeline::Record(StartupTimeline::MAIN);
  
-+  // Folio: one random secret for the whole browser session, handed to every child process through the
++  // Dutil: one random secret for the whole browser session, handed to every child process through the
 +  // environment, so that font farbling shows the same fonts to a site no matter which process renders it.
 +  if (!PR_GetEnv("FOLIO_FARBLE_SECRET")) {
 +    mozilla::Maybe<uint64_t> secret = mozilla::RandomUint64();

@@ -5,7 +5,7 @@
   * Vivaldi migrator
   */
 +/**
-+ * Folio: Helium (Chromium-based, by imput). Same data format as Chrome.
++ * Dutil: Helium (Chromium-based, by imput). Same data format as Chrome.
 + */
 +export class HeliumProfileMigrator extends ChromeProfileMigrator {
 +  static get key() {
@@ -17,7 +17,7 @@
 +  }
 +
 +  static get brandImage() {
-+    // Shipped with Folio (folio-welcome), so it shows on every OS, not only where Helium's Linux package put its icon.
++    // Shipped with Dutil (folio-welcome), so it shows on every OS, not only where Helium's Linux package put its icon.
 +    return "chrome://browser/content/folio-welcome/helium.png";
 +  }
 +

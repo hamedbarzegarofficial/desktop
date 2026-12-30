@@ -5,7 +5,7 @@
          window.document.documentElement.id = "taskbartab-" + taskbarTabId;
        }
 +      if (extraOptions.hasKey("folio-little")) {
-+        // Little Folio: its size is its own, never the big window's remembered one
++        // Little Dutil: its size is its own, never the big window's remembered one
 +        document.documentElement.setAttribute("folio-little", "true");
 +        document.documentElement.removeAttribute("persist");
 +        document.documentElement.setAttribute("sizemode", "normal");

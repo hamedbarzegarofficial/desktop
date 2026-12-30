@@ -1,4 +1,4 @@
-// Folio's own palette (FolioTheme in folio-sidebar.js, served by the bridge at /state as `colors`) -> the Material-style
+// Dutil's own palette (FolioTheme in folio-sidebar.js, served by the bridge at /state as `colors`) -> the Material-style
 // roles the site skins use. primary = the sidebar's accent and surface = the sidebar's color, exactly, so the browser
 // chrome, WhatsApp and every themed site share one palette (no matugen, no second extraction). Needs lib/mcu.js first.
 // Same file lives in skins/lib/ and pages/lib/: keep both copies identical.

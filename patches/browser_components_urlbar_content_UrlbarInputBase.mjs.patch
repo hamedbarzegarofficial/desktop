@@ -4,7 +4,7 @@
     */
    // eslint-disable-next-line complexity
    pickResult({ result, event, element = null, browserId = null }) {
-+    // Folio: a bang completion row fills the input with the bang instead of loading anything.
++    // Dutil: a bang completion row fills the input with the bang instead of loading anything.
 +    if (result?.payload?.folioFill) {
 +      this.value = result.payload.folioFill;
 +      this.focus();

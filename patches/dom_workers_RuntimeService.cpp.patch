@@ -14,7 +14,7 @@
      (void)unclampedHardwareConcurrency.compareExchange(0, numberOfProcessors);
    }
  
-+  // Folio: per-site random core count between 2 and the real number (at most 16).
++  // Dutil: per-site random core count between 2 and the real number (at most 16).
 +  if (MOZ_UNLIKELY(aFarbleSeed != 0) && unclampedHardwareConcurrency > 2) {
 +    uint32_t top = std::min(uint32_t(unclampedHardwareConcurrency), uint32_t(16));
 +    return 2 + uint32_t(aFarbleSeed >> 8) % (top - 1);

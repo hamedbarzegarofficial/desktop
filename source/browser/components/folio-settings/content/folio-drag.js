@@ -1,4 +1,4 @@
-/* Folio: drag any UI item anytime, like Vivaldi.
+/* Dutil: drag any UI item anytime, like Vivaldi.
  * Grab a button anywhere (top toolbar, sidebar, bookmarks bar, overflow menu), move it a few pixels:
  * it lifts and follows the pointer, a magenta line shows where it lands, the area it lands in glows.
  * Drop in an area to move it there; drop away from every area to remove it (with Undo).
@@ -211,7 +211,7 @@
 
   // ---- Sidebar tool icons (bookmarks, history, ...) -------------------------------
   // They live in <sidebar-main>'s shadow DOM and come from SidebarController.toolsAndExtensions,
-  // shown in that Map's order. Firefox doesn't save an order, so Folio does.
+  // shown in that Map's order. Firefox doesn't save an order, so Dutil does.
   const TOOL_ORDER_PREF = "folio.sidebar.toolOrder";
   const toolsBox = () => document.querySelector("sidebar-main")?.shadowRoot?.querySelector(".tools-and-extensions");
   function toolButtonFrom(e) {
@@ -514,7 +514,7 @@
   }, { once: true });
 })();
 
-/* Folio: floating address bar (0.4.1b, 2026-12-19; Discord ad0_fan "address bar like Spotlight", modeled on Zen's floating URL bar).
+/* Dutil: floating address bar (0.4.1b, 2026-12-19; Discord ad0_fan "address bar like Spotlight", modeled on Zen's floating URL bar).
  * folio.urlbar.float = "off" (default, the bar stays where it is) | "typing" (click, Ctrl+L and the new tab page leave it in
  * place; the first character you type or paste lifts it) | "always" (floats as soon as it has the focus, however it got it).
  * Until 0.4.1b "typing" was Zen's rule (everything but a click floats), which looked the same as "always" (Sammy, 2026-12-20).
@@ -626,7 +626,7 @@
     if (!bar || bar.folioFloat) return;
     bar.folioFloat = true;
 
-    // Ctrl+L, Alt+D, F6 (and Folio's own "Open location") all go through openLocation().
+    // Ctrl+L, Alt+D, F6 (and Dutil's own "Open location") all go through openLocation().
     const origOpenLocation = window.openLocation;
     window.openLocation = function (event) {
       if (mode() === "always" && window.location.href === AppConstants.BROWSER_CHROME_URL) open("key");

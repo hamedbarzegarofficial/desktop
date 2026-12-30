@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Folio's built-in ad blocker, phase 2: hide the ad boxes the network blocker leaves behind (2026-11-24).
+/* Dutil's built-in ad blocker, phase 2: hide the ad boxes the network blocker leaves behind (2026-11-24).
  * At document start the page's site-specific hide rules are applied as a USER sheet (beats the page's !important).
  * Generic rules (".ad-banner" style, keyed by class/id) are matched against the classes and ids actually on the
  * page at DOMContentLoaded, pageshow (after load) and once 3 s later. Deliberately NO MutationObserver: watching every DOM change

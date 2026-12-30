@@ -4,7 +4,7 @@
        openPreferences(cmdLine);
        cmdLine.preventDefault = true;
      }
-+    // Folio: the first run of a fresh profile opens the welcome tour as its own
++    // Dutil: the first run of a fresh profile opens the welcome tour as its own
 +    // window (no tabs, no URL bar), the same way --chrome does. The tour opens
 +    // the real browser window itself when it finishes.
 +    if (
@@ -39,7 +39,7 @@
 -            additionalPage = Services.urlFormatter.formatURLPref(
 -              "startup.homepage_welcome_url.additional"
 -            );
-+            // Folio: the welcome tour is shown once. The tour sets
++            // Dutil: the welcome tour is shown once. The tour sets
 +            // folio.welcome.completed when the user finishes it.
 +            if (Services.prefs.getBoolPref("folio.welcome.completed", false)) {
 +              overridePage = "";
@@ -59,7 +59,7 @@
    });
  
    if (navWin) {
-+    // Little Folio: links from other apps open in one small window (Settings > Tab Management > Space routing)
++    // Little Dutil: links from other apps open in one small window (Settings > Tab Management > Space routing)
 +    const { FolioLittle } = ChromeUtils.importESModule("resource:///modules/FolioLittle.sys.mjs");
 +    if (!allowPrivate && navWin.FolioSidebar && FolioLittle.wants(uri)) {
 +      FolioLittle.open(uri.spec, { opener: navWin, principal: triggeringPrincipal });

@@ -1,4 +1,4 @@
-/* Folio new tab, made yours (2026-12-15, Sammy: "users customize the new tab... their own logo in place of the F, their own
+/* Dutil new tab, made yours (2026-12-15, Sammy: "users customize the new tab... their own logo in place of the F, their own
    pages"). Widgets and custom CSS were removed on 2026-12-16 (Sammy changed his mind: do not add them).
    Files live in <profile>/folio-newtab/: logo.
    Costs nothing until used: no file is read unless its setting is on.
@@ -33,7 +33,7 @@ window.NT = (() => {
     return true;
   }
 
-  // ---- Logo: Folio's F, your picture, or nothing ----
+  // ---- Logo: Dutil's F, your picture, or nothing ----
   async function applyLogo() {
     const mode = P.getStringPref("folio.newtab.logo", "folio");
     const mark = document.querySelector(".mark");
@@ -44,7 +44,7 @@ window.NT = (() => {
     const url = await fileUrl("logo", "image/*");
     if (!url) { mark.hidden = false; mine?.remove(); resetMask(); return; }
     // "Match wallpaper" (2026-12-16, Sammy: "the wallpaper doesn't match the Spider-Man face"): the picture's SHAPE becomes
-    // the same glass as Folio's F (the wallpaper, blurred and brightened, with its accent), so any logo fits any wallpaper.
+    // the same glass as Dutil's F (the wallpaper, blurred and brightened, with its accent), so any logo fits any wallpaper.
     if (P.getBoolPref("folio.newtab.logoMatch", false)) {
       mine?.remove();
       mark.hidden = false; mark.classList.add("own-shape");
@@ -73,7 +73,7 @@ window.NT = (() => {
     page.addEventListener("change", () => P.setStringPref("folio.newtab.page", page.value.trim()));
     const p = el("aside", { class: "nt-panel", role: "dialog", "aria-label": "Customize new tab" },
       el("div", { class: "nt-head" }, el("div", { class: "nt-title" }, "Customize"), el("button", { class: "nt-close", type: "button", "aria-label": "Close", onclick: () => close() }, "×")),
-      seg("Logo", "folio.newtab.logo", [["folio", "Folio"], ["image", "Your picture"], ["none", "None"]], () => P.getStringPref("folio.newtab.logo", "folio"), async (v) => {
+      seg("Logo", "folio.newtab.logo", [["folio", "Dutil"], ["image", "Your picture"], ["none", "None"]], () => P.getStringPref("folio.newtab.logo", "folio"), async (v) => {
         if (v === "image") { const f = await pick("image/*"); if (!f) return; await saveUpload(f, "logo"); }
         P.setStringPref("folio.newtab.logo", v);
       }),
@@ -98,7 +98,7 @@ window.NT = (() => {
 
   let closedHere = false; // the X closes the pill on this tab only (Sammy 2026-12-16: it should always show)
 
-  // "Folio saved you 1.4 GB today": memory released by sleeping tabs (folio-tabs.js counts it). Hidden at 0.
+  // "Dutil saved you 1.4 GB today": memory released by sleeping tabs (folio-tabs.js counts it). Hidden at 0.
   function applySaved() {
     let pill = document.querySelector(".saved");
     const day = new Date().toLocaleDateString("en-CA");
@@ -113,9 +113,9 @@ window.NT = (() => {
       e.stopPropagation(); closedHere = true; pill.classList.add("closing"); setTimeout(() => pill.remove(), 220);
     } });
     pill.replaceChildren(x,
-      el("span", { class: "saved-line" }, "Folio saved you ", el("b", {}, fmt(mbs)), " of memory today"),
+      el("span", { class: "saved-line" }, "Dutil saved you ", el("b", {}, fmt(mbs)), " of memory today"),
       el("span", { class: "saved-more" },
-        el("span", {}, el("b", {}, fmt(Math.max(total, mbs))), " since you started using Folio"),
+        el("span", {}, el("b", {}, fmt(Math.max(total, mbs))), " since you started using Dutil"),
         tabs > 0 ? el("span", {}, "from ", el("b", {}, String(tabs)), tabs === 1 ? " tab that slept while you weren't using it" : " tabs that slept while you weren't using them") : el("span", {}, "from tabs that slept while you weren't using them")));
   }
 
@@ -166,10 +166,10 @@ window.NT = (() => {
   // weeks Ko-fi. Each is there for one day or until it's closed or used, then never again. folio.newtab.cards remembers.
   const DAY = 86400000, CARDS_PREF = "folio.newtab.cards";
   const CARDS = [
-    { id: "phone", after: 0, icon: "android", title: "Folio is on Android too", text: "Your spaces, bookmarks and open tabs, on your phone.", go: "Get it", url: "about:folio#community",
+    { id: "phone", after: 0, icon: "android", title: "Dutil is on Android too", text: "Your spaces, bookmarks and open tabs, on your phone.", go: "Get it", url: "about:folio#community",
       skip: () => P.getStringPref("folio.sync.key", "") !== "" },
-    { id: "discord", after: 3, icon: "discord", title: "Folio has a Discord", text: "Ask for features, report bugs and talk to the person who makes Folio.", go: "Join", url: "https://discord.gg/NCdM68y3Xa" },
-    { id: "kofi", after: 14, icon: "kofi", title: "Support Folio", text: "Made by one person, with no ads, tracking or investors. You can help keep it going.", go: "Ko-fi", url: "https://ko-fi.com/sammynashed" },
+    { id: "discord", after: 3, icon: "discord", title: "Dutil has a Discord", text: "Ask for features, report bugs and talk to the person who makes Dutil.", go: "Join", url: "" },
+    { id: "kofi", after: 14, icon: "kofi", title: "Support Dutil", text: "Made by one person, with no ads, tracking or investors. You can help keep it going.", go: "Ko-fi", url: "" },
   ];
   const cardState = () => { try { return JSON.parse(P.getStringPref(CARDS_PREF, "{}")) || {}; } catch (e) { return {}; } };
   const saveCards = (s) => P.setStringPref(CARDS_PREF, JSON.stringify(s));
@@ -186,7 +186,7 @@ window.NT = (() => {
     if (window.browsingContext?.usePrivateBrowsing || document.visibilityState !== "visible") return;
     const now = Date.now(); let s = cardState();
     if (!s.start) {
-      // A brand new Folio stays quiet for its first day; everyone else starts now.
+      // A brand new Dutil stays quiet for its first day; everyone else starts now.
       let made = 0;
       try { made = await (await ChromeUtils.importESModule("resource://gre/modules/ProfileAge.sys.mjs").ProfileAge()).created; } catch (e) {}
       s = cardState();

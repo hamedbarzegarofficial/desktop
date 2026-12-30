@@ -4,7 +4,7 @@
        throw Components.Exception("", Cr.NS_ERROR_INVALID_ARG);
      }
  
-+    // Folio: Settings > Privacy and security > "Check for Folio updates". Off = no automatic checks at all;
++    // Dutil: Settings > Privacy and security > "Check for Dutil updates". Off = no automatic checks at all;
 +    // "Check for updates" pressed by hand (a foreground check) still works.
 +    if (
 +      checkType == Ci.nsIUpdateChecker.BACKGROUND_CHECK &&

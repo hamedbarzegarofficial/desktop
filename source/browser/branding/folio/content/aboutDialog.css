@@ -2,10 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Folio's About window (Help > About Folio). Folio's dark palette instead of Nightly's purple.
-   Firefox's lines say "Folio is designed by Mozilla…" and ask for donations to Mozilla, and the bottom links are
-   Firefox's own terms and privacy notice: none of that is true of Folio, so they are hidden and Folio's own line
-   takes their place. The licenses link (about:license) stays: Folio ships under Mozilla's licenses. */
+/* Dutil's About window (Help > About Dutil). Dutil's dark palette instead of Nightly's purple.
+   Firefox's lines say "Dutil is designed by Mozilla…" and ask for donations to Mozilla, and the bottom links are
+   Firefox's own terms and privacy notice: none of that is true of Dutil, so they are hidden and Dutil's own line
+   takes their place. The licenses link (about:license) stays: Dutil ships under Mozilla's licenses. */
 @media not ((prefers-contrast) and (prefers-color-scheme: light)) {
   #aboutDialogContainer {
     background-color: #17171b;
@@ -37,7 +37,7 @@
 }
 
 #detailsBox::after {
-  content: "The web, collected. Built on Firefox, with Folio's own interface and privacy defaults.";
+  content: "The web, collected. Built on Firefox, with Dutil's own interface and privacy defaults.";
   display: block;
   margin-top: 1em;
   max-width: 34em;

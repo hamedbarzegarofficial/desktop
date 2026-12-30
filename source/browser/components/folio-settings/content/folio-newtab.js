@@ -1,4 +1,4 @@
-/* Folio's new tab page: the F logo and the search box, on the wallpaper. Search goes to the default
+/* Dutil's new tab page: the F logo and the search box, on the wallpaper. Search goes to the default
    engine (or opens an address). Chrome page: Services and IOUtils are available. */
 const prefs = globalThis.Services?.prefs ?? ChromeUtils.importESModule("resource://gre/modules/Services.sys.mjs").Services.prefs;
 

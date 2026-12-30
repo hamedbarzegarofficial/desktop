@@ -1,4 +1,4 @@
-/* Folio first-run tour. Motion values follow Zen's welcome (MPL-2.0). */
+/* Dutil first-run tour. Motion values follow Zen's welcome (MPL-2.0). */
 
 const START_PAGE = "about:home";
 const { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
@@ -57,7 +57,7 @@ const SPRING_PAGE = spring(0.35, 0.35); // option rows
 
 async function intro() {
   const title = $("title");
-  for (const [text, cls] of [["Welcome to Folio", "line-1"], ["the web, collected", "line-2"]]) {
+  for (const [text, cls] of [["Welcome to Dutil", "line-1"], ["the web, collected", "line-2"]]) {
     const line = el("span", cls);
     for (const ch of text) {
       if (ch === " ") { line.append(" "); continue; }
@@ -150,7 +150,7 @@ function prettyName(key) {
   return names[key] ?? key.charAt(0).toUpperCase() + key.slice(1);
 }
 
-// Every browser's real logo, shipped with Folio (Sammy, 2026-11-27: no letter placeholders). These win over Firefox's
+// Every browser's real logo, shipped with Dutil (Sammy, 2026-11-27: no letter placeholders). These win over Firefox's
 // brandImage where that one is missing, machine-specific (Helium's file:///usr/share path) or wrong ("firefox" = our
 // own branding icon in this build). Sources: Firefox/LibreWolf/Zen = their release builds' default128.png, Helium = its
 // package icon, Arc = Wikimedia Commons "Arc (browser) logo.svg" (matches arc.net/favicon.png) rendered at 128 px.
@@ -185,7 +185,7 @@ async function installedSources() {
 
 // ---- Sources Firefox's importer doesn't know ---------------------------------------------------
 // A custom source: { key, name, icon, custom: { types: [{ type, label, note, on }], run(picks) } }.
-// Gecko browsers (Firefox, Zen, LibreWolf): Firefox only imports between its OWN profiles, so Folio reads the other
+// Gecko browsers (Firefox, Zen, LibreWolf): Firefox only imports between its OWN profiles, so Dutil reads the other
 // browser's places database itself: bookmarks (into a "From <name>" folder) and history (with visit dates). Logins are
 // encrypted with that browser's own key: not brought (yet).
 const Sqlite = load("resource://gre/modules/Sqlite.sys.mjs", m => m.Sqlite);
@@ -227,7 +227,7 @@ async function geckoProfile(root) {
   const own = PathUtils.normalize(PathUtils.profileDir);
   for (const rel of paths) {
     const dir = rel.startsWith("/") || /^[A-Za-z]:/.test(rel) ? rel : PathUtils.join(root, ...rel.split("/"));
-    if (PathUtils.normalize(dir) === own) continue; // never "import" Folio into itself
+    if (PathUtils.normalize(dir) === own) continue; // never "import" Dutil into itself
     if (await IOUtils.exists(PathUtils.join(dir, "places.sqlite"))) return dir;
   }
   return null;
@@ -312,7 +312,7 @@ async function arcSource() {
   const path = await A.findFile();
   if (!path) return null;
   return { key: "arc", name: "Arc", icon: LOGOS.arc, custom: {
-    types: [{ type: "ARC", label: "Spaces, folders and pinned tabs", note: "Your Arc sidebar, rebuilt as Folio spaces. Pinned tabs wait asleep until you open them.", on: true }],
+    types: [{ type: "ARC", label: "Spaces, folders and pinned tabs", note: "Your Arc sidebar, rebuilt as Dutil spaces. Pinned tabs wait asleep until you open them.", on: true }],
     run: () => A.importFrom(path),
   } };
 }
@@ -440,7 +440,7 @@ const ENGINES = {
   "google no ai": { cat: "tracks", rank: 91, note: "Google's results with the AI Overview cut out: just the classic list of links. Same Google underneath, though. The AI is gone, the tracking isn't." },
   "google": { cat: "tracks", rank: 92, note: "The biggest index on the planet, with AI Overviews on top. It's free because you're the product: every search adds to what Google knows about you." },
 };
-// Engines Folio adds itself (policies.json) get no icon from Firefox, so the tour ships them (also used by folio-sidebar.js).
+// Engines Dutil adds itself (policies.json) get no icon from Firefox, so the tour ships them (also used by folio-sidebar.js).
 const ENGINE_ICONS = {
   "Brave Search": "chrome://browser/content/folio-welcome/brave.png",
   "DuckDuckGo No AI": "chrome://browser/content/folio-welcome/engines/duckduckgo.svg",
@@ -469,7 +469,7 @@ async function renderSearch(box) {
   try {
     // First run (2026-12-13, Windows retest): the tour used to highlight whatever the search service's own default was
     // (Google once the old policy default was gone), and if you kept it and pressed Next nothing recorded a choice, so
-    // Folio's first-run step later switched to Brave. Now the tour makes Brave the REAL default (and first in the list)
+    // Dutil's first-run step later switched to Brave. Now the tour makes Brave the REAL default (and first in the list)
     // the moment it shows, so the highlighted tile, the default and the engine list always agree; a click changes it.
     await SearchService.init();
     if (!Services.prefs.getBoolPref("folio.search.startSet", false)) {
@@ -487,7 +487,7 @@ async function renderSearch(box) {
     // Qwant left out of the tour (2026-12-14): it answered "temporarily unavailable (HTTP 403)" on Sammy's connection even
     // with a stock Firefox identity, and a first choice that errors looks broken. Still selectable in Settings.
     .filter(e => !/wikipedia|ebay|qwant/i.test(e.name))
-    // The engine you have now comes first, then Folio's ranking (2026-12-16, Sammy: Google sat on top of the tour).
+    // The engine you have now comes first, then Dutil's ranking (2026-12-16, Sammy: Google sat on top of the tour).
     .sort((a, b) => (current && b.name === current.name) - (current && a.name === current.name) || engineInfo(a.name).rank - engineInfo(b.name).rank || a.name.localeCompare(b.name));
   for (const engine of list) {
     const info = engineInfo(engine.name);
@@ -505,7 +505,7 @@ async function renderSearch(box) {
       onPick: async () => {
         note(info.note);
         chosen.search = { name: engine.name.replace(/ Search$/, ""), logo };
-        // Mark the start engine as done first, so Folio's first-run Brave default can never overwrite this pick.
+        // Mark the start engine as done first, so Dutil's first-run Brave default can never overwrite this pick.
         Services.prefs.setBoolPref("folio.search.startSet", true);
         try { await SearchService.setDefault(engine, SearchService.CHANGE_REASON.USER); }
         catch (e) { note("Couldn't switch to " + engine.name + "."); }
@@ -545,13 +545,13 @@ function renderDefault(box) {
   for (const k of ["chat", "mail", "doc"]) { const i = el("span", "flow-app"); i.innerHTML = svgIcon(k); apps.append(i); }
   const dots = el("div", "flow-dots");
   for (let n = 0; n < 5; n++) dots.append(el("span"));
-  const logo = el("img", "flow-logo"); logo.src = FOLIO_LOGO; logo.alt = "Folio";
+  const logo = el("img", "flow-logo"); logo.src = FOLIO_LOGO; logo.alt = "Dutil";
   flow.append(apps, dots, logo);
 
   const sw = el("button", "switch");
   sw.type = "button";
   sw.setAttribute("role", "switch");
-  sw.append(el("span", "switch-label", "Open my links in Folio"), el("span", "switch-track"));
+  sw.append(el("span", "switch-label", "Open my links in Dutil"), el("span", "switch-track"));
   const yesNote = "Links from your chats, mail and everything else open right here.";
   const noNote = "No pressure. Flip it any time in Settings.";
   const set = (on) => {
@@ -604,7 +604,7 @@ function broughtTile() {
   return t;
 }
 
-// Layout: the three whole styles from Settings > Look and Feel (same prefs, same names). Vertical is Folio's default.
+// Layout: the three whole styles from Settings > Look and Feel (same prefs, same names). Vertical is Dutil's default.
 const LAYOUTS = [
   { id: "vertical", name: "Vertical", meta: "Sidebar, no top bar" },
   { id: "horizontal", name: "Horizontal", meta: "Top bar + sidebar" },
@@ -686,7 +686,7 @@ function renderSeeThrough(box) {
 
 function renderDone(box) {
   box.classList.add("done");
-  const logo = el("img", "done-logo"); logo.src = FOLIO_LOGO; logo.alt = "Folio";
+  const logo = el("img", "done-logo"); logo.src = FOLIO_LOGO; logo.alt = "Dutil";
   $("step-hero").append(logo);
   const row = el("div", "recap-row");
   row.append(
@@ -696,7 +696,7 @@ function renderDone(box) {
              t.querySelector(".tile-glyph")?.replaceWith(layoutThumb((chosen.layout ?? LAYOUTS[0]).id)); t.classList.add("layout"); return t; })(),
     chosen.isDefault === false
       ? recapTile("Your links open in", "Your old browser", null, null, "later")
-      : recapTile("Your links open in", "Folio", null, null, "link"),
+      : recapTile("Your links open in", "Dutil", null, null, "link"),
   );
   box.append(row);
   play(logo, [{ opacity: 0, transform: "scale(0.6) rotate(-8deg)" }, { opacity: 1, transform: "none" }], { delay: 150, ...spring(0.45, 0.55) });
@@ -713,12 +713,12 @@ const MOZ_ITEMS = [
   },
   {
     name: "Extension updates",
-    what: "Keeps your extensions up to date. To check for updates, Folio tells Mozilla which extensions you have.",
+    what: "Keeps your extensions up to date. To check for updates, Dutil tells Mozilla which extensions you have.",
     prefs: ["extensions.update.enabled", "extensions.update.autoUpdateDefault"],
   },
   {
     name: "Security blocklists",
-    what: "Blocks add-ons Mozilla found to be harmful, and checks that a website's security certificate hasn't been revoked. Folio only downloads the lists, and doesn't send anything about you with them.",
+    what: "Blocks add-ons Mozilla found to be harmful, and checks that a website's security certificate hasn't been revoked. Dutil only downloads the lists, and doesn't send anything about you with them.",
     keep: true,
     prefs: ["extensions.blocklist.enabled", "security.remote_settings.intermediates.enabled", "security.remote_settings.crlite_filters.enabled"],
   },
@@ -763,10 +763,10 @@ const steps = [
   { title: "Bring your stuff along", text: "Pick a browser, then choose what comes with you.", render: renderImport, commit: commitImport },
   { title: "Pick your search", text: "Sorted from private to nosy. Change it any time in Settings.", render: renderSearch },
   { title: "Pick your layout", text: "Tabs down a sidebar, or a bar across the top. Switch any time in Settings.", render: renderLayout },
-  ...(seeThroughPossible() ? [{ title: "Make Folio see-through?", text: "The window turns to glass over your wallpaper. Change it any time in Settings.", render: renderSeeThrough }] : []),
+  ...(seeThroughPossible() ? [{ title: "Make Dutil see-through?", text: "The window turns to glass over your wallpaper. Change it any time in Settings.", render: renderSeeThrough }] : []),
   { title: "What reaches Mozilla", text: "Just these three, and only when you use them.", render: renderMozilla },
-  { title: "Make Folio your default?", text: "Links you open from other apps will land here.", render: renderDefault, commit: commitDefault },
-  { title: "You're all set", text: "Here's your Folio, set up your way.", render: renderDone, last: true },
+  { title: "Make Dutil your default?", text: "Links you open from other apps will land here.", render: renderDefault, commit: commitDefault },
+  { title: "You're all set", text: "Here's your Dutil, set up your way.", render: renderDone, last: true },
 ];
 
 let index = -1;
@@ -842,7 +842,7 @@ function finish() {
   // First run: the tour is a tab in a normal window, so just go to the start page.
   const inTab = !!window.browsingContext?.embedderElement;
   if (inTab) { location.replace(START_PAGE); return; }
-  // Opened on its own (launcher, --chrome): open a real Folio window, then close the tour.
+  // Opened on its own (launcher, --chrome): open a real Dutil window, then close the tour.
   try {
     window.openDialog(AppConstants.BROWSER_CHROME_URL ?? "chrome://browser/content/browser.xhtml", "_blank", "chrome,all,dialog=no", START_PAGE);
     window.close();

@@ -5,7 +5,7 @@
  
  .logo-and-wordmark {
 -  $logo-size: 64px;
-+  // Folio: bigger cut-out Folio mark, no wordmark (see browser/branding/folio)
++  // Dutil: bigger cut-out Dutil mark, no wordmark (see browser/branding/folio)
 +  $logo-size: 104px;
    $wordmark-size: 105px;
  

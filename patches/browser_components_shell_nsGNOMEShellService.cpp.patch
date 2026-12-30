@@ -4,7 +4,7 @@
    if (!commandPath) return false;
  
    bool matches = mAppPath.Equals(commandPath);
-+  // Folio: the desktop entry starts Folio through folio-launch (CPU/RAM limits), so that counts as Folio too.
++  // Dutil: the desktop entry starts Dutil through folio-launch (CPU/RAM limits), so that counts as Dutil too.
 +  if (!matches) {
 +    gchar* base = g_path_get_basename(commandPath);
 +    matches = g_strcmp0(base, "folio-launch") == 0;

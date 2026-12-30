@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Folio "Zen" (2026-11-25): hide any part of a page (FolioZenChild/Parent), started from the page's right-click menu
+/* Dutil "Zen" (2026-11-25): hide any part of a page (FolioZenChild/Parent), started from the page's right-click menu
  * ("Zen this page") or the tab menu. Also: Shift + swipe left/right switches to the space on that side (pages report the
  * swipe through the same actor; over the sidebar it's caught here). */
 
@@ -24,7 +24,7 @@ var FolioZen = {
         allFrames: false,
         matches: ["http://*/*", "https://*/*"],
         // Runs inside website processes. FolioZenParent treats everything the page sends as untrusted (caps and
-        // validates host/selector, writes only Folio's own pref).
+        // validates host/selector, writes only Dutil's own pref).
         safeForUntrustedWebProcess: true,
       });
     } catch (e) { /* another window registered it already */ }
@@ -63,7 +63,7 @@ var FolioZen = {
         CustomizableUI.addWidgetToArea("sidebar-button", CustomizableUI.AREA_NAVBAR, 0);
         Services.prefs.setBoolPref("folio.sidebarButtonRestored", true);
       }
-    } catch (e) { console.warn("Folio: sidebar button", e); }
+    } catch (e) { console.warn("Dutil: sidebar button", e); }
     window.FolioSidebar?.watchSplitLayout?.();
     this.watchErrorPages();
     this.watchSwipeGestures();
@@ -230,7 +230,7 @@ var FolioZen = {
     }, true);
   },
 
-  // Find in page follows the accent (2026-11-26): the current match and "highlight all" use Folio's accent instead of
+  // Find in page follows the accent (2026-11-26): the current match and "highlight all" use Dutil's accent instead of
   // the system's selection color. Firefox reads these colors from prefs, so we keep them in step with --folio-accent.
   syncFindColors() {
     const root = document.documentElement;
@@ -247,7 +247,7 @@ var FolioZen = {
       P.setStringPref("ui.textSelectAttentionBackground", hex);
       P.setStringPref("ui.textSelectAttentionForeground", fg);
       P.setStringPref("ui.textHighlightBackground", hex + "66");
-      // Everything that was Firefox's purple (buttons, focus rings, toggles, dialogs, about: pages, Folio's own pages)
+      // Everything that was Firefox's purple (buttons, focus rings, toggles, dialogs, about: pages, Dutil's own pages)
       // takes the accent: one user sheet for browser-made documents, swapped whenever the accent changes (2026-11-26).
       try {
         const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
@@ -276,7 +276,7 @@ var FolioZen = {
         if (FolioZen._accentSheet && sss.sheetRegistered(FolioZen._accentSheet, sss.USER_SHEET)) sss.unregisterSheet(FolioZen._accentSheet, sss.USER_SHEET);
         sss.loadAndRegisterSheet(uri, sss.USER_SHEET);
         FolioZen._accentSheet = uri;
-      } catch (e) { console.warn("Folio accent sheet:", e); }
+      } catch (e) { console.warn("Dutil accent sheet:", e); }
     };
     new MutationObserver(() => setTimeout(apply, 400)).observe(root, { attributes: true, attributeFilter: ["style", "folio-wallpaper"] });
     setTimeout(apply, 800);
@@ -395,7 +395,7 @@ var FolioZen = {
   actor(browser = gBrowser.selectedBrowser) {
     try { return browser.browsingContext?.currentWindowGlobal?.getActor("FolioZen"); } catch (e) { return null; }
   },
-  // Error pages get the new tab's look (2026-11-26): the page paints no background (info-pages.css), and Folio marks
+  // Error pages get the new tab's look (2026-11-26): the page paints no background (info-pages.css), and Dutil marks
   // its browser so the window paints the wallpaper behind it (browser-shared.css, [folio-errorpage]); in see-through
   // mode the window shows through instead. On a wallpaper or see-through, the page's text is light (dark scheme).
   watchErrorPages() {

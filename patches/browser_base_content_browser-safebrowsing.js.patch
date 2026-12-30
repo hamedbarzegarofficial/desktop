@@ -4,7 +4,7 @@
  
  var gSafeBrowsing = {
    setReportPhishingMenu() {
-+    // Folio: Google Safe Browsing is off (no API key, it only pinged Google), so there is nothing to report to.
++    // Dutil: Google Safe Browsing is off (no API key, it only pinged Google), so there is nothing to report to.
 +    if (!Services.prefs.getBoolPref("browser.safebrowsing.phishing.enabled", false)) {
 +      document.getElementById("menu_HelpPopup_reportPhishingtoolmenu").hidden = true;
 +      document.getElementById("menu_HelpPopup_reportPhishingErrortoolmenu").hidden = true;

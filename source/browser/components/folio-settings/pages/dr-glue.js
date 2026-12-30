@@ -1,4 +1,4 @@
-// Folio Pages, native: the Dark Reader half of the old pages/content.js. Runs inside the page sandbox (FolioPagesChild.sys.mjs)
+// Dutil Pages, native: the Dark Reader half of the old pages/content.js. Runs inside the page sandbox (FolioPagesChild.sys.mjs)
 // right after lib/darkreader.js. Globals set by the actor: __roles (palette roles), __fetchBytes(url, cb) (the browser fetches
 // cross-origin stylesheets for Dark Reader; the page's own fetch would hit CORS).
 (() => {

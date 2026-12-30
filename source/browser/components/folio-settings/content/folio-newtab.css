@@ -1,4 +1,4 @@
-/* Folio's new tab page. Dark like the rest of Folio; the wallpaper (if set) is its background. */
+/* Dutil's new tab page. Dark like the rest of Dutil; the wallpaper (if set) is its background. */
 :root { --bg: #141417; --text: #f2f0f6; --muted: rgba(242, 240, 246, 0.55); --field: #26252c; --border: rgba(255, 255, 255, 0.08); --accent: #9d8cff; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -70,7 +70,7 @@ body.seethrough { background: transparent; }
   background: url("chrome://global/skin/icons/indicator-private-browsing.svg") center / contain no-repeat;
 }
 
-/* Light (2026-11-24): follows Settings > Appearance like the rest of Folio. A wallpaper still wins. */
+/* Light (2026-11-24): follows Settings > Appearance like the rest of Dutil. A wallpaper still wins. */
 @media (prefers-color-scheme: light) {
   /* Only without a wallpaper: on a wallpaper (the page's or the window's) dark text was unreadable (2026-11-25). */
   :root:not(:has(body.has-wallpaper, body.win-wallpaper)) { --bg: #f4f3f8; --text: #1c1a23; --muted: rgba(28, 26, 35, 0.55); --field: #ffffff; --border: rgba(0, 0, 0, 0.09); color-scheme: light; }

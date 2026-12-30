@@ -14,7 +14,7 @@
      lazy.TelemetryController.observe(null, aTopic, null);
    }
 -  if (aTopic == "profile-after-change") {
-+  // Folio: no crash reporter is built, so building the whole environment just to annotate
++  // Dutil: no crash reporter is built, so building the whole environment just to annotate
 +  // crash reports cost ~50 ms of startup for nothing.
 +  if (aTopic == "profile-after-change" && AppConstants.MOZ_CRASHREPORTER) {
      annotateEnvironment();

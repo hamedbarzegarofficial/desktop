@@ -12,7 +12,7 @@
    virtual nsICookieJarSettings* GetCookieJarSettings() const = 0;
    virtual mozilla::Maybe<FontVisibility> MaybeInheritFontVisibility() const = 0;
    virtual void UserFontSetUpdated(gfxUserFontEntry* aUpdatedFont = nullptr) = 0;
-+  // Folio: 0 = no font farbling; otherwise a seed that is stable for one site during one browser session.
++  // Dutil: 0 = no font farbling; otherwise a seed that is stable for one site during one browser session.
 +  virtual uint64_t GetFontFarbleSeed() const { return 0; }
 +  static uint64_t FarbleSeedForSite(const nsACString& aSite);
 +  // Mix a per-feature salt into a seed (so audio/plugins/cores do not share one random stream).

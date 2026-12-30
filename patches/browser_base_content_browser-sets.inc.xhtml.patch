@@ -4,42 +4,42 @@
      <key id="key_openAddons" data-l10n-id="addons-shortcut-2" command="Tools:Addons" modifiers="accel,shift"/>
      <key id="openFileKb" data-l10n-id="file-open-shortcut" command="Browser:OpenFile"  modifiers="accel"/>
      <key id="key_savePage" data-l10n-id="save-page-shortcut" command="Browser:SavePage" modifiers="accel"/>
-+    <!-- Folio: Ctrl+Alt+S shows or hides our sidebar (Zen uses the same key) (same key as Zen). -->
-+    <key id="key_folioToggleSidebar" key="s" modifiers="accel,alt" command="Folio:ToggleSidebar" reserved="true"/>
-+    <!-- Folio spaces, like Zen: Alt+1..0 go to space 1..10, Ctrl+Alt+Right / Left = next / previous space -->
-+    <key id="key_folioSpaceNext" keycode="VK_RIGHT" modifiers="accel,alt" command="Folio:SpaceNext" reserved="true"/>
-+    <key id="key_folioSpacePrev" keycode="VK_LEFT" modifiers="accel,alt" command="Folio:SpacePrev" reserved="true"/>
-+    <key id="key_folioSpace1" key="1" modifiers="alt" command="Folio:Space1" reserved="true"/>
-+    <key id="key_folioSpace2" key="2" modifiers="alt" command="Folio:Space2" reserved="true"/>
-+    <key id="key_folioSpace3" key="3" modifiers="alt" command="Folio:Space3" reserved="true"/>
-+    <key id="key_folioSpace4" key="4" modifiers="alt" command="Folio:Space4" reserved="true"/>
-+    <key id="key_folioSpace5" key="5" modifiers="alt" command="Folio:Space5" reserved="true"/>
-+    <key id="key_folioSpace6" key="6" modifiers="alt" command="Folio:Space6" reserved="true"/>
-+    <key id="key_folioSpace7" key="7" modifiers="alt" command="Folio:Space7" reserved="true"/>
-+    <key id="key_folioSpace8" key="8" modifiers="alt" command="Folio:Space8" reserved="true"/>
-+    <key id="key_folioSpace9" key="9" modifiers="alt" command="Folio:Space9" reserved="true"/>
-+    <key id="key_folioSpace10" key="0" modifiers="alt" command="Folio:Space10" reserved="true"/>
-+    <key id="key_folioNewSpace" key="n" modifiers="accel,alt" command="Folio:NewSpace" reserved="true"/>
++    <!-- Dutil: Ctrl+Alt+S shows or hides our sidebar (Zen uses the same key) (same key as Zen). -->
++    <key id="key_folioToggleSidebar" key="s" modifiers="accel,alt" command="Dutil:ToggleSidebar" reserved="true"/>
++    <!-- Dutil spaces, like Zen: Alt+1..0 go to space 1..10, Ctrl+Alt+Right / Left = next / previous space -->
++    <key id="key_folioSpaceNext" keycode="VK_RIGHT" modifiers="accel,alt" command="Dutil:SpaceNext" reserved="true"/>
++    <key id="key_folioSpacePrev" keycode="VK_LEFT" modifiers="accel,alt" command="Dutil:SpacePrev" reserved="true"/>
++    <key id="key_folioSpace1" key="1" modifiers="alt" command="Dutil:Space1" reserved="true"/>
++    <key id="key_folioSpace2" key="2" modifiers="alt" command="Dutil:Space2" reserved="true"/>
++    <key id="key_folioSpace3" key="3" modifiers="alt" command="Dutil:Space3" reserved="true"/>
++    <key id="key_folioSpace4" key="4" modifiers="alt" command="Dutil:Space4" reserved="true"/>
++    <key id="key_folioSpace5" key="5" modifiers="alt" command="Dutil:Space5" reserved="true"/>
++    <key id="key_folioSpace6" key="6" modifiers="alt" command="Dutil:Space6" reserved="true"/>
++    <key id="key_folioSpace7" key="7" modifiers="alt" command="Dutil:Space7" reserved="true"/>
++    <key id="key_folioSpace8" key="8" modifiers="alt" command="Dutil:Space8" reserved="true"/>
++    <key id="key_folioSpace9" key="9" modifiers="alt" command="Dutil:Space9" reserved="true"/>
++    <key id="key_folioSpace10" key="0" modifiers="alt" command="Dutil:Space10" reserved="true"/>
++    <key id="key_folioNewSpace" key="n" modifiers="accel,alt" command="Dutil:NewSpace" reserved="true"/>
 +    <!-- 2026-12-16 (Sammy): manage the current space from the keyboard. Delete asks for a second press within 3 s. -->
-+    <key id="key_folioRenameSpace" key="r" modifiers="accel,alt" command="Folio:RenameSpace" reserved="true"/>
-+    <key id="key_folioSpaceIcon" key="i" modifiers="accel,alt" command="Folio:SpaceIcon" reserved="true"/>
-+    <key id="key_folioSpaceColor" key="c" modifiers="accel,alt" command="Folio:SpaceColor" reserved="true"/>
-+    <key id="key_folioDeleteSpace" key="d" modifiers="accel,alt,shift" command="Folio:DeleteSpace" reserved="true"/>
-+    <!-- Folio command bar (Arc's command bar), 2026-12-15. Ctrl+K: Firefox's own Ctrl+K (separate search box) has no default in Folio. -->
-+    <key id="key_folioCommandBar" key="K" modifiers="accel" command="Folio:CommandBar" reserved="true"/>
-+    <!-- Folio, from Zen: copy the page link (Ctrl+Shift+C), as Markdown (Ctrl+Alt+Shift+C), close all unpinned tabs, pin a tab, history -->
-+    <key id="key_folioCopyURL" key="C" modifiers="accel,shift" command="Folio:CopyURL" reserved="true"/>
-+    <key id="key_folioCopyURLMarkdown" key="C" modifiers="accel,alt,shift" command="Folio:CopyURLMarkdown" reserved="true"/>
-+    <key id="key_folioCloseUnpinned" key="K" modifiers="accel,shift" command="Folio:CloseUnpinned" reserved="true"/>
-+    <key id="key_folioTogglePin" key="D" modifiers="accel,shift" command="Folio:TogglePin" reserved="true"/>
-+    <key id="key_folioHistory" key="L" modifiers="alt,shift" command="Folio:ToggleHistory" reserved="true"/>
-+    <!-- Folio split view (FolioSplit in folio-sidebar.js), 2026-11-27. Ctrl+Alt+V / Ctrl+Alt+U (split / close) are Firefox's. -->
-+    <!-- Little Folio (folio-little.js): off in normal windows, and a page that uses the key itself gets it first. -->
-+    <key id="key_folioLittleKeep" keycode="VK_RETURN" modifiers="accel" command="Folio:LittleKeep"/>
-+    <key id="key_folioLittleLater" keycode="VK_RETURN" modifiers="accel,shift" command="Folio:LittleLater"/>
-+    <key id="key_folioSplitLayout" key="G" modifiers="accel,alt" command="Folio:SplitLayout" reserved="true"/>
-+    <key id="key_folioSplitRotate" key="R" modifiers="accel,alt" command="Folio:SplitRotate" reserved="true"/>
-+    <key id="key_folioSplitFocusNext" key="." modifiers="accel,alt" command="Folio:SplitFocusNext" reserved="true"/>
++    <key id="key_folioRenameSpace" key="r" modifiers="accel,alt" command="Dutil:RenameSpace" reserved="true"/>
++    <key id="key_folioSpaceIcon" key="i" modifiers="accel,alt" command="Dutil:SpaceIcon" reserved="true"/>
++    <key id="key_folioSpaceColor" key="c" modifiers="accel,alt" command="Dutil:SpaceColor" reserved="true"/>
++    <key id="key_folioDeleteSpace" key="d" modifiers="accel,alt,shift" command="Dutil:DeleteSpace" reserved="true"/>
++    <!-- Dutil command bar (Arc's command bar), 2026-12-15. Ctrl+K: Firefox's own Ctrl+K (separate search box) has no default in Dutil. -->
++    <key id="key_folioCommandBar" key="K" modifiers="accel" command="Dutil:CommandBar" reserved="true"/>
++    <!-- Dutil, from Zen: copy the page link (Ctrl+Shift+C), as Markdown (Ctrl+Alt+Shift+C), close all unpinned tabs, pin a tab, history -->
++    <key id="key_folioCopyURL" key="C" modifiers="accel,shift" command="Dutil:CopyURL" reserved="true"/>
++    <key id="key_folioCopyURLMarkdown" key="C" modifiers="accel,alt,shift" command="Dutil:CopyURLMarkdown" reserved="true"/>
++    <key id="key_folioCloseUnpinned" key="K" modifiers="accel,shift" command="Dutil:CloseUnpinned" reserved="true"/>
++    <key id="key_folioTogglePin" key="D" modifiers="accel,shift" command="Dutil:TogglePin" reserved="true"/>
++    <key id="key_folioHistory" key="L" modifiers="alt,shift" command="Dutil:ToggleHistory" reserved="true"/>
++    <!-- Dutil split view (FolioSplit in folio-sidebar.js), 2026-11-27. Ctrl+Alt+V / Ctrl+Alt+U (split / close) are Firefox's. -->
++    <!-- Little Dutil (folio-little.js): off in normal windows, and a page that uses the key itself gets it first. -->
++    <key id="key_folioLittleKeep" keycode="VK_RETURN" modifiers="accel" command="Dutil:LittleKeep"/>
++    <key id="key_folioLittleLater" keycode="VK_RETURN" modifiers="accel,shift" command="Dutil:LittleLater"/>
++    <key id="key_folioSplitLayout" key="G" modifiers="accel,alt" command="Dutil:SplitLayout" reserved="true"/>
++    <key id="key_folioSplitRotate" key="R" modifiers="accel,alt" command="Dutil:SplitRotate" reserved="true"/>
++    <key id="key_folioSplitFocusNext" key="." modifiers="accel,alt" command="Dutil:SplitFocusNext" reserved="true"/>
      <key id="printKb" data-l10n-id="print-shortcut" command="cmd_print"  modifiers="accel"/>
      <key id="key_close" data-l10n-id="close-shortcut" command="cmd_close" modifiers="accel" reserved="true"/>
      <key id="key_closeWindow" data-l10n-id="close-shortcut" command="cmd_closeWindow" modifiers="accel,shift" reserved="true"/>

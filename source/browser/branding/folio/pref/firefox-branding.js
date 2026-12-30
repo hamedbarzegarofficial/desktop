@@ -8,15 +8,15 @@ pref("startup.homepage_override_url", "");
 pref("startup.homepage_welcome_url", "chrome://browser/content/folio-welcome/index.html");
 pref("startup.homepage_welcome_url.additional", "");
 // The time interval between checks for a new version (in seconds)
-pref("app.update.interval", 3600); // 1 hour (0.5.1b): an overdue check also runs ~30 s after Folio opens (app.update.timerFirstInterval)
+pref("app.update.interval", 3600); // 1 hour (0.5.1b): an overdue check also runs ~30 s after Dutil opens (app.update.timerFirstInterval)
 // Give the user x seconds to react before showing the big UI. default=24 hours
 pref("app.update.promptWaitTime", 86400);
 // URL user can browse to manually if for some reason all update installation
 // attempts fail.
-pref("app.update.url.manual", "https://folio-browser.github.io/#download");
+pref("app.update.url.manual", "https://github.com/hamedbarzegarofficial/desktop/#download");
 // A default value for the "More information about this update" link
 // supplied in the "An update is available" page of the update wizard.
-pref("app.update.url.details", "https://github.com/folio-browser/desktop/releases");
+pref("app.update.url.details", "https://github.com/hamedbarzegarofficial/desktop/releases");
 
 // The number of days a binary is permitted to be old
 // without checking for an update.  This assumes that

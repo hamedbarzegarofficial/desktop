@@ -4,7 +4,7 @@
  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
  
  <hbox flex="1" id="browser">
-+  <!-- Folio sidebar: our own, the only sidebar. Logic in folio-settings/content/folio-sidebar.js -->
++  <!-- Dutil sidebar: our own, the only sidebar. Logic in folio-settings/content/folio-sidebar.js -->
 +  <vbox id="folio-sidebar" class="chromeclass-extrachrome">
 +    <vbox id="folio-sidebar-body" flex="1">
 +      <!-- Spaces sit under the Essentials and above the tabs (the Essentials grid is prepended to this list). -->

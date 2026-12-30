@@ -5,7 +5,7 @@
    align-self: end;
  }
 +
-+/* Folio: hide the tool icons (bookmarks, history, ...) from the Appearance page. */
++/* Dutil: hide the tool icons (bookmarks, history, ...) from the Appearance page. */
 +@media -moz-pref("folio.hide.sidebartools") {
 +  .buttons-wrapper, #sidebar-tools-and-extensions-splitter { display: none !important; }
 +}

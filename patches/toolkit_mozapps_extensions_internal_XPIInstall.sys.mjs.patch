@@ -8,7 +8,7 @@
 -        this.addon.type !== "extension"
 +        (AppConstants.platform == "android" &&
 +          this.addon.type !== "extension") ||
-+        this.addon.type === "theme" // Folio: no Firefox themes
++        this.addon.type === "theme" // Dutil: no Firefox themes
        ) {
          return Promise.reject([
            AddonManager.ERROR_UNSUPPORTED_ADDON_TYPE,
@@ -16,9 +16,9 @@
        return null;
      }
  
-+    // Folio (2026-11-27): Proton VPN ships with Folio like uBlock, but installed switched OFF, so it never opens a tab,
++    // Dutil (2026-11-27): Proton VPN ships with Dutil like uBlock, but installed switched OFF, so it never opens a tab,
 +    // sends a notification or contacts Proton until you enable it in Extensions and themes.
-+    // 2026-12-02: Proton VPN removed from Folio entirely (no longer in distribution/extensions).
++    // 2026-12-02: Proton VPN removed from Dutil entirely (no longer in distribution/extensions).
 +
      // Install the add-on
      addon.sourceBundle = location.installer.installAddon({

@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Storage for Folio "Zen" (FolioZenChild.sys.mjs): the elements hidden on each site, as CSS selectors per host, in the
+/* Storage for Dutil "Zen" (FolioZenChild.sys.mjs): the elements hidden on each site, as CSS selectors per host, in the
  * pref folio.zen.sites ({"www.reddit.com": ["#banner", ...]}). Private windows read it but never add to it. */
 
 const PREF = "folio.zen.sites";

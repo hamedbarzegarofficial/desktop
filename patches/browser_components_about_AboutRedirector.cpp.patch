@@ -5,9 +5,9 @@
      {"policies", "chrome://browser/content/policies/aboutPolicies.html",
       nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},
 +    {"folio-newtab", "chrome://browser/content/folio-settings/folio-newtab.html",
-+     nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},  // Folio new tab
++     nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},  // Dutil new tab
 +    {"folio", "chrome://browser/content/folio-settings/about-folio.html",
-+     nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},  // Folio
++     nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},  // Dutil
      {"preferences", "chrome://browser/content/preferences/preferences.xhtml",
       nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},
      {"privatebrowsing", "chrome://browser/content/aboutPrivateBrowsing.html",

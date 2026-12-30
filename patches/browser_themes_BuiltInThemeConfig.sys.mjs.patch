@@ -29,5 +29,5 @@
 -    },
 -  ],
 -]);
-+// Folio (2026-12-22): none. Light, Dark and Alpenglow are gone; Folio's own look is Settings > Look and Feel.
++// Dutil (2026-12-22): none. Light, Dark and Alpenglow are gone; Dutil's own look is Settings > Look and Feel.
 +export const BuiltInThemeConfig = new Map();

@@ -1,4 +1,4 @@
-/* Folio: See-through window, the page half. A window actor: lives in each web page's process, asks nothing of any add-on.
+/* Dutil: See-through window, the page half. A window actor: lives in each web page's process, asks nothing of any add-on.
    With folio.seethrough on, big opaque page backgrounds are made transparent so the window's glass shows through
    (idea from the Transparent Zen add-on, MIT: github.com/frostybiscuit/transparent-zen; this is our own small version).
    Inline !important styles are used because they beat every site rule and Dark Reader's. */
@@ -25,7 +25,7 @@ export class FolioSeeThroughChild extends JSWindowActorChild {
 
   // The browser sends this when the setting changes (pref observers do not reach web-content processes).
   receiveMessage(msg) {
-    if (msg.name === "Folio:SeeThrough") this.#sync();
+    if (msg.name === "Dutil:SeeThrough") this.#sync();
   }
 
   didDestroy() {
@@ -88,7 +88,7 @@ export class FolioSeeThroughChild extends JSWindowActorChild {
     el.style.setProperty("background-color", "transparent", "important");
     el.style.setProperty("background-image", "none", "important");
     // A page's own frosted glass (backdrop-filter) over a cleared box tries to blur the desktop through the window and
-    // flickers (2026-12-16, Sammy: Folio stats cards). Folio's glass already does that job. #restore puts it back.
+    // flickers (2026-12-16, Sammy: Dutil stats cards). Dutil's glass already does that job. #restore puts it back.
     try { if (el.ownerDocument.defaultView.getComputedStyle(el).backdropFilter !== "none") el.style.setProperty("backdrop-filter", "none", "important"); } catch (e) {}
   }
 
@@ -98,7 +98,7 @@ export class FolioSeeThroughChild extends JSWindowActorChild {
   }
 
   // Does the page's text read on dark glass? Sites without a dark mode keep dark text even when asked for dark; clearing
-  // their background left dark text on dark glass (2026-11-26, Sammy: "the site is barely readable in Folio").
+  // their background left dark text on dark glass (2026-11-26, Sammy: "the site is barely readable in Dutil").
   // Majority vote over up to 40 visible text elements: light text (luminance > 0.45) = the page went dark = clear it.
   #readsDark() {
     const doc = this.document, win = this.contentWindow;
@@ -122,7 +122,7 @@ export class FolioSeeThroughChild extends JSWindowActorChild {
     try { this.#rescan(); } finally { this.#obs?.takeRecords(); }
   }
   // A page can turn dark AFTER its first paint (2026-12-16, Sammy: a restored Google tab read light, then Google switched
-  // to its dark theme when Folio set the tab's color scheme, and nothing re-checked: dark boxes until a refresh).
+  // to its dark theme when Dutil set the tab's color scheme, and nothing re-checked: dark boxes until a refresh).
   // Re-check a few times, and whenever the page's color scheme changes.
   #rechecks = 0;
   #recheckLater() {
@@ -177,7 +177,7 @@ export class FolioSeeThroughChild extends JSWindowActorChild {
             const parts = m ? m[1].split(",") : [];
             const alpha = m ? (parts.length > 3 ? parseFloat(parts[3]) : 1) : 0;
             // Only opaque fills (2026-12-16): a translucent surface is already glass; clearing just the TALL ones made the
-            // same cards look different down one page (Folio's own changelog).
+            // same cards look different down one page (Dutil's own changelog).
             if (alpha >= 0.5) { el.setAttribute("data-folio-see", ""); FolioSeeThroughChild.#clear(el); }
           }
           next.push(el);
@@ -193,7 +193,7 @@ export class FolioSeeThroughChild extends JSWindowActorChild {
     this.#added.clear();
     this.#overflow = false;
     // (Light-mode frosted page controls were tried and removed 2026-11-26: sites theme their own search bars and
-    // buttons through their own settings; Folio leaves them alone. #restoreLight still clears any leftovers.)
+    // buttons through their own settings; Dutil leaves them alone. #restoreLight still clears any leftovers.)
     this.#restoreLight();
   }
 
@@ -222,7 +222,7 @@ export class FolioSeeThroughChild extends JSWindowActorChild {
       // A site's own picture (Gmail's theme image, hero photos) is never removed: only flat page-colored fills are.
       if (cs.backgroundImage.includes("url(")) continue;
       if (C.#isPlayer(el)) continue;
-      // A site's own glass (backdrop-filter) is left as the site made it (2026-12-16, Sammy: Folio's changelog bar lost its blur).
+      // A site's own glass (backdrop-filter) is left as the site made it (2026-12-16, Sammy: Dutil's changelog bar lost its blur).
       if (cs.backdropFilter && cs.backdropFilter !== "none") continue;
       el.setAttribute("data-folio-see", "");
       // A fixed layer the size of the window is the page's backdrop, not a header: frosting it covered everything behind

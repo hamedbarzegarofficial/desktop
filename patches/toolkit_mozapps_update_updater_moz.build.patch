@@ -6,7 +6,7 @@
  if CONFIG["MOZ_UPDATE_CHANNEL"] in ("beta", "release", "esr"):
 -    primary_cert.inputs += ["release_primary.der"]
 -    secondary_cert.inputs += ["release_secondary.der"]
-+    # Folio: updates are signed with Folio's own keys (~/.folio-signing on the release machine), never Mozilla's.
++    # Dutil: updates are signed with Dutil's own keys (~/.folio-signing on the release machine), never Mozilla's.
 +    primary_cert.inputs += ["folio_primary.der"]
 +    secondary_cert.inputs += ["folio_secondary.der"]
  elif CONFIG["MOZ_UPDATE_CHANNEL"] in (

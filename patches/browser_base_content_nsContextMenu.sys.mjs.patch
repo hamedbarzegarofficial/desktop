@@ -4,7 +4,7 @@
      var shouldShow =
        this.onSaveableLink || isMailtoInternal || this.onPlainTextLink;
      var isWindowPrivate = lazy.PrivateBrowsingUtils.isWindowPrivate(window);
-+    // Folio: containers are an internal detail of "Separate logins" spaces; their menus stay hidden with the UI pref.
++    // Dutil: containers are an internal detail of "Separate logins" spaces; their menus stay hidden with the UI pref.
      let showContainers =
        Services.prefs.getBoolPref("privacy.userContext.enabled") &&
 +      Services.prefs.getBoolPref("privacy.userContext.ui.enabled", false) &&
@@ -16,7 +16,7 @@
  
      // Send media URL (but not for canvas, since it's a big data: URL)
 -    this.showItem("context-sendimage", this.onImage || showBGImage);
-+    // Folio: "Email Image…" removed (it only opened a mail client with the image's link).
++    // Dutil: "Email Image…" removed (it only opened a mail client with the image's link).
 +    this.showItem("context-sendimage", false);
 +
  

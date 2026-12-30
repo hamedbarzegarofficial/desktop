@@ -1,4 +1,4 @@
-/* Folio's Claude engine, page side (2026-12-18, PLAN-claude-in-folio.md phase 1).
+/* Dutil's Claude engine, page side (2026-12-18, PLAN-claude-in-folio.md phase 1).
  * Runs in the page's process. Reads the page as a structure (roles, names, refs) and acts on it with REAL input:
  * clicks through nsIDOMWindowUtils.sendMouseEvent and typing through nsITextInputProcessor, so pages see trusted events,
  * the same as a person's (no WebDriver, no navigator.webdriver, no "remote control" mode).
@@ -205,7 +205,7 @@ export class FolioClaudeChild extends JSWindowActorChild {
       const b = this.rgba(cs.backgroundColor);
       if (b && b[3] > 0.9) return b;
     }
-    return null; // no solid background anywhere: Folio's see-through / site themes; colour can't be judged, keep the text
+    return null; // no solid background anywhere: Dutil's see-through / site themes; colour can't be judged, keep the text
   }
   guard(text, stats) {
     let t = clean(text);

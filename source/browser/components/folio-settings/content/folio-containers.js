@@ -1,4 +1,4 @@
-/* Folio: logins and spaces.
+/* Dutil: logins and spaces.
    1. A space can be set to "Separate logins" (space.separate, off by default): every new tab of that space opens in the space's own container, so a
       site sees a different browser there (own cookies, logins and site data). Same site in two spaces = two independent sessions.
    2. Shared tabs. Sites that allow only one open tab per login (WhatsApp Web, Telegram Web) get ONE tab that lives in every space at once: it is
@@ -35,7 +35,7 @@
       const map = read();
       const existing = map[space.id];
       if (existing && ContextualIdentityService.getPublicIdentityFromId(existing)) return existing;
-      const identity = ContextualIdentityService.create(`Folio: ${space.name}`, "fingerprint", "turquoise");
+      const identity = ContextualIdentityService.create(`Dutil: ${space.name}`, "fingerprint", "turquoise");
       map[space.id] = identity.userContextId;
       write(map);
       return identity.userContextId;
@@ -106,13 +106,13 @@
           }
           if (d) p = { ...(p || {}), userContextId: d.id };
         }
-      } catch (e) { console.warn("Folio containers:", e); p = params; }
+      } catch (e) { console.warn("Dutil containers:", e); p = params; }
       return orig(uri, p);
     };
     gBrowser.addTabsProgressListener({
       onLocationChange(browser, webProgress, request, location) {
         if (!webProgress.isTopLevel) return;
-        try { FolioContainers.syncTab(gBrowser.getTabForBrowser(browser)); } catch (e) { console.warn("Folio shared tab:", e); }
+        try { FolioContainers.syncTab(gBrowser.getTabForBrowser(browser)); } catch (e) { console.warn("Dutil shared tab:", e); }
       },
     });
     // Restored tabs: shared ones come back as shared (the space is saved with the session), and a WhatsApp tab from before this

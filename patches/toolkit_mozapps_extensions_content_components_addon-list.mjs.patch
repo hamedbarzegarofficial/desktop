@@ -28,7 +28,7 @@
 -    );
 -    emptyExtensionsListPromo.append(promoBoxBtn);
 -
-+    // Folio: nobody is told to go and get extensions (Sammy 2026-12-22): one plain line, no fox, no button.
++    // Dutil: nobody is told to go and get extensions (Sammy 2026-12-22): one plain line, no fox, no button.
      const emptyStateFragment = document.createDocumentFragment();
 -    emptyStateFragment.appendChild(messageContainer);
 -    emptyStateFragment.appendChild(emptyExtensionsListPromo);

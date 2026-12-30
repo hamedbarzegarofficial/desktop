@@ -60,7 +60,7 @@
 -    // the Firefox Settings page to be opened using the logic provided
 -    // by default by the moz-page-nav component instead.
 -    if (openAboutSettingsInTab()) {
-+    // Folio: straight to Folio's own Settings
++    // Dutil: straight to Dutil's own Settings
 +    const win = window.windowRoot.ownerGlobal;
 +    if (win.switchToTabHavingURI) {
        e.preventDefault();

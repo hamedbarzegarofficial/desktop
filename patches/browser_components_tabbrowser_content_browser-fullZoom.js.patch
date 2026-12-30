@@ -4,7 +4,7 @@
        return;
      }
  
-+    // Folio: the new tab page is laid out for 100%. The default page size (125%) is for websites, so this page
++    // Dutil: the new tab page is laid out for 100%. The default page size (125%) is for websites, so this page
 +    // always starts at 100%, like the PDF viewer above.
 +    if (/^about:folio-newtab([?#]|$)/.test(aURI.spec)) {
 +      this._applyPrefToZoom(

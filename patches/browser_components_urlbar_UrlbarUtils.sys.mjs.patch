@@ -4,7 +4,7 @@
      type: "object",
      required: ["url"],
      properties: {
-+      // Folio: a bang completion row; picking it fills the input with this text.
++      // Dutil: a bang completion row; picking it fills the input with this text.
 +      folioFill: {
 +        type: "string",
 +      },

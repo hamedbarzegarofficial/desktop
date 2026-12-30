@@ -1,18 +1,18 @@
-/* Folio Mods (2026-12-20). A mod is a folder with mod.json + mod.css: CSS only, for websites or for Folio's own window.
+/* Dutil Mods (2026-12-20). A mod is a folder with mod.json + mod.css: CSS only, for websites or for Dutil's own window.
  *   mod.json  { id, name, version, target: "site" | "folio", sites: ["youtube.com"], replaces: bool }
  * The engine, not the author, enforces the rules: check() reads the CSS with Gecko's own tokenizer and refuses anything that
- * could load from the network; a site mod only ever reaches the hosts in `sites`; a Folio mod goes into browser windows with a
+ * could load from the network; a site mod only ever reaches the hosts in `sites`; a Dutil mod goes into browser windows with a
  * guard sheet above it. Colors: every mod gets --mod-* variables made from the wallpaper palette (VARS below).
  * Prefs: folio.mods.enabled (the master switch), folio.mods.on (JSON array of ids). Files: <profile>/folio-mods/<id>/. */
 const PREF_ALL = "folio.mods.enabled", PREF_ON = "folio.mods.on", PREF_PAL = "folio.theme.palette";
 const ID = /^[a-z0-9][a-z0-9-]{1,40}$/, HOST = /^([a-z0-9-]+\.)+[a-z]{2,}$/, HEX = /^#[0-9a-f]{6}$/i;
-// Who may approve mods (2026-12-20): whoever holds the private half of one of these Ed25519 keys. Folio only ships the public
-// halves, so reading or changing this file gives nobody any power over other people's Folio. Second slot = the spare key.
+// Who may approve mods (2026-12-20): whoever holds the private half of one of these Ed25519 keys. Dutil only ships the public
+// halves, so reading or changing this file gives nobody any power over other people's Dutil. Second slot = the spare key.
 const KEYS = ["I3/gKEtqxx8F26VYuNWNvjON28ArHwcndPa3PrJWZKw=", "rRgxwWr2savWrnG81sDMC9xzyfSZ37lpwxlyoOu6X+I="]; // Sammy's key, and the spare he keeps offline
 const PREF_SERIAL = "folio.mods.catalogSerial";
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-// What a Folio mod restyles. Two mods that restyle the same part fight (Card Tabs + Big Tabs made the open tab unreadable),
+// What a Dutil mod restyles. Two mods that restyle the same part fight (Card Tabs + Big Tabs made the open tab unreadable),
 // so turning one on turns the others with that part off. Site mods that are a whole look (replaces) clash on shared sites.
 const PARTS = ["tabs", "page", "sidebar", "toolbar", "urlbar", "newtab", "menus"];
 const MAX = 512 * 1024;
@@ -20,7 +20,7 @@ const FALLBACK = { accent: "#d4d4d8", sidebarBg: "#16161a" };
 
 // Parts of the window that tell people where they are and what they are allowing. Agent-level !important beats any mod.
 const GUARD = `
-  /* Folio's clean address view hides the input on purpose and shows #folio-url-domain instead: guard whichever one is showing. */
+  /* Dutil's clean address view hides the input on purpose and shows #folio-url-domain instead: guard whichever one is showing. */
   #identity-box, #identity-icon-box, #notification-popup, #identity-popup, #permission-popup, .dialogBox, #urlbar:not([folio-domain]) #urlbar-input, #urlbar[folio-domain] #folio-url-domain {
     opacity: 1 !important; visibility: visible !important; filter: none !important; clip-path: none !important; pointer-events: auto !important; }
   #notification-popup, #identity-popup, #permission-popup { transform: none !important; }
@@ -50,7 +50,7 @@ export const FolioMods = {
       this._changed();
     });
     // once a day, and only for people who have a mod
-    try { Cc["@mozilla.org/updates/timer-manager;1"].getService(Ci.nsIUpdateTimerManager).registerTimer("folio-mods-update", () => { if (this._mods.size) this.refresh().catch(e => console.warn("Folio Mods:", e.message)); }, 86400); } catch (e) {}
+    try { Cc["@mozilla.org/updates/timer-manager;1"].getService(Ci.nsIUpdateTimerManager).registerTimer("folio-mods-update", () => { if (this._mods.size) this.refresh().catch(e => console.warn("Dutil Mods:", e.message)); }, 86400); } catch (e) {}
     return this._ready;
   },
   async _load() {
@@ -63,7 +63,7 @@ export const FolioMods = {
         if (bad.length) throw new Error(bad[0]);
         if (PathUtils.filename(path) !== meta.id) throw new Error("folder name is not the id");
         this._mods.set(meta.id, { meta, css });
-      } catch (e) { console.warn("Folio Mods: skipped", PathUtils.filename(path), e.message); }
+      } catch (e) { console.warn("Dutil Mods: skipped", PathUtils.filename(path), e.message); }
     }
   },
 
@@ -178,7 +178,7 @@ export const FolioMods = {
     return false;
   },
   async useCatalog(bytes, sigB64) {
-    if (!(await this.verify(bytes, sigB64))) throw new Error("not signed by Folio");
+    if (!(await this.verify(bytes, sigB64))) throw new Error("not signed by Dutil");
     const c = JSON.parse(new TextDecoder().decode(bytes));
     if (!Number.isInteger(c.serial) || c.serial < Services.prefs.getIntPref(PREF_SERIAL, 0)) throw new Error("older than the list already seen");
     c.mods = c.mods.map(m => ({ ...m, meta: this.checkMeta(m.meta) }));
@@ -197,7 +197,7 @@ export const FolioMods = {
   },
   // ---- getting the list (nothing is asked for until someone opens the Mods page or has a mod installed) ----
   _css: new Map(),
-  get base() { return Services.prefs.getStringPref("folio.mods.url", "https://folio-browser.github.io/mods/"); },
+  get base() { return Services.prefs.getStringPref("folio.mods.url", "https://github.com/hamedbarzegarofficial/desktop/mods/"); },
   async _get(path) {
     const r = await fetch(this.base + path, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-cache" });
     if (!r.ok) throw new Error("could not load " + path + " (" + r.status + ")");
@@ -206,7 +206,7 @@ export const FolioMods = {
   async refresh() {
     const [list, sig] = await Promise.all([this._get("catalog.json"), this._get("catalog.sig")]);
     await this.useCatalog(list, new TextDecoder().decode(sig));
-    if (this.autoUpdate) for (const id of this.updates()) { try { await this.get(id); } catch (e) { console.warn("Folio Mods update:", id, e.message); } }
+    if (this.autoUpdate) for (const id of this.updates()) { try { await this.get(id); } catch (e) { console.warn("Dutil Mods update:", id, e.message); } }
     return this.catalog;
   },
   // The approved CSS of a mod, kept in memory (the preview and the install use the same copy).
@@ -261,7 +261,7 @@ export const FolioMods = {
   },
 
   // ---- websites ---------------------------------------------------------------------------------------------------
-  // { css, replaces } for a page, or null. `replaces`: the mod is a whole look, so Folio's own theme for that site steps aside.
+  // { css, replaces } for a page, or null. `replaces`: the mod is a whole look, so Dutil's own theme for that site steps aside.
   async forPage(href) {
     if (this._ready) await this._ready;
     const mods = this.active("site"); if (!mods.length) return null;
@@ -270,7 +270,7 @@ export const FolioMods = {
     return hit.length ? { css: this.vars() + "\n" + hit.map(m => m.css).join("\n"), replaces: hit.some(m => m.meta.replaces) } : null;
   },
 
-  // ---- Folio's windows --------------------------------------------------------------------------------------------
+  // ---- Dutil's windows --------------------------------------------------------------------------------------------
   addWindow(win) {
     if (this._wins.has(win)) return;
     this._wins.set(win, []); win.addEventListener("unload", () => this._wins.delete(win), { once: true });
@@ -284,7 +284,7 @@ export const FolioMods = {
     }
     const same = (a, b) => a[0] === b[0] && a[1] === b[1];
     for (const o of old) if (!next.some(n => same(o, n))) { try { U.removeSheetUsingURIString(o[0], o[1]); } catch (e) {} }
-    for (const n of next) if (!old.some(o => same(o, n))) { try { U.loadSheetUsingURIString(n[0], n[1]); } catch (e) { console.warn("Folio Mods:", e); } }
+    for (const n of next) if (!old.some(o => same(o, n))) { try { U.loadSheetUsingURIString(n[0], n[1]); } catch (e) { console.warn("Dutil Mods:", e); } }
     this._wins.set(win, next);
   },
   onChange(fn) { this._listeners.add(fn); return () => this._listeners.delete(fn); },

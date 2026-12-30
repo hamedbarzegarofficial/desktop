@@ -6,8 +6,8 @@
 // new-tab focus. Split out of folio-sidebar.js 2026-11-26, no code change, same load order.
 
 // Firefox's own "sidebar" toolbar button (CustomizableUI adds it to the toolbar on a profile's second start) only
-// toggled Firefox's hidden sidebar: a button that did nothing you could see. It now shows/hides Folio's sidebar,
-// and its pressed look follows Folio's sidebar.
+// toggled Firefox's hidden sidebar: a button that did nothing you could see. It now shows/hides Dutil's sidebar,
+// and its pressed look follows Dutil's sidebar.
 // 2026-11-27 (Sammy): that top-left button is now the SOUND button (Typing sounds, Background music, volume:
 // FolioMusic.togglePanel). The sidebar itself still shows/hides with Ctrl+S and floats in at the window's edge.
 window.addEventListener("command", (e) => {
@@ -74,9 +74,9 @@ window.addEventListener("command", (e) => {
   });
 })();
 
-// Window buttons (night shift 2026-11-24). Folio's Arc look drops close / minimize / maximize because a tiling window
+// Window buttons (night shift 2026-11-24). Dutil's Arc look drops close / minimize / maximize because a tiling window
 // manager (Sammy's Hyprland) handles windows. On a floating desktop (GNOME, KDE, Windows) that left no way to close or
-// maximize the window, since Folio draws its own title bar. Tiling WMs keep the clean look; everyone else gets the buttons.
+// maximize the window, since Dutil draws its own title bar. Tiling WMs keep the clean look; everyone else gets the buttons.
 (function folioWindowButtons() {
   const env = Services.env;
   const desk = `${env.get("XDG_CURRENT_DESKTOP")}:${env.get("XDG_SESSION_DESKTOP")}:${env.get("DESKTOP_SESSION")}`;
@@ -85,8 +85,8 @@ window.addEventListener("command", (e) => {
   document.documentElement.toggleAttribute("folio-tiling", tiling);
 })();
 
-// Light / dark (2026-11-24): Folio's own UI follows Settings > Appearance (website appearance). Light and Dark are
-// explicit; System follows the desktop. [folio-light] on the window switches Folio's CSS palette.
+// Light / dark (2026-11-24): Dutil's own UI follows Settings > Appearance (website appearance). Light and Dark are
+// explicit; System follows the desktop. [folio-light] on the window switches Dutil's CSS palette.
 const FolioScheme = {
   PREF: "layout.css.prefers-color-scheme.content-override", // 0 dark, 1 light, 2 follow the browser / desktop
   isLight() {
@@ -113,9 +113,9 @@ const FolioScheme = {
     if (Services.prefs.getBoolPref("folio.seethrough.lightLook", false) !== chose) Services.prefs.setBoolPref("folio.seethrough.lightLook", chose);
   },
   init() {
-    // Claude in Folio: every browser window may start it (start() runs once); not gated on "most recent window",
+    // Claude in Dutil: every browser window may start it (start() runs once); not gated on "most recent window",
     // which is the welcome tour on a first run (2026-12-18)
-    try { ChromeUtils.importESModule("resource:///modules/FolioClaude.sys.mjs").FolioClaude.start(); } catch (e) { console.error("Folio Claude:", e); }
+    try { ChromeUtils.importESModule("resource:///modules/FolioClaude.sys.mjs").FolioClaude.start(); } catch (e) { console.error("Dutil Claude:", e); }
     this.apply();
     const obs = () => this.apply();
     Services.prefs.addObserver(this.PREF, obs);
@@ -129,7 +129,7 @@ const FolioScheme = {
 window.FolioScheme = FolioScheme;
 FolioScheme.init();
 
-// Site theming is native now (2026-12-01): Folio Pages / the WhatsApp skin are window actors (FolioPages.sys.mjs), not the two
+// Site theming is native now (2026-12-01): Dutil Pages / the WhatsApp skin are window actors (FolioPages.sys.mjs), not the two
 // built-in add-ons any more, so there is no extension background page and no Dark Reader in every page. Existing profiles may
 // still hold the two old add-ons: they are switched off here once, or every page would be themed twice.
 const FolioSiteAddons = {
@@ -143,12 +143,12 @@ const FolioSiteAddons = {
         if (!a.userDisabled) await a.disable();
         // Built-ins cannot be uninstalled, only disabled; a build without them simply never lists them.
       }
-    } catch (e) { console.warn("Folio site add-ons:", e); }
+    } catch (e) { console.warn("Dutil site add-ons:", e); }
   },
   init() {
     if (Services.wm.getMostRecentWindow("navigator:browser") === window) {
-      try { ChromeUtils.importESModule("resource:///modules/FolioPages.sys.mjs").FolioPages.start(); } catch (e) { console.error("Folio Pages:", e); }
-      try { ChromeUtils.importESModule("resource:///modules/FolioMods.sys.mjs").FolioMods.addWindow(window); } catch (e) { console.error("Folio Mods:", e); }
+      try { ChromeUtils.importESModule("resource:///modules/FolioPages.sys.mjs").FolioPages.start(); } catch (e) { console.error("Dutil Pages:", e); }
+      try { ChromeUtils.importESModule("resource:///modules/FolioMods.sys.mjs").FolioMods.addWindow(window); } catch (e) { console.error("Dutil Mods:", e); }
       setTimeout(() => this.retire(), 5000); // one-time cleanup: never before the first frame (2026-12-16)
     }
   },
@@ -156,9 +156,9 @@ const FolioSiteAddons = {
 window.FolioSiteAddons = FolioSiteAddons;
 FolioSiteAddons.init();
 
-// Folio has no Firefox themes (Sammy 2026-12-22). XPIDatabase refuses them, but it only looks again when the ENGINE's version changes,
-// and most Folio updates keep it: so a theme from before is taken out here. The window never showed it anyway (LightweightThemeConsumer).
-// Folio ships no extensions either, so the WhatsApp Stickers one it used to bring goes too. What a person installed is never touched.
+// Dutil has no Firefox themes (Sammy 2026-12-22). XPIDatabase refuses them, but it only looks again when the ENGINE's version changes,
+// and most Dutil updates keep it: so a theme from before is taken out here. The window never showed it anyway (LightweightThemeConsumer).
+// Dutil ships no extensions either, so the WhatsApp Stickers one it used to bring goes too. What a person installed is never touched.
 const FolioNoThemes = {
   DEFAULT: "default-theme@mozilla.org",
   async run() {
@@ -170,7 +170,7 @@ const FolioNoThemes = {
       for (const t of themes) if (t !== own) await t.uninstall();
       const old = await AddonManager.getAddonByID("whatsapp-audio-stickers@karabala10");
       if (old?.isBuiltin) await old.uninstall();
-    } catch (e) { console.warn("Folio: old themes", e); }
+    } catch (e) { console.warn("Dutil: old themes", e); }
   },
 };
 setTimeout(() => FolioNoThemes.run(), 2500);
@@ -353,7 +353,7 @@ function folioPillColor(el, iconUrlOrImg) {
   });
 })();
 
-// New tab -> the address bar is focused, ready to type (2026-11-25, Sammy). Ctrl+T already did; Folio's own "New tab"
+// New tab -> the address bar is focused, ready to type (2026-11-25, Sammy). Ctrl+T already did; Dutil's own "New tab"
 // paths (sidebar button, empty space, switching to an empty new tab) did not. One rule for all of them.
 (function folioNewTabFocus() {
   if (document.readyState !== "complete") { window.addEventListener("load", folioNewTabFocus, { once: true }); return; }

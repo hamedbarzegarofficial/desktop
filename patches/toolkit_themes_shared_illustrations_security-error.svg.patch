@@ -21,7 +21,7 @@
 -  <path fill="#fff" d="M147.866 72.377a1.974 1.974 0 1 1 1.051 3.805 1.974 1.974 0 0 1-1.051-3.805Z"/>
 -  <path fill="#FFC635" d="M120.22 101.67c6.378-7.538 14.641-13.862 21.581-15.13 4.666-.852 8.335-.734 11.253.915 2.047 1.15 3.759 3.057 5.163 5.938.081.163.163.317.245.489 3.85 8.399 1.885 21.714-16.924 25.827-9.763 2.136-32.273-6.148-21.309-18.039h-.009Z"/>
 -  <path fill="#00073A" d="M146.604 96.125c-4.322.362-7.085-2.98-6.678-5.028.29-1.459 1.84-3.28 5.11-3.552 3.697-.299 5.844 1.105 6.542 2.537.861 1.758-.426 5.672-4.965 6.052l-.009-.009Z"/>
-+<!-- Folio: security warning illustration. The Folio mark behind a shield with a warning sign. -->
++<!-- Dutil: security warning illustration. The Dutil mark behind a shield with a warning sign. -->
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" fill="none">
    <defs>
 -    <linearGradient id="a" x1="194.205" x2="-7.565" y1="139.161" y2="158.831" gradientUnits="userSpaceOnUse">

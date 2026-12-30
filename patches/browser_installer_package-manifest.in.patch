@@ -5,8 +5,8 @@
  #endif
  
 -#if defined(BUILT_BY_MOZILLA)
-+; Folio (2026-11-28): ALWAYS ship distribution/ (policies.json = Folio's search engines + Brave default + privacy policies,
++; Dutil (2026-11-28): ALWAYS ship distribution/ (policies.json = Dutil's search engines + Brave default + privacy policies,
 +; and the bundled extensions). Upstream packs it only for BUILT_BY_MOZILLA, so beta 1's Linux tarball AND Windows installer
-+; went out without it: Google default, Folio engines missing.
++; went out without it: Google default, Dutil engines missing.
  @RESPATH@/distribution/*
 -#endif

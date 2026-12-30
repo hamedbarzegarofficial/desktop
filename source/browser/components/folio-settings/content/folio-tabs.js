@@ -1,4 +1,4 @@
-/* Folio: tab hibernation + what each tab costs (memory, CPU) shown when you hover its row.
+/* Dutil: tab hibernation + what each tab costs (memory, CPU) shown when you hover its row.
    Hibernating = Firefox's own tab discard: the page's process is released, the tab stays in the sidebar with its title and
    icon, and loads again when you click it. Pages that would lose unsaved work (beforeunload), tabs playing sound, sharing
    the screen/camera, in picture-in-picture, loading, or selected are never hibernated automatically.
@@ -72,7 +72,7 @@
       } catch (e) { return false; }
     },
 
-    // ---- "Folio saved you X today" (2026-12-15): memory released by hibernation, counted per day ----
+    // ---- "Dutil saved you X today" (2026-12-15): memory released by hibernation, counted per day ----
     // The tab's share of its process from the last process snapshot (the sweep refreshes it every minute; nothing new runs).
     lastBytes(tab) {
       try {
@@ -234,8 +234,8 @@
   };
 
   // ============================ Performance limits ============================
-  // Memory: the "guard" works everywhere: when Folio nears the limit it puts the least recently used tabs to sleep, long before
-  // the system has to squeeze it. Linux also gets the system's own enforcement (cgroups) when Folio was started by its launcher
+  // Memory: the "guard" works everywhere: when Dutil nears the limit it puts the least recently used tabs to sleep, long before
+  // the system has to squeeze it. Linux also gets the system's own enforcement (cgroups) when Dutil was started by its launcher
   // (folio-launch): MemoryHigh (soft: throttles, never kills), CPUQuota (hard CPU cap), CPUWeight (yield to other apps).
   // Prefs: folio.limit.memoryMB (0 = off), folio.limit.cpuPercent (0 = off, percent of the whole CPU),
   //        folio.limit.lowPriority (bool).
@@ -253,7 +253,7 @@
       return this._unit || null;
     },
     // 2026-12-02: the limits used to need the folio-launch script, which only existed on Sammy's machine, so for
-    // everyone else the CPU limit and "Yield to other apps" did nothing. Now Folio moves its own running processes
+    // everyone else the CPU limit and "Yield to other apps" did nothing. Now Dutil moves its own running processes
     // into a new systemd user scope (StartTransientUnit with their PIDs, the same thing systemd-run --scope does at
     // launch); processes started later inherit it. Only done when a limit is switched on. Linux with systemd only.
     async adopt() {
@@ -264,7 +264,7 @@
       this._adopting = (async () => {
         try {
           const self = Number(Services.appinfo.processID);
-          // Folio's whole process tree (content processes, fork server, RDD, utility...), read from /proc.
+          // Dutil's whole process tree (content processes, fork server, RDD, utility...), read from /proc.
           const parent = new Map();
           for (const name of await IOUtils.getChildren("/proc")) {
             const pid = Number(PathUtils.filename(name));
@@ -290,7 +290,7 @@
           for (let i = 0; i < 20 && !(await this.unit()); i++) await new Promise(r => setTimeout(r, 100));
           return await this.unit();
         } catch (e) {
-          console.warn("Folio limits: could not create a scope", e);
+          console.warn("Dutil limits: could not create a scope", e);
           return null;
         } finally { this._adopting = null; }
       })();
@@ -324,7 +324,7 @@
         CPUWeight: low ? "20" : "100",
       };
     },
-    // Write the launcher's file (next start) and, if Folio is in its scope, apply it live.
+    // Write the launcher's file (next start) and, if Dutil is in its scope, apply it live.
     async apply() {
       const w = this.wanted();
       try {
@@ -389,8 +389,8 @@
   window.addEventListener("unload", () => clearInterval(timer), { once: true });
 })();
 
-// Idle trim (2026-11-24, memory work). When you leave Folio alone (no keyboard or mouse in any Folio window for
-// folio.trim.idleSeconds, default 90, or Folio not focused for that long), every process is asked once to give memory
+// Idle trim (2026-11-24, memory work). When you leave Dutil alone (no keyboard or mouse in any Dutil window for
+// folio.trim.idleSeconds, default 90, or Dutil not focused for that long), every process is asked once to give memory
 // back: garbage collection, compaction, caches dropped (what about:memory's "Minimize memory usage" does). It runs again
 // only after you've come back and left again, so it never repeats while you're away and never runs while you work.
 (() => {
@@ -414,7 +414,7 @@
       if (!focused && idleFor < Math.min(secs, 60)) return; // just switched away
       if (T.trimmedSince >= lastAny) return; // already trimmed for this idle period
       T.trimmedSince = Date.now();
-      try { mm.minimizeMemoryUsage(() => {}); } catch (e) { console.warn("Folio idle trim:", e); }
+      try { mm.minimizeMemoryUsage(() => {}); } catch (e) { console.warn("Dutil idle trim:", e); }
     },
   };
   // Settle GC (2026-12-02, measured): Gecko runs a GC in a content process when its page finishes loading, but the
@@ -433,7 +433,7 @@
     if (now - T.lastBusy < SETTLE_MS || T.settledGC >= T.lastBusy) return;
     T.settledGC = now;
     ChromeUtils.idleDispatch(() => {
-      try { Cu.forceGC(); Cu.forceCC(); Cu.forceShrinkingGC(); } catch (e) { console.warn("Folio settle GC:", e); }
+      try { Cu.forceGC(); Cu.forceCC(); Cu.forceShrinkingGC(); } catch (e) { console.warn("Dutil settle GC:", e); }
     }, { timeout: 10000 });
   };
   const settleTimer = setInterval(T.settle, 5000);

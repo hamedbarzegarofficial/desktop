@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Folio's built-in ad blocker, phase 1: network blocking (2026-11-24).
+/* Dutil's built-in ad blocker, phase 1: network blocking (2026-11-24).
  *
  * Firefox 160 already ships Brave's open-source filter engine (adblock-rust, vendored as
  * toolkit/components/content-classifier/etp_engine) inside its network layer: the ContentClassifierService
@@ -60,7 +60,7 @@ const { setInterval } = ChromeUtils.importESModule("resource://gre/modules/Timer
 let started = false;
 let updating = null;
 
-// Folio's own rules, for ads the public lists leave alone. Keep the same as assets/thirdparties/folio/folio-extra.txt on Android.
+// Dutil's own rules, for ads the public lists leave alone. Keep the same as assets/thirdparties/folio/folio-extra.txt on Android.
 // YouTube's product cards over the video ("View" + a shop's name): the creator tags them and earns a commission (Sammy 2026-12-22).
 const FOLIO_RULES = [
   "youtube.com##.ytp-featured-product",
@@ -103,9 +103,9 @@ export const FolioBlocker = {
     this.apply();
   },
 
-  // Folio's own blocker replaced uBlock (2026-11-27: on by default; tested on YouTube with captions and on WhatsApp).
-  // Folio no longer ships uBlock. Profiles that got it FROM Folio (installed as a distribution add-on) have it removed once;
-  // a uBlock you installed yourself is never touched (only switched off while Folio's blocker is on, and back on after).
+  // Dutil's own blocker replaced uBlock (2026-11-27: on by default; tested on YouTube with captions and on WhatsApp).
+  // Dutil no longer ships uBlock. Profiles that got it FROM Dutil (installed as a distribution add-on) have it removed once;
+  // a uBlock you installed yourself is never touched (only switched off while Dutil's blocker is on, and back on after).
   async syncUBlock(nativeOn) {
     try {
       const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
@@ -162,7 +162,7 @@ export const FolioBlocker = {
     }
   },
 
-  // 2026-12-02: Folio ships a copy of every list (blocker/lists/, refreshed at each release), so a new profile blocks from
+  // 2026-12-02: Dutil ships a copy of every list (blocker/lists/, refreshed at each release), so a new profile blocks from
   // its very first request instead of loading ads until the downloads finish. Copies any list the profile lacks and
   // returns the ids that still have to be downloaded (none when the bundled copy was used).
   async seed() {
@@ -191,7 +191,7 @@ export const FolioBlocker = {
       if (await IOUtils.exists(p)) urls.push(PathUtils.toFileURI(p));
     }
     if (!urls.length) return urls;
-    // Scriptlet resources = uBlock's own scriptlets (shipped inside Folio, blocker/ublock-scriptlets.json) + Brave's
+    // Scriptlet resources = uBlock's own scriptlets (shipped inside Dutil, blocker/ublock-scriptlets.json) + Brave's
     // extras (downloaded; optional). The engine builder (ContentClassifierService.cpp BuildEngineFromRules) reads the
     // marker's comment line and loads the merged file itself, on its build thread; the marker also makes the engine
     // treat these lists as trusted (content_classifier_engine_from_rules).
@@ -332,7 +332,7 @@ let adultObserver = null;
 let adultTimer = null;
 // Set only while checkCooldown itself switches the blocker off; any other "off" (about:config, prefs.js edits) is undone.
 let adultOffAllowed = false;
-// The last switch-off time Folio itself wrote; an edited, earlier time (e.g. 1 in about:config) is pushed back to 24 h.
+// The last switch-off time Dutil itself wrote; an edited, earlier time (e.g. 1 in about:config) is pushed back to 24 h.
 let adultOffAtWritten = 0;
 const { setTimeout: setT, clearTimeout: clearT } = ChromeUtils.importESModule("resource://gre/modules/Timer.sys.mjs");
 const DOC_TYPES = new Set([Ci.nsIContentPolicy.TYPE_DOCUMENT, Ci.nsIContentPolicy.TYPE_SUBDOCUMENT]);
@@ -350,8 +350,8 @@ export const FolioAdult = {
     Services.prefs.setIntPref(ADULT_OFF_AT, 0);
   },
   // Guard (2026-12-06): the 24-hour cool-down must not be skippable from about:config. Turning the pref off directly
-  // turns it back on and starts the normal 24-hour countdown instead; an off time moved earlier than Folio set it is
-  // moved back. Not covered: changing the computer's clock, or editing prefs.js while Folio is closed.
+  // turns it back on and starts the normal 24-hour countdown instead; an off time moved earlier than Dutil set it is
+  // moved back. Not covered: changing the computer's clock, or editing prefs.js while Dutil is closed.
   guard() {
     if (!Services.prefs.getBoolPref(ADULT_PREF, false) && !adultOffAllowed && this._wasOn) {
       Services.prefs.setBoolPref(ADULT_PREF, true);

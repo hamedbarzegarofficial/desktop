@@ -1,5 +1,5 @@
 // Converts uBlock Origin's bundled scriptlets (js/resources/scriptlets.js, uBO 1.77) to adblock-rust Resource JSON.
-// requiresTrust -> permission 1 (Folio marks its lists as trusted, like uBO trusts its own lists).
+// requiresTrust -> permission 1 (Dutil marks its lists as trusted, like uBO trusts its own lists).
 // ISOLATED-world scriptlets (remove-node-text = rmnt, replace-node-text = rpnt, href-sanitizer, cookie/storage setters)
 // are included and run in the page's MAIN world, as Brave runs them: they only use DOM APIs. Skipping them (before
 // 2026-11-27) silently dropped 380 site fixes, YouTube's anti-adblock fix among them.

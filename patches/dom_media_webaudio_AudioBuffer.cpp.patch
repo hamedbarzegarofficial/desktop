@@ -15,7 +15,7 @@
        float* jsData = JS_GetFloat32ArrayData(array, &isShared, nogc);
        MOZ_ASSERT(!isShared);  // Was created as unshared above
        CopyChannelDataToFloat(mSharedChannels, i, 0, jsData, Length());
-+      // Folio: Brave-style audio farbling. Tiny per-site, per-session noise (about 1 part in 2 million, inaudible)
++      // Dutil: Brave-style audio farbling. Tiny per-site, per-session noise (about 1 part in 2 million, inaudible)
 +      // so the AudioContext fingerprint differs between sites.
 +      if (RefPtr<nsPIDOMWindowInner> win = GetParentObject()) {
 +        uint64_t seed = FontVisibilityProvider::FarbleSeedForDocument(win->GetExtantDoc(), RFPTarget::AudioFarbling);

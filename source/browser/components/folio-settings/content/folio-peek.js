@@ -6,7 +6,7 @@
 
 // ---- Peek: the hidden sidebar slides in from the left edge (night shift 2026-11-24; Arc's and Zen's compact mode) ----
 // With the sidebar hidden (Compact layout, or Ctrl+Alt+S) there was no way to see your tabs: Firefox's own tab strip
-// is replaced by Folio's list. Now touching the window's left edge floats the sidebar over the page; moving away hides
+// is replaced by Dutil's list. Now touching the window's left edge floats the sidebar over the page; moving away hides
 // it again after a short grace (not while one of its menus is open). Off in fullscreen.
 const FolioPeek = {
   init() {
@@ -62,7 +62,7 @@ const FolioPeek = {
     if (on && ms === 0) { this.show(true); return; }
     this._t = setTimeout(() => {
       this._t = null;
-      // Keep it open while a Folio menu (tab menu, space menu) or a sidebar popup is up.
+      // Keep it open while a Dutil menu (tab menu, space menu) or a sidebar popup is up.
       if (!on && (document.querySelector(".folio-menu:not(.folio-menu-closing)") || document.querySelector("#folio-sidebar menupopup[state=open]"))) {
         this.schedule(false, 400);
         return;

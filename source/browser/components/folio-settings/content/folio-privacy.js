@@ -1,6 +1,6 @@
-/* Folio: privacy kill switches that have no settings toggle (they must stay off).
-   An older profile can hold a user value that beats Folio's default (e.g. showSponsored=true was saved by Firefox
-   before Folio existed), so these are written at every start. */
+/* Dutil: privacy kill switches that have no settings toggle (they must stay off).
+   An older profile can hold a user value that beats Dutil's default (e.g. showSponsored=true was saved by Firefox
+   before Dutil existed), so these are written at every start. */
 (() => {
   const FORCED = {
     "datareporting.healthreport.uploadEnabled": false,
@@ -48,9 +48,9 @@ Services.prefs.addObserver("media.eme.enabled", FolioDRM.sync);
 window.addEventListener("unload", () => Services.prefs.removeObserver("media.eme.enabled", FolioDRM.sync));
 
 
-// ---- Settings never wait for a clean quit (2026-11-27, Sammy: "I changed see-through, closed Folio, and it came back
+// ---- Settings never wait for a clean quit (2026-11-27, Sammy: "I changed see-through, closed Dutil, and it came back
 // changed"). Firefox keeps pref changes in memory and writes prefs.js at shutdown; a quit that is cut short (a kill key,
-// a crash, power loss) lost them. Any Folio setting change is now written to disk within a second (each window may
+// a crash, power loss) lost them. Any Dutil setting change is now written to disk within a second (each window may
 // trigger it; a second save is harmless).
 {
   const FolioPrefSaver = window.FolioPrefSaver = {

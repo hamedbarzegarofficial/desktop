@@ -2,8 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Folio space routing (2026-11-25, Zen's "Space routing" from Sammy's reference video): a site can belong to a space.
- * When a NEW tab's first page matches a route that points to another space, the tab moves there and Folio switches to
+/* Dutil space routing (2026-11-25, Zen's "Space routing" from Sammy's reference video): a site can belong to a space.
+ * When a NEW tab's first page matches a route that points to another space, the tab moves there and Dutil switches to
  * that space with it (e.g. open reddit.com from Personal -> it lands in the YouTube space). Only a fresh tab's first
  * page counts, so following links inside a page never moves you, and tabs restored at startup are never routed.
  * Rules (pref folio.routes, JSON [{match, value, space}]): "contains" (URL contains the text), "exactly" (same URL,

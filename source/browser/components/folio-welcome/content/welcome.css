@@ -1,6 +1,6 @@
-/* Folio first-run tour.
+/* Dutil first-run tour.
    Structure and motion follow Zen's welcome (MPL-2.0): letter-by-letter title, then a card with
-   a sidebar and centered choices. Palette is Folio's: dark paper, one accent (magenta). */
+   a sidebar and centered choices. Palette is Dutil's: dark paper, one accent (magenta). */
 :root {
   --accent: #ce5caa;
   --text: #f2eee8;
@@ -203,7 +203,7 @@ video#bg {
 .tile.recap:hover { scale: 1; border-color: rgba(255, 255, 255, 0.1); }
 .tile.recap .tile-meta { margin-top: 6px; }
 
-/* Default: apps -> Folio, with a single switch under it. */
+/* Default: apps -> Dutil, with a single switch under it. */
 #choices.default { flex-direction: column; align-items: center; gap: 34px; }
 .flow { display: flex; align-items: center; gap: 22px; transition: opacity 0.3s ease; }
 .flow[off] { opacity: 0.35; }

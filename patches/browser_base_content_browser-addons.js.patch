@@ -4,7 +4,7 @@
        img.classList.toggle(this.EMPTY_STATE_ILLUSTRATION_CLASS, !onboarding);
      }
  
-+    // Folio: with none installed the panel only says so. No picture, no recommendations.
++    // Dutil: with none installed the panel only says so. No picture, no recommendations.
 +    emptyStateBox.querySelector("description").hidden = onboarding;
 +    emptyStateBox.querySelector("img").hidden = onboarding;
      emptyStateBox.hidden = hidden;

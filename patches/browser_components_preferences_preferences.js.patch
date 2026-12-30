@@ -5,8 +5,8 @@
  }
  
 -document.addEventListener("DOMContentLoaded", init_all, { once: true });
-+// Folio (2026-12-20, Sammy: "I don't want users to see the Firefox settings and get confused"): Folio has its own Settings.
-+// Typed addresses, Firefox's own buttons and restored tabs all land on the matching Folio pane. Only a link inside Folio
++// Dutil (2026-12-20, Sammy: "I don't want users to see the Firefox settings and get confused"): Dutil has its own Settings.
++// Typed addresses, Firefox's own buttons and restored tabs all land on the matching Dutil pane. Only a link inside Dutil
 +// Settings opens one of these pages (it sets folioOpenPrefs), and then only that page: no Firefox menu or search around it.
 +const folioStay = (() => {
 +  const top = window.browsingContext?.topChromeWindow;
@@ -36,7 +36,7 @@
    element.setAttribute("searchkeywords", keywords.join(" "));
  }
  
-+// Folio ships its own defaults as policies (distribution/policies.json: Brave Search, no studies, no Mozilla
++// Dutil ships its own defaults as policies (distribution/policies.json: Brave Search, no studies, no Mozilla
 +// messaging). Those are not an organization managing the browser, so the "managed" banner only shows when a
 +// policy outside that set is active.
 +const FOLIO_OWN_POLICIES = new Set([

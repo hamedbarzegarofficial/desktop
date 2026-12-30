@@ -30,7 +30,7 @@
  /* static */
  bool Navigator::Webdriver() {
  #ifdef ENABLE_WEBDRIVER
-+  // Folio (2026-11-27): Claude control (folio.ai.control) runs Marionette in the user's own everyday browser. Firefox
++  // Dutil (2026-11-27): Claude control (folio.ai.control) runs Marionette in the user's own everyday browser. Firefox
 +  // then reports navigator.webdriver = true to every page, and Cloudflare's "confirm you're human" check loops forever
 +  // on it (ChatGPT, Discord, shops...). This is a real person's browser, not a test bot, so while Claude control is on
 +  // the flag stays hidden from websites. folio.ai.hideWebdriver = false restores Firefox's behaviour.

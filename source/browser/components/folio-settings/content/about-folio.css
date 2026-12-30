@@ -1,4 +1,4 @@
-/* Folio settings. Dark, laid out like Zen's settings: icon categories on the left, a search bar
+/* Dutil settings. Dark, laid out like Zen's settings: icon categories on the left, a search bar
    above the content, one pane at a time, section cards with a grey description under each heading. */
 :root {
   /* --accent and --base follow the current space (about-folio.js applyPalette): its wallpaper's colors, or the space color.
@@ -211,7 +211,7 @@ body { transition: background-color 0.4s ease; background: var(--bg); color: var
 /* Essentials: a long saved address (e.g. a login redirect) is cut with an ellipsis instead of spilling over the next row. */
 .row.static .essential-url { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; }
 
-/* About Folio */
+/* About Dutil */
 .about-head { display: flex; align-items: center; gap: 18px; padding: 16px 16px 12px; }
 .about-mark { width: 64px; height: 64px; border-radius: 16px; flex: none; background: url("chrome://branding/content/folio-mark.svg") center / cover; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
 .about-name { font-size: 22px; font-weight: 700; }

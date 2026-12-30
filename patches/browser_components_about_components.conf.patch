@@ -4,8 +4,8 @@
  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
  
  pages = [
-+    'folio',  # Folio
-+    'folio-newtab',  # Folio new tab
++    'folio',  # Dutil
++    'folio-newtab',  # Dutil new tab
      'aichatcontent',
      'asrouter',
      'blocked',

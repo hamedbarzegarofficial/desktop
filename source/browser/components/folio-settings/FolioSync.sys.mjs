@@ -1,4 +1,4 @@
-/* Folio Sync (desktop). Own sync, no account: pair by QR, AES-256-GCM end to end, dumb relay.
+/* Dutil Sync (desktop). Own sync, no account: pair by QR, AES-256-GCM end to end, dumb relay.
  * Wire format: /mnt/ssd/firefox-build/sync/FORMAT.md (Android must match it). */
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
@@ -39,7 +39,7 @@ export const FolioSync = {
   /** Join with a pairing text from another device's QR. */
   join(text) {
     const m = /^folio-sync:1:([A-Za-z0-9_-]{43})$/.exec(String(text).trim());
-    if (!m) throw new Error("Not a Folio Sync code");
+    if (!m) throw new Error("Not a Dutil Sync code");
     P.setStringPref(PREF_KEY, m[1]); this._cryptoKey = null; this._baseCache = {}; IOUtils.remove(this._basePath()).catch(() => {});
     this.start(); return true;
   },

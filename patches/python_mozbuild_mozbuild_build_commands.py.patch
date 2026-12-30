@@ -5,7 +5,7 @@
                      raise Exception("Cannot find pgo-extended-corpus.")
  
 -            append_env = {"MOZ_PROFILE_GENERATE": "1"}
-+            # Folio: "cross" = train the Rust code too (Stylo, layout), like Arch's and Mozilla's release builds.
++            # Dutil: "cross" = train the Rust code too (Stylo, layout), like Arch's and Mozilla's release builds.
 +            append_env = {"MOZ_PROFILE_GENERATE": "cross"}
              status = instr.build(
                  command_context.metrics,

@@ -75,9 +75,9 @@
    --menuitem-icon: url("chrome://browser/skin/places/bookmarksToolbar.svg");
  }
 +
-+/* ---- Folio: Arc-style window ---------------------------------------------------- */
++/* ---- Dutil: Arc-style window ---------------------------------------------------- */
 +/* No close / minimize / maximize buttons on a tiling window manager (it handles windows). On floating desktops they
-+   stay: Folio draws its own title bar there, so they are the only way to close or maximize. (folio-tiling: folio-sidebar.js) */
++   stay: Dutil draws its own title bar there, so they are the only way to close or maximize. (folio-tiling: folio-sidebar.js) */
 +:root[folio-tiling] .titlebar-buttonbox-container,
 +:root[folio-tiling] .titlebar-spacer { display: none !important; }
 +:root:not([folio-tiling]) .titlebar-spacer { display: none !important; }
@@ -114,7 +114,7 @@
 +  box-shadow: inset 2px 0 0 var(--folio-accent) !important;
 +}
 +
-+/* ---- Folio: element switches. Each one is a pref; the Appearance page flips them. ---- */
++/* ---- Dutil: element switches. Each one is a pref; the Appearance page flips them. ---- */
 +@media -moz-pref("folio.hide.back") { #back-button { display: none !important; } }
 +@media -moz-pref("folio.hide.forward") { #forward-button { display: none !important; } }
 +@media -moz-pref("folio.hide.reload") { #stop-reload-button, #reload-button, #stop-button { display: none !important; } }
@@ -134,7 +134,7 @@
 +@media -moz-pref("folio.hide.linkaddress") { #statuspanel { visibility: hidden !important; } }
 +@media -moz-pref("folio.hide.gaps") { #tabbrowser-tabbox { margin: 0 !important; border-radius: 0 !important; } }
 +
-+/* ---- Folio: drag toolbar buttons anytime ---- */
++/* ---- Dutil: drag toolbar buttons anytime ---- */
 +.folio-dragging { opacity: 0.25 !important; }
 +.folio-drag-ghost {
 +  position: fixed !important; z-index: 2147483647; pointer-events: none !important; margin: 0 !important;
@@ -160,7 +160,7 @@
 +  background: var(--folio-accent); color: #fff; font: inherit; font-weight: 600;
 +}
 +
-+/* ---- Folio: toolbar at the bottom (drag the address bar to the bottom edge) ---- */
++/* ---- Dutil: toolbar at the bottom (drag the address bar to the bottom edge) ---- */
 +@media -moz-pref("folio.toolbar.bottom") {
 +  #navigator-toolbox { order: 1; }
 +  #tabbrowser-tabbox { margin: 8px 8px 0 2px; }
@@ -168,7 +168,7 @@
 +/* While dragging, the toolbar you can drop on glows faintly. */
 +[folio-drop-target] { box-shadow: inset 0 0 0 1px rgba(206, 92, 170, 0.5) !important; border-radius: 10px; }
 +
-+/* ---- Folio: toolbar at the top of the sidebar (Zen / Vivaldi layout) ---- */
++/* ---- Dutil: toolbar at the top of the sidebar (Zen / Vivaldi layout) ---- */
 +/* The toolbar stays in its usual place in the DOM and is drawn over the sidebar's top area. */
 +:root[folio-sidebar-toolbar] #navigator-toolbox {
 +  position: fixed !important;
@@ -205,11 +205,11 @@
 +/* Nothing is left above the page, so the card gets an even gap all around. */
 +:root[folio-sidebar-toolbar] #tabbrowser-tabbox { margin: 8px 8px 8px 2px; }
 +
-+/* ---- Folio: back / forward only show when there is somewhere to go. Reload always stays. ---- */
++/* ---- Dutil: back / forward only show when there is somewhere to go. Reload always stays. ---- */
 +#back-button[disabled],
 +#forward-button[disabled] { display: none !important; }
 +
-+/* ---- Folio: address bar at the BOTTOM of the sidebar, just above the bookmarks/history icons.
++/* ---- Dutil: address bar at the BOTTOM of the sidebar, just above the bookmarks/history icons.
 +   The button row stays at the top of the sidebar; only the address bar moves down. ---- */
 +:root[folio-sidebar-toolbar-bottom] #nav-bar #urlbar-container {
 +  position: fixed !important;
@@ -223,7 +223,7 @@
 +:root[folio-sidebar-toolbar-bottom] #folio-sidebar-body { padding-bottom: 56px; }
 +
 +
-+/* ---- Folio sidebar (folio-sidebar.js): our own, the only sidebar. Ctrl+S hides it ---- */
++/* ---- Dutil sidebar (folio-sidebar.js): our own, the only sidebar. Ctrl+S hides it ---- */
 +/* Firefox's vertical-tabs sidebar and its horizontal tab strip are replaced by ours. */
 +#sidebar-container, #sidebar-box, #sidebar-launcher-splitter, #sidebar-splitter { display: none !important; }
 +:root:not([folio-sidebar-hidden]) #TabsToolbar { display: none !important; }
@@ -330,7 +330,7 @@
 +  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216px%22 height=%2216px%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22black%22 d=%22M8.488281.019531C4.359375.019531 1 3.375 1 7.507812c0 4.128907 3.359375 7.484376 7.488281 7.484376 4.128907 0 7.488281-3.355469 7.488281-7.484376 0-4.132812-3.359374-7.48828-7.488281-7.48828m0 1.972657C11.539062 1.992188 14 4.457031 14 7.507812c0 3.046876-2.460938 5.511719-5.511719 5.511719s-5.511719-2.464843-5.511719-5.511719c0-3.050781 2.460938-5.515624 5.511719-5.515624M11.496094 4c-.03125 0-.066406 0-.101563.007812-.097656.023438-.183593.078126-.25.15625l-2.65625 2.65625-1.65625-1.65625c-.109375-.179687-.3125-.269531-.515625-.234374-.207031.039062-.363281.199218-.402344.402343s.054688.410157.230469.519531l2 2c.191407.179688.496094.179688.6875 0l3-3c.136719-.140624.179688-.351562.109375-.535156-.074218-.183594-.246094-.308594-.445312-.316406m0 0%22/%3E%3C/svg%3E");
 +}
 +
-+/* ---- Folio sidebar views (History, Downloads) inside the sidebar. Colors are tokens for the theme editor. ---- */
++/* ---- Dutil sidebar views (History, Downloads) inside the sidebar. Colors are tokens for the theme editor. ---- */
 +:root {
 +  --folio-accent: #7aa2f7;
 +  --folio-accent-soft: color-mix(in srgb, var(--folio-accent) 22%, transparent);
@@ -417,7 +417,7 @@
 +.folio-dl-btn.danger:hover { background: rgba(255, 90, 90, .18); }
 +.folio-dl-btn.folio-dl-danger:hover { background: rgba(255, 90, 90, .18); }
 +
-+/* ---- Folio Essentials: tiles with the site's own icon and color (folio-sidebar.js) ---- */
++/* ---- Dutil Essentials: tiles with the site's own icon and color (folio-sidebar.js) ---- */
 +.folio-ess-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--folio-grid); }
 +.folio-ess-tile {
 +  position: relative; height: 56px; border-radius: 12px; cursor: pointer;
@@ -434,7 +434,7 @@
 +  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216px%22 height=%2216px%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22black%22 d=%22M4 4h1.03125c.253906.011719.511719.128906.6875.3125L8 6.59375l2.3125-2.28125c.265625-.230469.445312-.304688.6875-.3125h1v1c0 .285156-.035156.550781-.25.75L9.46875 8.03125l2.25 2.25c.1875.1875.28125.453125.28125.71875v1h-1c-.265625 0-.53125-.09375-.71875-.28125L8 9.4375l-2.28125 2.28125C5.53125 11.90625 5.265625 12 5 12H4v-1c0-.265625.09375-.53125.28125-.71875l2.28125-2.25L4.28125 5.75C4.070312 5.554688 3.976562 5.28125 4 5zm0 0%22/%3E%3C/svg%3E"); background-size: 10px; background-position: center; background-repeat: no-repeat;
 +}
 +.folio-ess-tile:hover .folio-ess-remove { opacity: 1; }
-+/* ---- Folio empty state: no real tabs open (folio-sidebar.js). The window stays open. ---- */
++/* ---- Dutil empty state: no real tabs open (folio-sidebar.js). The window stays open. ---- */
 +#folio-empty { display: none; }
 +:root[folio-empty] #tabbrowser-tabbox { position: relative; }
 +:root[folio-empty] #folio-empty {
@@ -581,7 +581,7 @@
 +.folio-space-add { margin-inline-start: auto; width: 24px; font-size: 16px; color: var(--folio-muted); background: transparent; opacity: 0.8; filter: none; }
 +.folio-space-add:hover { background: var(--folio-surface); }
 +
-+/* ---- Folio sidebar, dark palette (until the theme editor). Tokens: change these to re-theme. ---- */
++/* ---- Dutil sidebar, dark palette (until the theme editor). Tokens: change these to re-theme. ---- */
 +:root {
 +  --folio-sidebar-bg: #17171b;
 +  --folio-text: #ececf1;
@@ -715,7 +715,7 @@
 +.folio-swatch-row { display: flex; gap: 8px; padding: 6px; }
 +.folio-color-pop { min-width: 0; }
 +
-+/* ---- Folio wallpaper theme: one wallpaper behind the whole window. The sidebar is a blurred, tinted
++/* ---- Dutil wallpaper theme: one wallpaper behind the whole window. The sidebar is a blurred, tinted
 +   glass layer over the same wallpaper (its left part), and the page card sits on the right. ---- */
 +:root[folio-wallpaper] #browser {
 +  background-image: var(--folio-wallpaper);
@@ -742,13 +742,13 @@
 +#folio-spaces .folio-space-icon.folio-icon-none, #folio-spaces .folio-space.active .folio-icon-none { background: var(--folio-accent); }
 +.folio-space-dot { background: var(--folio-accent); }
 +
-+/* The Folio F in a tab row (the new tab page's icon): the accent color through the F's shape; the white image is moved out of view. */
++/* The Dutil F in a tab row (the new tab page's icon): the accent color through the F's shape; the white image is moved out of view. */
 +.folio-side-tab-icon[folio-mark] {
 +  object-fit: none; object-position: 40px 0; background-color: var(--folio-accent);
 +  -webkit-mask: url("chrome://branding/content/folio-mark.svg") center / contain no-repeat; mask: url("chrome://branding/content/folio-mark.svg") center / contain no-repeat;
 +}
 +
-+/* ---- Folio: See-through window. The window is transparent; the OS blurs what is behind it.
++/* ---- Dutil: See-through window. The window is transparent; the OS blurs what is behind it.
 +   Layer 1: one tint over the whole window (sidebar, toolbar, gaps) at --folio-st-sidebar.
 +   Layer 2: the page card, at --folio-st-card, so its TOTAL opacity is the "page opacity" setting. ---- */
 +:root[folio-seethrough] {
@@ -770,7 +770,7 @@
 +}
 +:root[folio-seethrough] #tabbrowser-tabpanels { background: transparent !important; }
 +
-+/* ---- Folio: hibernated tabs and the hover card (memory / CPU) ---- */
++/* ---- Dutil: hibernated tabs and the hover card (memory / CPU) ---- */
 +.folio-side-tab[hibernated] { opacity: 0.55; }
 +.folio-side-tab[hibernated] .folio-side-tab-icon { filter: grayscale(1); }
 +.folio-side-tab[hibernated] .folio-side-tab-title { font-style: italic; }
@@ -909,10 +909,10 @@
 +.folio-side-tab-close[folio-pulso] { display: flex; align-items: center; justify-content: center; }
 +.folio-space-add .folio-pulso { margin: auto; }
 +
-+/* Folio: no zoom badge ("100%", Reset zoom level) on Folio's new tab. folio-sidebar.js sets folio-on-newtab. */
++/* Dutil: no zoom badge ("100%", Reset zoom level) on Dutil's new tab. folio-sidebar.js sets folio-on-newtab. */
 +:root[folio-on-newtab] #urlbar-zoom-button { display: none !important; }
 +
-+/* Folio: "This site" section in the Trust panel (folio-sidebar.js FolioSite). */
++/* Dutil: "This site" section in the Trust panel (folio-sidebar.js FolioSite). */
 +#folio-site-section { display: flex; flex-direction: column; gap: 6px; padding: 10px 16px 12px; border-top: 1px solid var(--panel-separator-color, rgba(128,128,128,.25)); }
 +.folio-site-head { font-weight: 600; margin-bottom: 2px; }
 +.folio-site-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
@@ -926,9 +926,9 @@
 +.folio-site-pct { min-width: 56px; font-variant-numeric: tabular-nums; }
 +
 +
-+/* ---- Folio: menus and panels wear the sidebar's palette (night shift 2026-11-24) ----
++/* ---- Dutil: menus and panels wear the sidebar's palette (night shift 2026-11-24) ----
 +   Every popup (right-click menus, the app menu, site info, downloads, extensions, the address bar results) used
-+   the system's gray. Now they use Folio's tokens, so they also follow the wallpaper palette FolioTheme sets on the root.
++   the system's gray. Now they use Dutil's tokens, so they also follow the wallpaper palette FolioTheme sets on the root.
 +   Slightly lighter than the sidebar = raised above it. Rounded corners only show where the OS allows transparent
 +   popups (Wayland, compositing X11); elsewhere Firefox forces square ones. */
 +:root:not([lwtheme]) :is(menupopup, panel):not(#autoscroller) {
@@ -957,7 +957,7 @@
 +  background-color: color-mix(in srgb, var(--folio-accent) 28%, transparent);
 +}
 +
-+/* ---- Folio: private windows (night shift 2026-11-24) ----
++/* ---- Dutil: private windows (night shift 2026-11-24) ----
 +   With the address bar in the sidebar, Firefox's mask badge wrapped onto the address bar's row and squeezed it.
 +   It is hidden there; instead the whole sidebar takes a violet tint, so a private window is obvious at a glance. */
 +@media -moz-pref("folio.toolbar.sidebar") {
@@ -972,7 +972,7 @@
 +  background-image: linear-gradient(180deg, rgba(128, 0, 215, 0.16), rgba(128, 0, 215, 0.04) 60%, transparent);
 +}
 +
-+/* ---- Folio: address bar results float over the page (night shift 2026-11-24, Zen's "floating" URL bar) ----
++/* ---- Dutil: address bar results float over the page (night shift 2026-11-24, Zen's "floating" URL bar) ----
 +   In the sidebar layout the results were squeezed into the sidebar's 250 px (titles cut, URLs on a second line).
 +   While results show, the address bar lifts out of the sidebar into a wide card centered over the page; Esc, a click
 +   elsewhere or opening a result puts it back. The sidebar keeps the empty slot so nothing below it moves. */
@@ -997,16 +997,16 @@
 +}
 +@keyframes folio-results-in { from { opacity: 0; transform: translateY(-4px); } }
 +@media (prefers-reduced-motion: reduce) { .urlbarView:popover-open { animation: none !important; } }
-+/* Selected result: Folio's accent as a soft fill with light text (the default was dark purple text on a
++/* Selected result: Dutil's accent as a soft fill with light text (the default was dark purple text on a
 +   bright fill, hard to read). */
 +:root:not([lwtheme]) .urlbarView {
 +  --urlbarview-background-color-selected: color-mix(in srgb, var(--folio-accent) 30%, transparent) !important;
 +  --urlbarview-text-color-selected: var(--folio-text) !important;
 +}
 +
-+/* ---- Folio: find in page = a compact floating card at the page's top right (night shift 2026-11-24) ----
++/* ---- Dutil: find in page = a compact floating card at the page's top right (night shift 2026-11-24) ----
 +   Firefox's find bar was a full-width gray strip glued to the bottom of the page card. Now it floats over the
-+   page like Chrome's / Arc's, in Folio's colors; the page keeps its full height. */
++   page like Chrome's / Arc's, in Dutil's colors; the page keeps its full height. */
 +:root:not([lwtheme]) .browserContainer > findbar {
 +  position: absolute;
 +  grid-area: auto; /* not the "findbar" grid row: then top/right are measured from the page card */
@@ -1071,8 +1071,8 @@
 +:root:not([lwtheme]) .browserContainer > findbar .findbar-entire-word > .checkbox-label-box::after { content: "ab"; text-decoration: underline; text-underline-offset: 3px; }
 +:root:not([lwtheme]) .browserContainer > findbar .findbar-find-status { color: var(--folio-muted); margin-inline: 8px 4px; }
 +
-+/* ---- Folio: loading spinner in the tab row (night shift 2026-11-24) ----
-+   Firefox's tab throbber lives in the hidden tab strip, so a loading page gave no sign in Folio's list.
++/* ---- Dutil: loading spinner in the tab row (night shift 2026-11-24) ----
++   Firefox's tab throbber lives in the hidden tab strip, so a loading page gave no sign in Dutil's list.
 +   Connecting = a muted ring, loading (bytes arriving) = the accent ring. */
 +.folio-side-tab-spinner { display: none; }
 +.folio-side-tab[busy] > .folio-side-tab-icon { display: none; }
@@ -1095,7 +1095,7 @@
 +}
 +.folio-side-tab-icon[default-favicon] { -moz-context-properties: fill; fill: var(--folio-muted); }
 +
-+/* ---- Folio: download progress ring on the sidebar's Downloads button (folio-sidebar.js watchDownloads) ---- */
++/* ---- Dutil: download progress ring on the sidebar's Downloads button (folio-sidebar.js watchDownloads) ---- */
 +#folio-side-downloads { position: relative; }
 +#folio-side-downloads[folio-dl-active]::before {
 +  /* A fixed circle centered on the button (2026-12-16, Sammy: on Windows the button is not square, so "inset" drew an
@@ -1109,7 +1109,7 @@
 +#folio-side-downloads[folio-dl-active] { color: var(--folio-accent); }
 +.folio-menu-sep { height: 1px; margin: 4px 8px; background: rgb(var(--folio-ink, 255 255 255) / 0.08); }
 +/* Empty state: the placeholder's page (a remote browser) painted over the "No tabs open" overlay despite its
-+   z-index, so the overlay was never seen. While Folio is empty the placeholder page is simply not drawn, and
++   z-index, so the overlay was never seen. While Dutil is empty the placeholder page is simply not drawn, and
 +   Back/Forward hide (they would navigate the hidden placeholder back to the closed page). */
 +:root[folio-empty] #tabbrowser-tabpanels > .deck-selected { visibility: hidden; }
 +:root[folio-empty] :is(#back-button, #forward-button) { display: none !important; }
@@ -1120,7 +1120,7 @@
 +  mask: url("chrome://browser/skin/sidebar/firefox.svg") center / contain no-repeat;
 +}
 +
-+/* ---- Folio: the system accent (GTK blue on most desktops) is replaced by Folio's in the browser UI: primary
++/* ---- Dutil: the system accent (GTK blue on most desktops) is replaced by Dutil's in the browser UI: primary
 +   buttons (Allow, Save, Install…), checked boxes, focus rings. Follows the wallpaper palette like the rest. ---- */
 +:root:not([lwtheme]), :root:not([lwtheme]) :is(panel, menupopup) {
 +  --color-accent-primary: var(--folio-accent);
@@ -1130,7 +1130,7 @@
 +  --focus-outline-color: var(--folio-accent);
 +}
 +
-+/* ---- Folio: peek (folio-sidebar.js FolioPeek) — the hidden sidebar floats in from the left edge ---- */
++/* ---- Dutil: peek (folio-sidebar.js FolioPeek) — the hidden sidebar floats in from the left edge ---- */
 +#folio-edge { display: none; }
 +:root[folio-sidebar-hidden]:not([inFullscreen]) #folio-edge {
 +  display: block; position: fixed; left: 0; top: 0; bottom: 0; width: 6px; z-index: 30;
@@ -1168,15 +1168,15 @@
 +.folio-side-tab:focus:not(:focus-visible) { outline: none; }
 +.folio-menu-item:focus-visible { background: var(--folio-accent-soft); outline: none; }
 +
-+/* ---- Folio: the browser frame is always dark (night shift 2026-11-24) ----
-+   Folio's sidebar and frame are drawn dark whatever the OS says, but with the default theme on a LIGHT desktop
-+   Firefox resolved the toolbar's own colors as light: near-black icons and address text on Folio's dark sidebar
++/* ---- Dutil: the browser frame is always dark (night shift 2026-11-24) ----
++   Dutil's sidebar and frame are drawn dark whatever the OS says, but with the default theme on a LIGHT desktop
++   Firefox resolved the toolbar's own colors as light: near-black icons and address text on Dutil's dark sidebar
 +   (nearly invisible). The frame now resolves its colors as dark; web pages still follow the OS setting. */
 +:root:not([lwtheme]) :is(#navigator-toolbox, #folio-sidebar, #folio-empty, #tabbrowser-tabbox > findbar) {
 +  color-scheme: var(--folio-scheme, dark);
 +}
 +/* The toolbar's text (and so its icons, fill: currentColor) comes from GTK's light system colors there, which
-+   color-scheme does not flip: on a light desktop only, give the frame Folio's own text color. */
++   color-scheme does not flip: on a light desktop only, give the frame Dutil's own text color. */
 +@media (prefers-color-scheme: light) {
 +  :root:not([lwtheme]) :is(#navigator-toolbox, #folio-sidebar) {
 +    color: var(--folio-text) !important;
@@ -1194,7 +1194,7 @@
 +}
 +.folio-view-row-iconed > :not(.folio-view-row-icon) { grid-column: 2; min-width: 0; }
 +
-+/* ---- Folio: sound indicator in the tab row (folio-sidebar.js makeRow/updateRow) ---- */
++/* ---- Dutil: sound indicator in the tab row (folio-sidebar.js makeRow/updateRow) ---- */
 +#folio-sidebar .folio-side-tab > .folio-side-tab-audio {
 +  display: none; appearance: none; flex: none;
 +  width: 22px; height: 22px; min-width: 22px; padding: 3px; margin: 0 2px 0 0;
@@ -1231,15 +1231,15 @@
 +   1 px wide and the top of the sidebar was an empty block on every floating desktop (Windows, GNOME, KDE). min-width is
 +   not set by xul.css, so a full-row min-width forces the toolbar onto its own line under the window buttons. */
 +:root:not([folio-tiling])[folio-sidebar-toolbar] #nav-bar > #nav-bar-customization-target { min-width: 100% !important; }
-+/* Firefox shows window buttons only in the "first visible toolbar" and thinks its (Folio-hidden) tab strip is that one,
++/* Firefox shows window buttons only in the "first visible toolbar" and thinks its (Dutil-hidden) tab strip is that one,
 +   so in the Horizontal and Compact layouts they never appeared. On floating desktops: always in the nav bar. */
 +:root:not([folio-tiling]) #nav-bar > .titlebar-buttonbox-container { display: flex !important; }
 +:root:not([folio-tiling]) #TabsToolbar > .titlebar-buttonbox-container { display: none !important; }
 +
-+/* ---- Folio: menu bar (Alt) leftovers (night shift 2026-11-24) ----
++/* ---- Dutil: menu bar (Alt) leftovers (night shift 2026-11-24) ----
 +   New Container Tab (containers are an internal detail of "Separate logins" spaces), Email Link (dated; Email Image is
-+   gone from the page menu too), Sync promos shown to signed-out people, Firefox View (off in Folio) and Report Broken
-+   Site (sends to Mozilla; Firefox re-shows it after Folio's buildHelpMenu hides it). */
++   gone from the page menu too), Sync promos shown to signed-out people, Firefox View (off in Dutil) and Report Broken
++   Site (sends to Mozilla; Firefox re-shows it after Dutil's buildHelpMenu hides it). */
 +#menu_newUserContext,
 +#menu_sendLink,
 +#bookmarksRemoteTabsPromo,
@@ -1248,8 +1248,8 @@
 +#help_reportBrokenSite,
 +#appMenu_help_reportBrokenSite { display: none !important; }
 +
-+/* ---- Folio: fullscreen (night shift 2026-11-24) ----
-+   Firefox hides its own sidebar and toolbars in fullscreen, but Folio's sidebar is its own element: a fullscreen video
++/* ---- Dutil: fullscreen (night shift 2026-11-24) ----
++   Firefox hides its own sidebar and toolbars in fullscreen, but Dutil's sidebar is its own element: a fullscreen video
 +   (DOM fullscreen) stayed framed by the sidebar and the card's margins and rounded corners. Video fullscreen = page only.
 +   F11 fullscreen with the toolbars slid away = sidebar hidden too (it comes back with the toolbars at the top edge). */
 +:root[inDOMFullscreen] :is(#folio-sidebar, #folio-edge, #folio-empty),
@@ -1258,7 +1258,7 @@
 +  margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: none !important;
 +}
 +
-+/* ---- Folio: icons-only sidebar (folio.sidebar.icons; Brave's collapsed vertical tabs) ----
++/* ---- Dutil: icons-only sidebar (folio.sidebar.icons; Brave's collapsed vertical tabs) ----
 +   56 px: favicons only, centered; the title is in the hover card. Close with middle-click or the tab menu. */
 +:root[folio-sidebar-icons] #folio-sidebar { padding: 8px 6px 10px !important; }
 +:root[folio-sidebar-icons] #folio-sidebar .folio-side-tab {
@@ -1285,10 +1285,10 @@
 +:root[folio-sidebar-icons] .folio-folder-head > :not(.folio-folder-icon, .folio-island-faces, .folio-folder-input) { display: none !important; }
 +:root[folio-sidebar-icons] #folio-sidebar-view { display: none !important; }
 +
-+/* ---- Folio: LIGHT mode (2026-11-24, Sammy: "I switched to light and our sidebar was still dark") ----
-+   Folio follows the Appearance choice in Settings (website appearance Light / Dark / System; System = the desktop).
++/* ---- Dutil: LIGHT mode (2026-11-24, Sammy: "I switched to light and our sidebar was still dark") ----
++   Dutil follows the Appearance choice in Settings (website appearance Light / Dark / System; System = the desktop).
 +   folio-sidebar.js FolioScheme sets [folio-light] on the window. A wallpaper theme keeps its own palette (its inline
-+   colors win). Hard-coded white tints in Folio's CSS go through --folio-ink (white on dark, black on light). */
++   colors win). Hard-coded white tints in Dutil's CSS go through --folio-ink (white on dark, black on light). */
 +:root { --folio-ink: 255 255 255; --folio-scheme: dark; }
 +:root[folio-light] {
 +  --folio-ink: 0 0 0;
@@ -1303,7 +1303,7 @@
 +  --folio-accent-soft: color-mix(in srgb, var(--folio-accent) 20%, transparent);
 +  --folio-empty-bg: #f7f6fa;
 +}
-+/* The frame's text and icons (fill: currentColor) follow Folio's palette in both modes, whatever the desktop's
++/* The frame's text and icons (fill: currentColor) follow Dutil's palette in both modes, whatever the desktop's
 +   GTK colors say. */
 +:root:not([lwtheme]) :is(#navigator-toolbox, #folio-sidebar) {
 +  color: var(--folio-text) !important;
@@ -1346,7 +1346,7 @@
 +#folio-zoom-pop:not(:has(.folio-zoom-reset:not([hidden]))) { padding-right: 14px; }
 +@media (prefers-reduced-motion: reduce) { #folio-zoom-pop { transition: opacity 0.1s linear; } }
 +
-+/* ---- Folio Glance (folio-glance.js, 2026-11-25): Alt+click a link -> floating preview card over the page ---- */
++/* ---- Dutil Glance (folio-glance.js, 2026-11-25): Alt+click a link -> floating preview card over the page ---- */
 +#folio-glance { position: fixed; z-index: 150; }
 +#folio-glance .folio-glance-shade {
 +  position: absolute; inset: 0; border-radius: 12px;
@@ -1377,7 +1377,7 @@
 +#folio-glance .folio-glance-btn.close::before { content: "\2715"; }
 +#folio-glance .folio-glance-btn.expand::before { content: "\2922"; font-size: 18px; }
 +
-+/* ---- Folio space routing card (folio-routing.js, 2026-11-25; Zen's "Edit route") ---- */
++/* ---- Dutil space routing card (folio-routing.js, 2026-11-25; Zen's "Edit route") ---- */
 +#folio-route-card {
 +  position: fixed; z-index: 210; left: 50%; top: 22%; transform: translateX(-50%);
 +  width: min(420px, 90vw); padding: 18px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px;
@@ -1467,7 +1467,7 @@
 +  transform: scaleX(0); transition: transform 0.05s linear;
 +}
 +
-+/* ---- Folio Share card (folio-share.js) + split-view rows ---- */
++/* ---- Dutil Share card (folio-share.js) + split-view rows ---- */
 +#folio-share-card {
 +  position: fixed; z-index: 210; left: 50%; top: 18%; transform: translateX(-50%);
 +  width: min(360px, 90vw); padding: 18px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px;
@@ -1505,13 +1505,13 @@
 +   out of its tile while resizing the sidebar, 2026-12-12). It must only resize. */
 +#folio-sidebar-resizer { -moz-window-dragging: no-drag; }
 +/* Windows (2026-12-11, Sammy tested it): the OS treats a drag region as the window's caption. It swallows right-clicks
-+   (system menu instead of Folio's space/tab menus) and turns a double-click into Maximize, and the page never sees
++   (system menu instead of Dutil's space/tab menus) and turns a double-click into Maximize, and the page never sees
 +   either event. So on Windows the sidebar is NOT a drag area: double-click opens a tab, right-click opens the menus.
 +   The window is still movable by the slim strip along the sidebar's very top (its own 8px padding, nothing sits there). */
 +@media (-moz-platform: windows) {
 +  /* 2026-12-14, measured on a real Windows 11 runner (folio-wintest dragexp.py): a drag region INSIDE a no-drag sidebar never
 +     moves the window (the window-button row, the toolbar gaps and Island's #folio-winbar all failed); with the sidebar itself
-+     draggable they all work. So the sidebar is a drag area again and only the TAB LIST stays no-drag, which is where Folio's
++     draggable they all work. So the sidebar is a drag area again and only the TAB LIST stays no-drag, which is where Dutil's
 +     right-click menus and double-click-for-a-new-tab live (the 2026-12-11 reason for no-drag). */
 +  #folio-sidebar { -moz-window-dragging: drag; }
 +  #folio-sidebar-tabs { -moz-window-dragging: no-drag; }
@@ -1886,8 +1886,8 @@
 +  position: absolute !important; left: calc(50% - max(280px, min(760px, 100% - 600px)) / 2); transform: none !important;
 +  width: max(280px, min(760px, 100% - 600px)) !important; max-width: none !important; min-width: 0 !important; flex: none !important;
 +}
-+/* Firefox's own downloads button appears after the first download, next to Folio's: two identical icons in the bar
-+   (same report). Folio's button (#folio-side-downloads) opens the same downloads panel, so Firefox's stays hidden. */
++/* Firefox's own downloads button appears after the first download, next to Dutil's: two identical icons in the bar
++   (same report). Dutil's button (#folio-side-downloads) opens the same downloads panel, so Firefox's stays hidden. */
 +#downloads-button { display: none !important; }
 +
 +/* See-through + wallpaper (2026-11-26, Sammy: "see-through only works on the left sidebar, not on the right or the top bar").
@@ -1969,13 +1969,13 @@
 +#folio-side-menu > .toolbarbutton-text { display: none; }
 +
 +/* Sammy (2026-11-26): the Zen button takes the bookmark star's place in the address bar. Bookmarking stays on Ctrl+D
-+   and in the menu. (The Zen button shows on websites; Folio's own pages have nothing to Zen.) */
++   and in the menu. (The Zen button shows on websites; Dutil's own pages have nothing to Zen.) */
 +#star-button-box { display: none !important; }
 +
 +/* Sammy (2026-11-26): no copy-link button in the address bar; only the Zen lotus (in the star's place). */
 +#folio-copy-button { display: none !important; }
 +
-+/* ---- Folio: the sidebar's sound button + its panel (folio-music.js, 2026-11-27) ---- */
++/* ---- Dutil: the sidebar's sound button + its panel (folio-music.js, 2026-11-27) ---- */
 +#folio-side-sounds > .toolbarbutton-icon { list-style-image: none !important; width: 16px; height: 16px; padding: 0 !important;
 +  background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%205%206%209H3v6h3l5%204z%22/%3E%3Cpath%20d%3D%22M15.5%208.5a5%205%200%200%201%200%207%22/%3E%3Cpath%20d%3D%22M18.5%205.5a9%209%200%200%201%200%2013%22/%3E%3C/svg%3E") center / 16px no-repeat; }
 +#folio-side-sounds > .toolbarbutton-text { display: none; }
@@ -2026,7 +2026,7 @@
 +.folio-side-tab-close[folio-locked] { opacity: .28 !important; cursor: default; }
 +.folio-side-tab:hover > .folio-side-tab-close[folio-locked] { background: none !important; }
 +
-+/* ---- Folio split view controls (FolioSplit, 2026-11-27): drop zones, drag chip, pane grips ---- */
++/* ---- Dutil split view controls (FolioSplit, 2026-11-27): drop zones, drag chip, pane grips ---- */
 +/* Panes 3 and 4 (Firefox orders only the first two). */
 +#tabbrowser-tabpanels[splitview] .split-view-panel[column="2"] { order: 3; }
 +#tabbrowser-tabpanels[splitview] .split-view-panel[column="3"] { order: 4; }
@@ -2181,7 +2181,7 @@
 +/* Settings > Toolbar buttons > Extensions must still hide it in the address bar (the rule above forces display:flex). */
 +@media -moz-pref("folio.hide.extensions") { #urlbar #unified-extensions-button.folio-urlbar-ext { display: none !important; } }
 +/* If Sound is hidden, the FIRST VISIBLE button of the right group takes the push-right margin (Back/Forward hide while
-+   disabled). They are neighbours in a fixed order (Folio places its own buttons first, see folio-sidebar.js). */
++   disabled). They are neighbours in a fixed order (Dutil places its own buttons first, see folio-sidebar.js). */
 +@media -moz-pref("folio.hide.sidebarbtn") {
 +  :root[folio-sidebar-toolbar] #nav-bar-customization-target > #back-button:not([disabled]),
 +  :root[folio-sidebar-toolbar] #nav-bar-customization-target > #back-button[disabled] + #forward-button:not([disabled]),
@@ -2209,13 +2209,13 @@
 +#fxa-toolbar-menu-button { display: none !important; }
 +
 +
-+/* ---- Folio: no "under remote control" cue (2026-12-01, Sammy) ----
-+   Firefox stripes the address bar red and shows a robot while Marionette runs. In Folio that is only the user's own
++/* ---- Dutil: no "under remote control" cue (2026-12-01, Sammy) ----
++   Firefox stripes the address bar red and shows a robot while Marionette runs. In Dutil that is only the user's own
 +   Claude-control setting (folio.ai.control), so the cue is just noise. */
 +:root[remotecontrol] #remote-control-box { display: none !important; }
 +:root[remotecontrol] #urlbar > .urlbar-background { background-image: none !important; }
 +
-+/* ---- Folio: the menu (≡) at the right end of the sidebar's bottom row in EVERY layout (2026-12-01, Sammy) ----
++/* ---- Dutil: the menu (≡) at the right end of the sidebar's bottom row in EVERY layout (2026-12-01, Sammy) ----
 +   It was only there in Vertical and the Compact peek; Horizontal and Island left the right end empty and the space
 +   dots off-centre. The top bar's own menu button stays where it is. */
 +:root:not([folio-sidebar-toolbar]):not([folio-sidebar-icons]) #folio-sidebar #folio-side-menu { display: flex !important; order: 99; margin: 0 !important; }
@@ -2229,7 +2229,7 @@
 +:root:not([folio-sidebar-toolbar]):not([folio-sidebar-icons]) #folio-sidebar-bottom > #folio-spaces { grid-column: 2; justify-self: center; margin: 0 !important; }
 +:root:not([folio-sidebar-toolbar]):not([folio-sidebar-icons]) #folio-sidebar-bottom > #folio-side-menu { grid-column: 3; justify-self: end; }
 +
-+/* ---- Folio: Island layout (folio.island) ----
++/* ---- Dutil: Island layout (folio.island) ----
 +   The sidebar stays; the top bar is replaced by a floating pill, centered over the page like Zen's Ctrl+T search.
 +   Idle: a small pill (favicon + address). Wide while used: the address bar has focus or results, the pointer is on it,
 +   or for ~2 s after a tab switch / navigation (folio-island-awake, set in folio-drag.js). left + width animate together. */
@@ -2338,7 +2338,7 @@
 +#folio-space-name .folio-space-name-icon { color: var(--folio-accent); opacity: 1; }
 +.folio-swatch-auto { background: conic-gradient(from 200deg, #f7a27a, #f7e27a, #7af7b2, #7aa2f7, #b07af7, #f77ab8, #f7a27a) !important; }
 +
-+/* ---- Folio Downloads as a popup (2026-12-02): the sidebar's own Downloads view, under the toolbar button, when the
++/* ---- Dutil Downloads as a popup (2026-12-02): the sidebar's own Downloads view, under the toolbar button, when the
 +   sidebar is hidden or collapsed (folio-sidebar.js FolioSidebar.downloadsPopup). Same classes as the sidebar view. ---- */
 +#folio-downloads-popup {
 +  --panel-background: color-mix(in srgb, var(--folio-sidebar-bg, #1b1a22) 90%, black);
@@ -2376,7 +2376,7 @@
 +.folio-winbar-max { --folio-winbar-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='1.5' y='1.5' width='9' height='9' rx='1'/%3E%3C/svg%3E"); }
 +.folio-winbar-close { --folio-winbar-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E"); }
 +
-+/* ---- 2026-12-14 night: menu updates section, update dot, "Folio has been updated" card, Island buttons ---- */
++/* ---- 2026-12-14 night: menu updates section, update dot, "Dutil has been updated" card, Island buttons ---- */
 +.folio-menu-item.folio-menu-accent { color: var(--folio-accent, #8b7dfb); font-weight: 600; }
 +.folio-menu-item.folio-menu-accent .folio-menu-icon { background-color: var(--folio-accent, #8b7dfb); }
 +/* Firefox's update dot was its fixed blue: now the theme's accent, ringed with the bar color so it reads on any wallpaper. */
@@ -2389,7 +2389,7 @@
 +  content: ""; position: absolute; top: 4px; inset-inline-end: 4px; width: 8px; height: 8px; border-radius: 99px;
 +  background: var(--folio-accent, #8b7dfb); box-shadow: 0 0 0 2px var(--folio-sidebar-bg, #17171b);
 +}
-+/* Firefox's own Settings entry in its full menu: Folio's settings are about:folio (Folio's ≡ menu has them). */
++/* Firefox's own Settings entry in its full menu: Dutil's settings are about:folio (Dutil's ≡ menu has them). */
 +#appMenu-settings-button { display: none !important; }
 +/* Island: the sidebar already carries the window buttons (#folio-winbar); the pill showed a second set. */
 +:root[folio-island]:has(#folio-winbar) #nav-bar .titlebar-buttonbox-container { display: none !important; }
@@ -2435,7 +2435,7 @@
 +:root[folio-sidebar-icons] #folio-sidebar-bottom > #folio-spaces { max-width: none !important; }
 +:root[folio-sidebar-icons] #folio-sidebar-bottom > #folio-spaces .folio-spaces-list { overflow: visible; mask-image: none; }
 +
-+/* ---- Folio command bar (2026-12-15) ---- */
++/* ---- Dutil command bar (2026-12-15) ---- */
 +.folio-cmd { position: fixed; inset: 0; z-index: 2147483001; display: grid; justify-items: center; align-items: start;
 +  padding-top: 14vh; background: rgb(0 0 0 / 0.28); animation: folio-wn-fade 140ms ease both; }
 +.folio-cmd.closing { animation: folio-wn-fade 140ms ease reverse both; }
@@ -2454,7 +2454,7 @@
 +@keyframes folio-cmd-in { from { opacity: 0; transform: translateY(-8px) scale(0.985); } }
 +@media (prefers-reduced-motion: reduce) { .folio-cmd, .folio-cmd-card { animation: none !important; } }
 +
-+/* ---- "Folio has been updated" moment (2026-12-15): drawn green check, then the changelog opens ---- */
++/* ---- "Dutil has been updated" moment (2026-12-15): drawn green check, then the changelog opens ---- */
 +.folio-updated { position: fixed; inset: 0; z-index: 2147483002; display: grid; place-items: center; pointer-events: auto;
 +  background: rgb(0 0 0 / 0.22); animation: folio-wn-fade 220ms ease both; }
 +.folio-updated.closing { animation: folio-wn-fade 300ms ease reverse both; }
@@ -2484,7 +2484,7 @@
 +.folio-archive-when > button.on { background: color-mix(in srgb, var(--folio-accent, #8b7dfb) 40%, transparent); }
 +.folio-archive-when > button:hover:not(.on) { background: rgb(var(--folio-ink, 255 255 255) / 0.1); }
 +
-+/* ---- Folio's CSS editor (2026-12-15) ---- */
++/* ---- Dutil's CSS editor (2026-12-15) ---- */
 +.folio-css-head { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
 +.folio-css-title { flex: 1; font-weight: 650; font-size: 14px; }
 +.folio-css-switch { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--folio-muted, #aaa); }
@@ -2493,7 +2493,7 @@
 +.folio-css-area { flex: 1; resize: none; border: 0; outline: 0; padding: 12px 16px; background: rgb(0 0 0 / 0.22); color: inherit;
 +  font: 13px/1.55 ui-monospace, "JetBrains Mono", monospace; tab-size: 2; }
 +
-+/* ---- Folio: floating address bar (0.4.1b, folio-drag.js FolioFloat; pref folio.urlbar.float) ----
++/* ---- Dutil: floating address bar (0.4.1b, folio-drag.js FolioFloat; pref folio.urlbar.float) ----
 +   The bar is lifted into the top layer and centered over the page, a little above the middle (like Spotlight / Zen).
 +   Its slot keeps its height so the sidebar doesn't move; the page dims behind it; the results drop straight under it. */
 +:root[folio-float] #urlbar-container { min-height: var(--folio-float-slot, 32px); }
@@ -2575,7 +2575,7 @@
 +:root:is([folio-float="newtab"], [folio-float="page"]) #urlbar:popover-open #page-action-buttons { display: none !important; }
 +:root[folio-island][folio-float] #navigator-toolbox { opacity: 0 !important; pointer-events: none !important; transition: opacity 150ms ease !important; }
 +
-+/* ---- Link address in the corner (2026-12-20, Discord suzumio): Firefox's grey system box -> a small chip in Folio's colors,
++/* ---- Link address in the corner (2026-12-20, Discord suzumio): Firefox's grey system box -> a small chip in Dutil's colors,
 +   off the window edge. Settings > Look and Feel > Page card hides it (folio.hide.linkaddress, rule near the top). ---- */
 +#statuspanel:not([hidden]) { padding: 2em 8px 8px !important; }
 +#statuspanel > #statuspanel-label {
@@ -2597,7 +2597,7 @@
 +/* Resting on a tab or folder: it opens up to take the tab in. */
 +.folio-side-tab, .folio-folder-head, .folio-split-row { transition-property: height, opacity, margin, box-shadow, background-color, scale; transition-duration: 0.18s; }
 +.folio-drop-into { background: color-mix(in srgb, var(--folio-accent) 26%, transparent) !important; box-shadow: inset 0 0 0 2px var(--folio-accent) !important; }
-+/* Panes on the move: nothing inside takes the pointer, the gap shows Folio's own background. */
++/* Panes on the move: nothing inside takes the pointer, the gap shows Dutil's own background. */
 +:root[folio-tiling-now] .folio-split-grip { opacity: 0 !important; }
 +:root[folio-tiling-now] #tabbrowser-tabpanels { pointer-events: none; }
 +:root[folio-tiling-now] #tabbrowser-tabpanels > * { overflow: visible !important; }
@@ -2690,10 +2690,10 @@
 +:root[folio-tabs-quiet]:not([folio-sidebar-icons]) #folio-sidebar .folio-side-tab[selected]:not(.folio-drop-before, .folio-drop-after, [split-first], [split-second]) {
 +  box-shadow: inset 3px 0 var(--folio-accent); }
 +
-+/* Mozilla's own sign-in (0.5.2b): Folio Sync replaced it, so it only shows for people already signed in to Mozilla. */
++/* Mozilla's own sign-in (0.5.2b): Dutil Sync replaced it, so it only shows for people already signed in to Mozilla. */
 +:root:is(:not([fxastatus]), [fxastatus="not_configured"]) :is(#appMenu-fxa-status2, #appMenu-fxa-separator, .sync-ui-item) { display: none !important; }
 +
-+/* ---- Little Folio (0.5.2b): the small window for links from other apps. folio-little.js draws the bar. ---- */
++/* ---- Little Dutil (0.5.2b): the small window for links from other apps. folio-little.js draws the bar. ---- */
 +:root[folio-little] :is(#navigator-toolbox, #folio-sidebar, #folio-winbar) { display: none !important; }
 +:root[folio-little] #tabbrowser-tabbox { margin: 0 8px 8px !important; border-radius: 10px !important; overflow: clip !important; }
 +:root[folio-little] :is(#tabbrowser-tabpanels, .browserContainer, .browserStack, browser) { border-radius: 10px !important; }
@@ -2719,7 +2719,7 @@
 +#folio-little-bar .fl-pick[hidden] { display: none; }
 +#folio-little-bar .fl-x { width: 34px; height: 34px; border-radius: 9px; background: url("chrome://global/skin/icons/close.svg") center / 16px no-repeat; -moz-context-properties: fill; fill: currentColor; }
 +
-+/* Window buttons always take Folio's own ink (suzumio, 2026-12-21: they vanished in the light look, white on white) */
++/* Window buttons always take Dutil's own ink (suzumio, 2026-12-21: they vanished in the light look, white on white) */
 +:root .titlebar-buttonbox-container { color: var(--folio-text, currentColor) !important; }
 +
 +:is(.folio-side-tab-icon:not([default-favicon]), .folio-view-row-icon) { -moz-context-properties: fill; fill: currentColor; }

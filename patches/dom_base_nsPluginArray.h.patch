@@ -13,7 +13,7 @@
    RefPtr<nsMimeTypeArray> mMimeTypeArray;
    nsCOMPtr<nsPIDOMWindowInner> mWindow;
    mozilla::Array<RefPtr<nsPluginElement>, 5> mPlugins;
-+  // Folio: which of the 5 standard PDF entries this site is shown (Brave-style plugin farbling; entry 0 always).
++  // Dutil: which of the 5 standard PDF entries this site is shown (Brave-style plugin farbling; entry 0 always).
 +  uint32_t mVisible[5] = {0, 1, 2, 3, 4};
 +  uint32_t mVisibleCount = 5;
  };

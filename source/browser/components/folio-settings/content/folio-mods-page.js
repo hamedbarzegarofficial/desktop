@@ -1,4 +1,4 @@
-/* Folio Settings > Mods. The previews are real: a small copy of Folio's window (same ids and classes) in a shadow root, with the
+/* Dutil Settings > Mods. The previews are real: a small copy of Dutil's window (same ids and classes) in a shadow root, with the
  * mod's own CSS and the wallpaper's colors on it. All state lives in FolioMods.sys.mjs. Uses el(), ICONS, prefs from about-folio.js. */
 const { FolioMods } = ChromeUtils.importESModule("resource:///modules/FolioMods.sys.mjs");
 const MI = {
@@ -28,7 +28,7 @@ function picture(cls, id, palette) {
   const host = el("div", "mscene mimg " + cls), img = el("img"); img.alt = ""; img.decoding = "async"; host.append(img);
   const paint = p => {
     const want = cls === "before" ? "before" : "after-" + (p ? SHOTPALS.findIndex(x => x.accent === p.accent) : FolioMods.nearest(SHOTPALS));
-    FolioMods.shot(id, want.replace("after--1", "after-0")).then(u => { if (u) img.src = u; }, e => console.warn("Folio Mods picture:", id, e.message));
+    FolioMods.shot(id, want.replace("after--1", "after-0")).then(u => { if (u) img.src = u; }, e => console.warn("Dutil Mods picture:", id, e.message));
   };
   paint(palette); host.repaint = paint; if (!palette) scenes.add(new WeakRef(host));
   return host;
@@ -36,7 +36,7 @@ function picture(cls, id, palette) {
 // The maker's thumbnail as a card cover (class mpv so the "on" state still shows on it).
 function cover(tag, m) {
   const b = el(tag, "mpv mcover"), img = el("img"); img.alt = ""; img.decoding = "async"; b.append(img, el("span", "mon", "On"));
-  FolioMods.thumb(m.id).then(u => { if (u) img.src = u; }, e => console.warn("Folio Mods thumbnail:", m.id, e.message));
+  FolioMods.thumb(m.id).then(u => { if (u) img.src = u; }, e => console.warn("Dutil Mods thumbnail:", m.id, e.message));
   if (tag === "button") { mLabel(b, "Open " + m.name); b.addEventListener("click", () => ui.open(m.id)); }
   b.dataset.id = m.id; return b;
 }
@@ -51,7 +51,7 @@ function scene(cls, id, palette) {
   const side = mk("div", null, mk("div", null, "wikipedia.org"), ...tabs); side.id = "folio-sidebar"; side.firstChild.id = "urlbar";
   const page = mk("div", null, el("h4", null, "Lake Bohinj"), el("i"), el("p", null, "The largest permanent lake in Slovenia, in the Bohinj Valley of the Julian Alps.")); page.id = "tabbrowser-tabbox";
   root.append(mk("div", "w", side, page));
-  if (id) FolioMods.cssOf(id).then(css => mod.replaceSync(css), e => console.warn("Folio Mods preview:", id, e.message));
+  if (id) FolioMods.cssOf(id).then(css => mod.replaceSync(css), e => console.warn("Dutil Mods preview:", id, e.message));
   host.repaint = paint; if (!palette) scenes.add(new WeakRef(host));
   return host;
 }
@@ -64,7 +64,7 @@ function preview(tag, m, { wipe = false, palette } = {}) {
 }
 
 const PALETTES = [null, ...SHOTPALS.slice(1)];
-const SUBMIT = "https://github.com/folio-browser/mods/issues/new?template=new-mod.yml", GUIDE = "https://github.com/folio-browser/mods#readme";
+const SUBMIT = "/issues/new?template=new-mod.yml", GUIDE = "#readme";
 const mLink = (cls, text, url) => { const b = mk("button", cls, text); b.addEventListener("click", () => browserWin()?.openTrustedLinkIn(url, "tab")); return b; };
 const ui = {
   tab: "all", one: null, filter: "All", q: "", hero: 0, error: "", busy: new Set(), root: null, scroll: 0,
@@ -74,7 +74,7 @@ const ui = {
   isOn(id) { return FolioMods.enabled && this.has(id) && FolioMods.isOn(id); },
   async set(id, on) {
     if (this.busy.has(id)) return; this.busy.add(id);
-    try { if (on && !this.has(id)) await FolioMods.get(id); if (on) FolioMods.enabled = true; const off = FolioMods.setOn(id, on); if (off.length) this.toast(off.map(o => this.find(o)?.name || o).join(" and ") + (off.length > 1 ? " were" : " was") + " turned off: " + (this.find(id)?.name || id) + " changes the same part"); } catch (e) { console.warn("Folio Mods:", e.message); }
+    try { if (on && !this.has(id)) await FolioMods.get(id); if (on) FolioMods.enabled = true; const off = FolioMods.setOn(id, on); if (off.length) this.toast(off.map(o => this.find(o)?.name || o).join(" and ") + (off.length > 1 ? " were" : " was") + " turned off: " + (this.find(id)?.name || id) + " changes the same part"); } catch (e) { console.warn("Dutil Mods:", e.message); }
     this.busy.delete(id); this.sync();
   },
   toast(text) {
@@ -129,16 +129,16 @@ const ui = {
       if (!hasThumb(m)) p.addEventListener("pointerleave", () => { p.classList.remove("wipe"); p.style.setProperty("--x", "0%"); });
       const c = mk("article", null, p, mk("div", "mmeta", mk("div", null, el("strong", null, m.name), el("p", null, m.desc)), this.toggle(m.id, m.name))); c.dataset.card = m.id; c.mod = m; return c;
     });
-    const sift = () => { const q = this.q.trim().toLowerCase(); let n = 0; for (const c of cards) { const m = c.mod; c.hidden = !((this.filter === "All" || (this.filter === "Folio") === (m.target === "folio")) && [m.name, m.desc, m.author, ...m.sites].join(" ").toLowerCase().includes(q)); if (!c.hidden) n++; } none.hidden = n > 0; };
+    const sift = () => { const q = this.q.trim().toLowerCase(); let n = 0; for (const c of cards) { const m = c.mod; c.hidden = !((this.filter === "All" || (this.filter === "Dutil") === (m.target === "folio")) && [m.name, m.desc, m.author, ...m.sites].join(" ").toLowerCase().includes(q)); if (!c.hidden) n++; } none.hidden = n > 0; };
     find.addEventListener("input", () => { this.q = find.value; sift(); }); grid.append(...cards); sift();
-    out.push(el("h2", "mh", "All mods"), mk("div", "mbar", find, this.seg(["All", "Websites", "Folio"].map(f => [f, f]), this.filter, v => { this.filter = v; })), grid, none);
+    out.push(el("h2", "mh", "All mods"), mk("div", "mbar", find, this.seg(["All", "Websites", "Dutil"].map(f => [f, f]), this.filter, v => { this.filter = v; })), grid, none);
     return out;
   },
-  // No mods yet: the same stage as the banner, with Folio's own window going through other wallpapers' colors.
+  // No mods yet: the same stage as the banner, with Dutil's own window going through other wallpapers' colors.
   invite() {
     clearTimeout(this.timer);
     const h = el("div", "mhero minvite"), s = scene("after", null), win = mk("div", "mpv", s); mFit.observe(win);
-    h.append(mk("div", "msay", el("strong", null, "Be the first to make a mod"), el("p", null, "Restyle a website, or Folio itself. When it's approved, everyone finds it here, with your name on it."),
+    h.append(mk("div", "msay", el("strong", null, "Be the first to make a mod"), el("p", null, "Restyle a website, or Dutil itself. When it's approved, everyone finds it here, with your name on it."),
       mk("div", "mbtns", mLink("mcta", "Submit a mod", SUBMIT), mLink("mghost", "How to make one", GUIDE))), win);
     let i = 0; const next = () => { if (!h.isConnected) return; if (!document.hidden) { win.animate([{ opacity: 1 }, { opacity: .35 }, { opacity: 1 }], { duration: 700, easing: "ease-in-out" }); setTimeout(() => s.repaint(PALETTES[++i % PALETTES.length] || undefined), 350); } this.timer = setTimeout(next, 5000); };
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) this.timer = setTimeout(next, 5000);
@@ -156,7 +156,7 @@ const ui = {
   drawMine() {
     const list = FolioMods.list(), ups = FolioMods.updates(), sw = (t, get, set) => { const b = mk("button", "mtog", t, el("span", "msw")); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", get()); b.addEventListener("click", () => { set(!get()); this.draw(); }); return b; };
     if (!list.length) return [el("p", "mnone", "No mods installed yet.")];
-    const update = async ids => { for (const i of ids) { try { await FolioMods.get(i); } catch (e) { console.warn("Folio Mods:", e.message); } } this.draw(); };
+    const update = async ids => { for (const i of ids) { try { await FolioMods.get(i); } catch (e) { console.warn("Dutil Mods:", e.message); } } this.draw(); };
     const all = mk("button", "mcta", "Update all"); all.hidden = !ups.length; all.addEventListener("click", () => update(ups));
     return [mk("div", "mtop", el("b", null, ups.length ? ups.length + (ups.length > 1 ? " updates ready" : " update ready") : "Everything is up to date"), all,
       sw("Auto-update", () => FolioMods.autoUpdate, v => { FolioMods.autoUpdate = v; if (v) update(FolioMods.updates()); }), sw("Mods", () => FolioMods.enabled, v => { FolioMods.enabled = v; })),
@@ -171,9 +171,9 @@ const ui = {
     Object.assign(range, { type: "range", min: 0, max: 100, step: 0.5, value: 50 }); range.addEventListener("input", () => st.style.setProperty("--x", range.value + "%")); st.append(range);
     const walls = mk("div", "mwalls", ...PALETTES.map((p, i) => { const c = FolioMods.colors(p || undefined), b = mLabel(mk("button"), i ? "Colors " + i : "Your colors"); b.style.background = `linear-gradient(135deg, ${c.accent} 50%, ${c.bg} 50%)`; b.setAttribute("aria-pressed", !i); b.addEventListener("click", () => { for (const s of st.querySelectorAll(".mscene")) s.repaint(p || undefined); for (const o of walls.children) o.setAttribute("aria-pressed", o === b); }); return b; }));
     return [back, hasThumb(m) ? cover("div", m) : "", hasThumb(m) ? el("h2", "mh mtry", "Try it in your colors") : "", st, mk("div", "munder", mk("div", null, el("h1", null, m.name), el("p", null, m.desc)), this.toggle(m.id, m.name)),
-      mk("div", "mlow", mk("div", null, mk("ul", null, ...m.does.map(d => mk("li", null, mIcon("check"), d))), mk("div", "mfacts", m.author ? el("span", null, "By " + m.author) : null, el("span", null, "Works on " + (m.target === "folio" ? "Folio" : m.sites.join(", "))), el("span", null, "Version " + m.version))), walls)];
+      mk("div", "mlow", mk("div", null, mk("ul", null, ...m.does.map(d => mk("li", null, mIcon("check"), d))), mk("div", "mfacts", m.author ? el("span", null, "By " + m.author) : null, el("span", null, "Works on " + (m.target === "folio" ? "Dutil" : m.sites.join(", "))), el("span", null, "Version " + m.version))), walls)];
   },
-  async load() { this.error = ""; if (!this.mods().length && this.root) this.draw(); try { await FolioMods.start(); await FolioMods.refresh(); } catch (e) { console.warn("Folio Mods:", e.message); this.error = "Couldn't get the mods. Check your connection."; } if (this.root?.isConnected) this.draw(); },
+  async load() { this.error = ""; if (!this.mods().length && this.root) this.draw(); try { await FolioMods.start(); await FolioMods.refresh(); } catch (e) { console.warn("Dutil Mods:", e.message); this.error = "Couldn't get the mods. Check your connection."; } if (this.root?.isConnected) this.draw(); },
 };
 function modsCard() { ui.root = el("div", "mods"); ui.one = null; ui.draw(); ui.load(); return ui.root; }
 window.addEventListener("keydown", e => { if (e.key === "Escape" && ui.one && ui.root?.isConnected) ui.back(); });

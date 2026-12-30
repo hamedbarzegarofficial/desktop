@@ -4,7 +4,7 @@
      l10nCommands: ["quickactions-cmd-firefoxview"],
      icon: "chrome://browser/skin/firefox-view.svg",
      label: "quickactions-firefoxview",
-+    // Folio (2026-12-15, hunter B): Firefox View is turned off in Folio; this action still offered it, Firefox-branded.
++    // Dutil (2026-12-15, hunter B): Firefox View is turned off in Dutil; this action still offered it, Firefox-branded.
 +    isUnsupported: () => true,
      onPick: (_queryContext, controller) => {
        controller.browserWindow.FirefoxViewHandler.openTab();

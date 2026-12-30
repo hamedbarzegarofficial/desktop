@@ -1,5 +1,5 @@
 #!/bin/bash
-# New Firefox release -> tested Folio build, end to end (AUDIT P0-2). Stops at the first problem; never installs.
+# New Firefox release -> tested Dutil build, end to end (AUDIT P0-2). Stops at the first problem; never installs.
 #   ./release.sh 161.0            rebase (downloads ~700 MB: ask Sammy first) -> build -> smoke test
 #   ./release.sh 161.0 --build    after fixing rejects by hand: build -> smoke test
 # Build: src/obj-<ver> (own objdir, so the current src/obj stays usable). Install afterwards with night/install.sh
@@ -26,5 +26,5 @@ S=$(timeout 120 ./fn.py js @smoke.js 2>&1 | tr -d '\n ')
 ./fn.py stop >/dev/null 2>&1; kill $SRV 2>/dev/null; rm -rf "$W"
 echo "SMOKE $S" >> $LOG
 case "$S" in *'"windowAlive":true'*'"about:folio":true'*) ;; *) echo "smoke test FAILED (see $LOG)"; exit 4;; esac
-echo "Folio on Firefox $VER is built and passed the smoke test: $OBJ/dist/bin. Install = SRC=$OBJ/dist/bin night/install.sh;"
+echo "Dutil on Firefox $VER is built and passed the smoke test: $OBJ/dist/bin. Install = SRC=$OBJ/dist/bin night/install.sh;"
 echo "then: echo $VER > $P/BASE && $P/make-patchset.sh"

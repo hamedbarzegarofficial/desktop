@@ -1,4 +1,4 @@
-/* Folio typing sounds, the page half (2026-11-27, Sammy: "keyboard sounds like Opera GX", off by default).
+/* Dutil typing sounds, the page half (2026-11-27, Sammy: "keyboard sounds like Opera GX", off by default).
    Tells the browser WHAT KIND of key was pressed (letter / space / enter / back, down or up) while typing in a text field,
    so it can play the matching sound. It never sends which key, never anything you type, and stays silent in password
    fields (nobody can count a password by ear). The sound itself is played by the browser window (folio-typing.js). */
@@ -16,7 +16,7 @@ export class FolioTypingChild extends JSWindowActorChild {
     else if (e.key === " ") kind = "space";
     else if (e.key.length === 1) kind = "key";
     else return; // Shift, arrows, Tab...: no sound
-    this.sendAsyncMessage("Folio:Type", { kind, up: e.type === "keyup" });
+    this.sendAsyncMessage("Dutil:Type", { kind, up: e.type === "keyup" });
   }
 
   // Anything editable at all (password fields included): Ctrl+Shift+Z there is Redo.

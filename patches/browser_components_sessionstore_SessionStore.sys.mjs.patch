@@ -5,7 +5,7 @@
      }
  
 -    if (aWindow.document.documentElement.hasAttribute("mini-window")) {
-+    // Little Folio (folio-little) is never saved or restored either
++    // Little Dutil (folio-little) is never saved or restored either
 +    if (
 +      aWindow.document.documentElement.hasAttribute("mini-window") ||
 +      aWindow.document.documentElement.hasAttribute("folio-little")

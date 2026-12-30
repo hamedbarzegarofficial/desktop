@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-// Folio wallpaper theme (FolioTheme): palette from the space's wallpaper or the desktop wallpaper (see-through),
+// Dutil wallpaper theme (FolioTheme): palette from the space's wallpaper or the desktop wallpaper (see-through),
 // published to the sidebar, pages and built-in add-ons. Split out of folio-sidebar.js 2026-11-26 (no code change);
 // loaded right after it by global-scripts.js, so everything runs in the same order as before.
 
@@ -47,7 +47,7 @@ const FolioTheme = {
 
   // Startup (2026-12-16): decoding the wallpaper and reading its colors cost ~45 ms of main thread at every launch, right
   // when the window becomes usable. The result only changes with the image (path + modified time), light/dark, the user's
-  // own colors or a new Folio build, so it is kept in a pref under exactly that key and reused.
+  // own colors or a new Dutil build, so it is kept in a pref under exactly that key and reused.
   async cachedPalette(sig, getUrl) {
     const key = sig + "|" + JSON.stringify(this._override || {}) + "|" + Services.appinfo.appBuildID;
     try {
@@ -91,7 +91,7 @@ const FolioTheme = {
         const best = buckets.reduce((a, b) => (b.w > a.w ? b : a));
         const toRgb = (r, g, b) => [r, g, b].map(v => Math.round(Math.min(1, Math.max(0, v)) * 255));
         // A black-and-white image has no colorful pixels: its own grays are the accent (a soft silver on
-        // the dark UI) instead of Folio's purple. A handful of stray colored pixels counts as none too.
+        // the dark UI) instead of Dutil's purple. A handful of stray colored pixels counts as none too.
         const mono = best.w / n < 0.01;
         let accent = mono ? [212, 212, 216] : toRgb(best.r / best.w, best.g / best.w, best.b / best.w);
         // Lift the accent so it reads on a dark surface.
@@ -179,7 +179,7 @@ const FolioTheme = {
   },
 
   // See-through (2026-11-26, Sammy: "it should change color based on my DESKTOP wallpaper"): what shows behind the
-  // window is the desktop, so the palette comes from the desktop's wallpaper, in dark or light like the rest of Folio.
+  // window is the desktop, so the palette comes from the desktop's wallpaper, in dark or light like the rest of Dutil.
   // Linux: awww / swww / hyprpaper / GNOME / KDE; Windows: the wallpaper copy Windows keeps (TranscodedWallpaper).
   async desktopWallpaperPath() {
     const run = async (cmd, args) => {
@@ -284,7 +284,7 @@ const FolioTheme = {
     this._desktopWatch = setInterval(() => { if (document.hasFocus()) check(); }, 15000);
     // Instant follow (2026-12-15, Sammy said yes): once a second, a check that spawns nothing: awww/swww's per-monitor state
     // files (a few bytes naming the current image) or the timestamp of Windows' wallpaper copy. Only when that changes does
-    // the full lookup + recolor run, focused or not, so switching wallpapers recolors Folio within about a second.
+    // the full lookup + recolor run, focused or not, so switching wallpapers recolors Dutil within about a second.
     this._quickWatch = setInterval(async () => {
       if (this._quickBusy || !Services.prefs.getBoolPref("folio.seethrough.active", false) && !document.documentElement.hasAttribute("folio-seethrough-fake")) return;
       this._quickBusy = true;
@@ -331,7 +331,7 @@ const FolioTheme = {
   // color (Space 2 = #f7a27a) into the see-through glass, so every launch flashed orange. The last palette of each
   // wallpaper / of the desktop is kept in a pref and painted synchronously first; the async read only corrects it.
   // Wallpaper glass (2026-11-27, Sammy: "let the user make it less blurred and more glassy"; wallpaper mode only, never
-  // mixed with see-through): folio.wallpaper.tint scales the readability tint Folio computes per picture (100 = as
+  // mixed with see-through): folio.wallpaper.tint scales the readability tint Dutil computes per picture (100 = as
   // computed, 0 = clear glass, 200 = twice as dark), folio.wallpaper.blur is the sidebar's blur in px.
   glass(scrim) {
     if (!scrim) return scrim;
@@ -390,7 +390,7 @@ const FolioTheme = {
     return true;
   },
 
-  // Apply the saved wallpaper (or clear it back to Folio's own colors).
+  // Apply the saved wallpaper (or clear it back to Dutil's own colors).
   async apply() {
     const root = document.documentElement;
     // Only the newest call may paint (2026-11-26 bug: switching from a see-through space to a wallpaper space sets two
@@ -406,7 +406,7 @@ const FolioTheme = {
       for (const v of ["--folio-sidebar-bg", "--folio-text", "--folio-muted", "--folio-surface", "--folio-grid", "--folio-accent-soft"]) root.style.removeProperty(v);
     }
     this._desktopSig = null;
-    // Fake glass (Windows 10, see folio-seethrough.js): no wallpaper of the space's own -> the desktop's, so Folio looks
+    // Fake glass (Windows 10, see folio-seethrough.js): no wallpaper of the space's own -> the desktop's, so Dutil looks
     // like the desktop shows through. A space with its own wallpaper keeps it.
     let wallPath = Services.prefs.getStringPref(this.PREF, "");
     if (!wallPath && root.hasAttribute("folio-seethrough-fake")) {
@@ -449,8 +449,8 @@ const FolioTheme = {
       this.remember(this.cacheKey(false), p);
     } catch (e) {
       this._holdAccent = false;
-      // The colors could not be read: still show the image, with Folio's own accent (never keep a stale one).
-      console.warn("Folio theme:", e);
+      // The colors could not be read: still show the image, with Dutil's own accent (never keep a stale one).
+      console.warn("Dutil theme:", e);
       for (const v of vars) root.style.removeProperty(v);
       root.style.setProperty("--folio-accent", "#9d8cff");
       root.style.setProperty("--folio-wallpaper", `url("${url}")`);
@@ -459,7 +459,7 @@ const FolioTheme = {
     }
   },
 
-  // The site skins (WhatsApp, Folio Pages) read this through the bridge (FolioSkins.sys.mjs /state) so every themed
+  // The site skins (WhatsApp, Dutil Pages) read this through the bridge (FolioSkins.sys.mjs /state) so every themed
   // site uses the same accent and sidebar color as the browser. Cleared when there is no wallpaper theme.
   // Your own theme colors, per wallpaper: folio.theme.overrides = { "<wallpaper file>": { accent: "#rrggbb", sidebarBg: "#rrggbb" } }.
   OVERRIDES: "folio.theme.overrides",

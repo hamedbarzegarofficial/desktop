@@ -6,8 +6,8 @@
          in nsIContentClassifierProbeRequest aRequest);
 +
 +    /**
-+     * Folio's built-in ad blocker: cosmetic resources for a page URL from the
-+     * "test_block" engine (Folio's filter lists). Lists are newline-joined.
++     * Dutil's built-in ad blocker: cosmetic resources for a page URL from the
++     * "test_block" engine (Dutil's filter lists). Lists are newline-joined.
 +     * Throws NS_ERROR_NOT_AVAILABLE when that engine isn't built.
 +     */
 +    void folioCosmetic(in ACString aUrl, out ACString aHide,
@@ -15,7 +15,7 @@
 +                       out boolean aGenerichide);
 +
 +    /**
-+     * Folio: generic hide selectors for the classes/ids seen on a page
++     * Dutil: generic hide selectors for the classes/ids seen on a page
 +     * (newline-joined), minus aExceptions from folioCosmetic.
 +     */
 +    ACString folioClassIdSelectors(in ACString aClasses, in ACString aIds,

@@ -6,7 +6,7 @@
 
 // ---- "This site" in the Trust panel (2026-11-22): per-site permissions and page size in ONE place ----
 // Firefox 160's Trust panel already shows who the site is, trackers blocked (+ the per-site switch) and clear-data.
-// Folio adds what people ask for most and Firefox keeps elsewhere: this site's permissions (Ask / Allow / Block) and its
+// Dutil adds what people ask for most and Firefox keeps elsewhere: this site's permissions (Ask / Allow / Block) and its
 // page size. Built with Firefox's own SitePermissions and FullZoom, so it stays in sync with every other Firefox setting.
 // Injected when the panel opens (no markup change); skipped on pages without a real web origin.
 const FolioSite = {
@@ -57,7 +57,7 @@ const FolioSite = {
           try {
             if (state === SP.UNKNOWN) SP.removeFromPrincipal(principal, perm.id, browser);
             else SP.setForPrincipal(principal, perm.id, state, SP.SCOPE_PERSISTENT, browser);
-          } catch (e) { console.warn("Folio site permission:", e); }
+          } catch (e) { console.warn("Dutil site permission:", e); }
           draw();
         });
         seg.append(b);
@@ -85,5 +85,5 @@ const FolioSite = {
   },
 };
 window.FolioSite = FolioSite;
-window.addEventListener("popupshowing", (e) => { if (e.target?.id === "trustpanel-popup") { try { FolioSite.render(); } catch (err) { console.warn("Folio site panel:", err); } } }, true);
+window.addEventListener("popupshowing", (e) => { if (e.target?.id === "trustpanel-popup") { try { FolioSite.render(); } catch (err) { console.warn("Dutil site panel:", err); } } }, true);
 

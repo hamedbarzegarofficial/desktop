@@ -13,7 +13,7 @@
      if (HasAnyActiveRemoteSettingsFeatures()) {
        service->InitRSClient();
      }
-+    // Folio: and (re)load the ad blocker's local lists (Settings switch turned back on).
++    // Dutil: and (re)load the ad blocker's local lists (Settings switch turned back on).
 +    service->MaybeLoadFolioLists();
      return;
    }
@@ -22,7 +22,7 @@
      InitRSClient();
    }
  
-+  // Folio: the built-in ad blocker (FolioBlocker.sys.mjs) keeps its filter lists as local files named in
++  // Dutil: the built-in ad blocker (FolioBlocker.sys.mjs) keeps its filter lists as local files named in
 +  // ...protection.test_list_urls. Upstream only loads those when that pref CHANGES; load them at startup too.
 +  MaybeLoadFolioLists();
 +
@@ -53,7 +53,7 @@
      aEngineOutput = nullptr;
 +    return rv;
 +  }
-+  // Folio: a list line "! folio-resources-file: <path>" (a comment to the
++  // Dutil: a list line "! folio-resources-file: <path>" (a comment to the
 +  // filter parser) names the scriptlet resources JSON written by
 +  // FolioBlocker.sys.mjs. Read here, on the build thread, with the engine not
 +  // yet shared.
@@ -64,7 +64,7 @@
 +      path.Trim(" \t\r\n");
 +      nsresult rrv = aEngineOutput->UseResourcesFile(path);
 +      MOZ_LOG_FMT(gContentClassifierLog, LogLevel::Info,
-+                  "BuildEngineFromRules - Folio resources {}: {:#x}",
++                  "BuildEngineFromRules - Dutil resources {}: {:#x}",
 +                  path.get(), static_cast<uint32_t>(rrv));
 +      break;
 +    }
@@ -78,7 +78,7 @@
 +
 +namespace mozilla {
 +
-+// ---- Folio: cosmetic filtering for the built-in ad blocker (2026-11-24) ----
++// ---- Dutil: cosmetic filtering for the built-in ad blocker (2026-11-24) ----
 +// Sync on the main thread, under mLock like every engine call (the engine's
 +// regex cache is not thread-safe; the lock serializes it with classification).
 +

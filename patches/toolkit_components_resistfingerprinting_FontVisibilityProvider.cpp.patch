@@ -5,7 +5,7 @@
    return FontVisibility(level);
  }
 +
-+// Folio: font farbling seed = random per-session secret mixed with the site (same idea as Brave's session token + eTLD+1).
++// Dutil: font farbling seed = random per-session secret mixed with the site (same idea as Brave's session token + eTLD+1).
 +#include "mozilla/RandomNum.h"
 +#include "mozilla/HashFunctions.h"
 +#include "prtime.h"

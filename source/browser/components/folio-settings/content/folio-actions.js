@@ -1,4 +1,4 @@
-/* Folio actions that Zen has on keys: copy the page link (also as Markdown), close all unpinned tabs, pin or unpin a tab,
+/* Dutil actions that Zen has on keys: copy the page link (also as Markdown), close all unpinned tabs, pin or unpin a tab,
    show history. Plus FolioToast: the small animated notice at the top right ("Copied current URL!"). The keys live in
    browser-sets.inc.xhtml (key_folio*), are listed in Settings > Keyboard Shortcuts, and can be changed there. */
 (() => {
@@ -126,9 +126,9 @@
     c.addEventListener("command", fn);
     set.append(c);
   };
-  mk("Folio:CopyURL", () => FolioActions.copyURL(false));
-  mk("Folio:CopyURLMarkdown", () => FolioActions.copyURL(true));
-  mk("Folio:CloseUnpinned", () => FolioActions.closeUnpinned());
-  mk("Folio:TogglePin", () => FolioActions.togglePin());
-  mk("Folio:ToggleHistory", () => FolioActions.toggleHistory());
+  mk("Dutil:CopyURL", () => FolioActions.copyURL(false));
+  mk("Dutil:CopyURLMarkdown", () => FolioActions.copyURL(true));
+  mk("Dutil:CloseUnpinned", () => FolioActions.closeUnpinned());
+  mk("Dutil:TogglePin", () => FolioActions.togglePin());
+  mk("Dutil:ToggleHistory", () => FolioActions.toggleHistory());
 })();

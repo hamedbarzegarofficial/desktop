@@ -3,7 +3,7 @@
 @@ -1,4 +1,4 @@
  ;!@Install@!UTF-8!
 -Title="Mozilla Firefox"
-+Title="Folio"
++Title="Dutil"
  RunProgram="setup.exe"
  ;!@InstallEnd@!
 \ No newline at end of file

@@ -1,4 +1,4 @@
-/* Folio keyboard shortcuts: every shortcut of the browser in one list, each one changeable, clearable and resettable
+/* Dutil keyboard shortcuts: every shortcut of the browser in one list, each one changeable, clearable and resettable
    (Settings > Keyboard Shortcuts). Changes are kept in the pref folio.keys.overrides = { keyId: {key|keycode, modifiers} | {off:true} }.
    Firefox reads its <key> elements once and caches them, so a change is applied by replacing the whole <keyset> with a copy
    (the way Zen does it). Defaults are read from the live elements at startup, so they follow the platform (Ctrl or Cmd). */
@@ -24,7 +24,7 @@
     ["key_folioSplitLayout", "Split view: change layout (side by side, stacked, grid)", 1],
     ["key_folioSplitRotate", "Split view: swap or rotate the tabs", 1],
     ["key_folioSplitFocusNext", "Split view: go to the next tab in the split", 1],
-    ["key_folioLittleKeep", "Little Folio: keep this link", 1], ["key_folioLittleLater", "Little Folio: save it for later", 1],
+    ["key_folioLittleKeep", "Little Dutil: keep this link", 1], ["key_folioLittleLater", "Little Dutil: save it for later", 1],
     ["key_newNavigatorTab", "New tab", 1], ["key_close", "Close tab", 1], ["key_restoreLastClosedTabOrWindowOrSession", "Reopen closed tab", 1],
     ["key_duplicateTab", "Duplicate tab", 1], ["key_toggleMute", "Mute or unmute tab", 1], ["key_showAllTabs", "Show all tabs", 1],
     ["key_searchTabs", "Search tabs", 1],
@@ -52,15 +52,15 @@
     ["key_webconsole", "Web console", 6], ["key_jsdebugger", "Debugger", 6], ["key_netmonitor", "Network", 6], ["key_styleeditor", "Style editor", 6],
     ["key_performance", "Performance", 6], ["key_storage", "Storage", 6], ["key_dom", "DOM", 6], ["key_accessibility", "Accessibility", 6],
   ];
-  // Firefox's own sidebars are not used in Folio; hidden from the list.
-  // Folio's own defaults where Zen's keys take over a Firefox one (the Firefox action moves, nothing is lost).
+  // Firefox's own sidebars are not used in Dutil; hidden from the list.
+  // Dutil's own defaults where Zen's keys take over a Firefox one (the Firefox action moves, nothing is lost).
   // null = no default shortcut. Reset in Settings goes back to these.
   const FOLIO_DEFAULTS = {
-    key_search: null,                                                // Ctrl+K is the command bar (Folio has no separate search box)
+    key_search: null,                                                // Ctrl+K is the command bar (Dutil has no separate search box)
     key_inspector: { key: "C", modifiers: "accel,alt" },            // Ctrl+Shift+C is "copy current URL" now
     key_webconsole: { key: "K", modifiers: "accel,alt" },           // Ctrl+Shift+K is "close all unpinned tabs"
     bookmarkAllTabsKb: { key: "D", modifiers: "accel,alt,shift" },  // Ctrl+Shift+D is "pin or unpin tab"
-    viewOpenTabsSidebarKb: null,                                    // Firefox's own sidebar is not used in Folio
+    viewOpenTabsSidebarKb: null,                                    // Firefox's own sidebar is not used in Dutil
     key_addTabSplitView: { key: "V", modifiers: "accel,alt" },
     key_separateTabSplitView: { key: "U", modifiers: "accel,alt" },
     key_folioSplitRotate: { key: "X", modifiers: "accel,alt" },     // was Ctrl+Alt+R, which "Rename this space" already had (it never ran)

@@ -1,4 +1,4 @@
-// The Pulsoicon icons Folio uses (ISC license, see LICENSE.txt). Add an icon: copy its file into icons/ and list it here + in jar.mn.
+// The Pulsoicon icons Dutil uses (ISC license, see LICENSE.txt). Add an icon: copy its file into icons/ and list it here + in jar.mn.
 import { Settings } from "./icons/settings.mjs";
 import { Download } from "./icons/download.mjs";
 import { Clock } from "./icons/clock.mjs";

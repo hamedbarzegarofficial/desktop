@@ -2,8 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Parent side of Folio's cosmetic filtering (see FolioCosmeticChild.sys.mjs): asks Firefox's native filter engine
- * (ContentClassifierService, "test_block" = Folio's lists) for the page's hide rules. Honors the shield's
+/* Parent side of Dutil's cosmetic filtering (see FolioCosmeticChild.sys.mjs): asks Firefox's native filter engine
+ * (ContentClassifierService, "test_block" = Dutil's lists) for the page's hide rules. Honors the shield's
  * "turn off protection for this site" (ContentBlockingAllowList). */
 
 const lazy = {};

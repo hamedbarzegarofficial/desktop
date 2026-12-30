@@ -1,4 +1,4 @@
-/* Folio Settings > AI > Agents: shares the Mods page's buttons, switches and headings */
+/* Dutil Settings > AI > Agents: shares the Mods page's buttons, switches and headings */
 .pane:has(.agents.one) > :not(:has(.agents)), .card:has(> .agents.one) > :not(.agents) { display: none; } /* one agent open: only that agent */
 .content:has(.agents.one) .searchbar { display: none; }
 .agents { padding: 14px 20px 20px; } .agents.one { padding: 0; }

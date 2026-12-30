@@ -1,4 +1,4 @@
-/* Folio Settings > AI > Agents. Everything real happens in FolioAgents.sys.mjs; this page shows it. Uses el(), mk(), prefs from about-folio.js / folio-mods-page.js. */
+/* Dutil Settings > AI > Agents. Everything real happens in FolioAgents.sys.mjs; this page shows it. Uses el(), mk(), prefs from about-folio.js / folio-mods-page.js. */
 const { FolioAgents } = ChromeUtils.importESModule("resource:///modules/FolioAgents.sys.mjs");
 const DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], DAYNAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const GLYPH = { custom: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>', left: '<path d="m15 18-6-6 6-6"/>' }; // Lucide, ISC
@@ -50,7 +50,7 @@ const agentsUi = {
   missing() {
     if (!FolioAgents.looked || FolioAgents.claude || FolioAgents.models.length) return null;
     const get = (name, url) => btn("mghost", name, () => browserWin()?.openTrustedLinkIn(url, "tab"));
-    return mk("section", "amiss", mk("div", "agrow", el("strong", null, "Agents need an AI to think with"), el("span", "asub", "Claude Code with your own account, or a model on this computer. Folio found neither running.")),
+    return mk("section", "amiss", mk("div", "agrow", el("strong", null, "Agents need an AI to think with"), el("span", "asub", "Claude Code with your own account, or a model on this computer. Dutil found neither running.")),
       btn("mcta", "Look again", async () => { await FolioAgents.findBrains(); this.sig = ""; this.sync(); }), get("Claude Code", "https://claude.com/claude-code"), get("Ollama", "https://ollama.com/download"), get("LM Studio", "https://lmstudio.ai"));
   },
   make(kind) { const a = FolioAgents.add(kind); this.open = a.id; this.sig = ""; this.sync(); },
@@ -77,7 +77,7 @@ const agentsUi = {
     for (const m of FolioAgents.models) brain.append(new Option(m.name + " (on this computer)", m.id));
     if (now && !FolioAgents.models.some(m => m.id === now)) brain.append(new Option(now.split("|").pop() + " (not running)", now));
     brain.value = now; brain.addEventListener("change", () => { a.brain = brain.value; FolioAgents.save(); });
-    // Folio only sees a model whose app is open, so say when none is (2026-12-23: "or only claude code?!")
+    // Dutil only sees a model whose app is open, so say when none is (2026-12-23: "or only claude code?!")
     const off = now ? !FolioAgents.models.some(m => m.id === now) : !!FolioAgents.claude && !FolioAgents.models.length;
     const again = btn("mghost", "Look again", async () => { again.disabled = true; again.textContent = "Looking…"; await FolioAgents.findBrains(); this.sig = ""; this.sync(); });
     const think = mk("div", "abrain", brain, FolioAgents.looked && off ? mk("div", "abrain-off", el("span", null, "Local AI: not running"), again) : null);

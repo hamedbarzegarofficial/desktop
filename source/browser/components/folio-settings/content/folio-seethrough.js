@@ -1,4 +1,4 @@
-/* Folio: See-through window (Zen-style transparency).
+/* Dutil: See-through window (Zen-style transparency).
    The window itself is transparent; the OS (Hyprland/KDE blur, Windows Mica/Acrylic) blurs what is behind it.
    Two tint layers: the whole window at "sidebar opacity", and the page card on top, sized so that the page's
    TOTAL opacity equals "page opacity" (never less than the sidebar's, like Zen).
@@ -19,7 +19,7 @@
   }
 
   // Can the OS blur behind the window? Windows needs 11 (build 22621+, Mica/Acrylic) AND "Transparency effects" on.
-  // Otherwise a see-through window is a half-invisible one, so Folio stays solid and says why in Settings.
+  // Otherwise a see-through window is a half-invisible one, so Dutil stays solid and says why in Settings.
   function osBlurOk() {
     if (AppConstants.platform !== "win") return true;
     try {
@@ -44,7 +44,7 @@
     let reduce = false;
     try { reduce = window.matchMedia("(prefers-reduced-transparency: reduce)").matches; } catch (e) {}
     root.toggleAttribute("folio-seethrough-fake", AppConstants.platform === "win" && prefs.getBoolPref(P, false) && !on && !reduce);
-    // Transparent Zen's look (2026-11-26, Sammy: "Folio is VERY white, and very dark in dark mode"): thin glass that keeps
+    // Transparent Zen's look (2026-11-26, Sammy: "Dutil is VERY white, and very dark in dark mode"): thin glass that keeps
     // the wallpaper's colors, tinted with the space color, in both modes. The old light floor (72/82% white) washed the
     // wallpaper out and the old dark page (62% black) buried it. Light keeps a small floor so dark text still reads.
     const light = root.hasAttribute("folio-light");
@@ -68,7 +68,7 @@
     // Tell every open page (their processes do not see pref changes).
     try {
       for (const b of gBrowser.browsers) {
-        try { b.browsingContext?.currentWindowGlobal?.getActor("FolioSeeThrough").sendAsyncMessage("Folio:SeeThrough"); } catch (e) { /* page without the actor: about:, chrome, file */ }
+        try { b.browsingContext?.currentWindowGlobal?.getActor("FolioSeeThrough").sendAsyncMessage("Dutil:SeeThrough"); } catch (e) { /* page without the actor: about:, chrome, file */ }
       }
     } catch (e) { /* tabbrowser not ready yet: pages read the pref when they load */ }
 

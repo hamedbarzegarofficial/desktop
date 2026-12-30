@@ -4,7 +4,7 @@
    }
  
    /**
-+   * Folio: turn overflow handling off while the toolbar sits in the sidebar (its buttons wrap
++   * Dutil: turn overflow handling off while the toolbar sits in the sidebar (its buttons wrap
 +   * onto rows there instead of spilling into the overflow menu), and back on at the top.
 +   *
 +   * @param {boolean} aEnabled

@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Little Folio's window (see FolioLittle.sys.mjs). A normal browser window with [folio-little] set (browser-init.js): the sidebar
+/* Little Dutil's window (see FolioLittle.sys.mjs). A normal browser window with [folio-little] set (browser-init.js): the sidebar
  * and toolbars are hidden (browser-shared.css) and this bar takes their place: the cards, Later, Keep in <space>. */
 var FolioLittleWindow = {
   ready: false,
@@ -12,7 +12,7 @@ var FolioLittleWindow = {
 
   init() {
     const set = document.getElementById("mainCommandSet") || document.querySelector("commandset");
-    for (const [id, run] of [["Folio:LittleKeep", () => this.keep()], ["Folio:LittleLater", () => this.later()]]) {
+    for (const [id, run] of [["Dutil:LittleKeep", () => this.keep()], ["Dutil:LittleLater", () => this.later()]]) {
       if (document.getElementById(id)) continue;
       const c = document.createXULElement("command"); c.id = id;
       if (!this.on) c.setAttribute("disabled", "true");
@@ -134,7 +134,7 @@ var FolioLittleWindow = {
 };
 window.FolioLittleWindow = FolioLittleWindow;
 {
-  const go = () => { try { FolioLittleWindow.init(); } catch (e) { console.error("Little Folio:", e); } };
+  const go = () => { try { FolioLittleWindow.init(); } catch (e) { console.error("Little Dutil:", e); } };
   if (window.gBrowserInit?.delayedStartupFinished) go();
   else {
     const o = s => { if (s === window) { Services.obs.removeObserver(o, "browser-delayed-startup-finished"); go(); } };

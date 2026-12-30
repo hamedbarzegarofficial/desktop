@@ -4,7 +4,7 @@
    "browser.netError.illustration.enabled",
    true
  );
-+// Folio (2026-12-05): the error page shows the new tab's F, tinted with the window's accent (folio.ui.palette).
++// Dutil (2026-12-05): the error page shows the new tab's F, tinted with the window's accent (folio.ui.palette).
 +const FOLIO_ACCENT = (() => {
 +  try {
 +    const c = JSON.parse(RPMGetStringPref("folio.ui.palette") || "{}").accent;

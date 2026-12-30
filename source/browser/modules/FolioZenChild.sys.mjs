@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Folio "Zen" (2026-11-25; the element zapper from Sammy's Zen reference video, renamed "Zen" by Sammy): hide any part
+/* Dutil "Zen" (2026-11-25; the element zapper from Sammy's Zen reference video, renamed "Zen" by Sammy): hide any part
  * of a page. In Zen mode, hovering outlines an element and a click makes it shrink and fade away; a pill at the bottom
  * ("✕ 2 · Click to Unzen") lists what's hidden: hovering a chip shows that element again in place, clicking brings it
  * back for good. Hidden elements are remembered per site (FolioZenParent) and hidden at document start through a USER
@@ -20,7 +20,7 @@ export class FolioZenChild extends JSWindowActorChild {
   // up scrolling. Only clearly sideways movement counts; one swipe = one space (cooldown).
   // Shift + scroll (up/down) switches spaces, like Zen (Sammy, 2026-11-25; replaced the swipe/gesture). The page only
   // reports the scroll; the browser window draws the accent line and decides. PASSIVE: it never holds up scrolling.
-  // Folio sets mousewheel.with_shift.action = 0, so Shift + scroll no longer scrolls pages sideways.
+  // Dutil sets mousewheel.with_shift.action = 0, so Shift + scroll no longer scrolls pages sideways.
   watchSwipe() {
     const win = this.contentWindow;
     if (!win || this.browsingContext.parent) return;

@@ -11,7 +11,7 @@
 // alternate id strings with objects. A space's newContainerIDs pairs {pinned}/{unpinned} markers with container ids; an
 // item has id, parentID, childrenIds, title and, for a tab, data.tab.savedURL/savedTitle. Favorites (the icon grid) sit in
 // a container listed in topAppsContainerIDs: imported as Essentials when present, skipped when not.
-// Arc spaces become Folio spaces, Arc folders become Folio folders (nested ones flattened as "Parent / Child"), pinned tabs
+// Arc spaces become Dutil spaces, Arc folders become Dutil folders (nested ones flattened as "Parent / Child"), pinned tabs
 // become lazy tabs (they load only when opened: no memory or data spent on import). Importing twice adds nothing twice.
 const FolioArc = {
   async findFile() {
@@ -76,7 +76,7 @@ const FolioArc = {
     const asTab = (i) => {
       const t = i?.data?.tab;
       if (!t?.savedURL || !/^https?:/i.test(t.savedURL)) return null;
-      // A tab renamed in Arc has its own title next to the page's savedTitle: keep that name in Folio (Rename tab).
+      // A tab renamed in Arc has its own title next to the page's savedTitle: keep that name in Dutil (Rename tab).
       return { url: t.savedURL, title: i.title || t.savedTitle || t.savedURL, ...(i.title && i.title !== t.savedTitle ? { name: i.title } : {}) };
     };
     // A container's tabs and folders; nested folders flattened into "Parent / Child".
@@ -171,7 +171,7 @@ const FolioArc = {
   },
 
   // ---- Icons for what was imported (2026-12-11) ----
-  // A fresh Folio has never visited these sites, so its icon store is empty: Essentials showed letters ("M", "C") and
+  // A fresh Dutil has never visited these sites, so its icon store is empty: Essentials showed letters ("M", "C") and
   // imported tabs a blank square until opened. Each SITE is asked once for its own icon (the icon its home page names,
   // else /favicon.ico; no cookies sent, no third-party icon service), shrunk to 64 px and kept as a data: URL, so it
   // survives sleeping tabs and restarts. Sites that don't answer within 8 s keep the letter.
@@ -208,7 +208,7 @@ const FolioArc = {
         const c = document.createElement("canvas"); c.width = c.height = 64;
         const g = c.getContext("2d");
         g.drawImage(img, 0, 0, 64, 64);
-        // A near-black logo (GitHub's) vanishes on Folio's dark tiles: put it on a white circle, like app launchers do.
+        // A near-black logo (GitHub's) vanishes on Dutil's dark tiles: put it on a white circle, like app launchers do.
         const px = g.getImageData(0, 0, 64, 64).data;
         let sum = 0, n = 0;
         for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 128) { sum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]; n++; }
@@ -229,7 +229,7 @@ const FolioArc = {
     const html = await get(origin + "/", "text");
     if (html) {
       const doc = new DOMParser().parseFromString(html, "text/html");
-      // Sites offer light and dark icons (media="(prefers-color-scheme: dark)"): take the ones meant for how Folio looks now.
+      // Sites offer light and dark icons (media="(prefers-color-scheme: dark)"): take the ones meant for how Dutil looks now.
       const fits = (l) => { const m = l.getAttribute("media"); try { return !m || window.matchMedia(m).matches; } catch (e) { return true; } };
       const links = [...doc.querySelectorAll("link[rel][href]")].filter(l => /(^|\s)(icon|apple-touch-icon)(\s|$)/i.test(l.getAttribute("rel")) && fits(l));
       const score = (l) => {

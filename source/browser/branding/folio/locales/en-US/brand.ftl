@@ -16,12 +16,12 @@
 ## For further details, consult:
 ## https://mozilla-l10n.github.io/styleguides/mozilla_general/#brands-copyright-and-trademark
 
--brand-shorter-name = Folio
--brand-short-name = Folio
--brand-shortcut-name = Folio
--brand-full-name = Folio
+-brand-shorter-name = Dutil
+-brand-short-name = Dutil
+-brand-shortcut-name = Dutil
+-brand-full-name = Dutil
 # This brand name can be used in messages where the product name needs to
 # remain unchanged across different versions (Nightly, Beta, etc.).
--brand-product-name = Folio
--vendor-short-name = Mozilla
+-brand-product-name = Dutil
+-vendor-short-name = Dutil
 trademarkInfo = { " " }

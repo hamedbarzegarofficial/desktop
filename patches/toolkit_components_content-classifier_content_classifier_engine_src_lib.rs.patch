@@ -5,7 +5,7 @@
          .collect();
  
 -    let engine = Engine::from_rules(rules_vec, etp_engine::lists::ParseOptions::default());
-+    // Folio: its own lists (uBlock's defaults, marked by the "! folio-resources-file:" line) are trusted like uBlock
++    // Dutil: its own lists (uBlock's defaults, marked by the "! folio-resources-file:" line) are trusted like uBlock
 +    // trusts its own lists, so their trusted scriptlets (YouTube fixes) apply. Mozilla's tracker lists stay default.
 +    let folio = rules_vec.iter().any(|r| r.starts_with("! folio-resources-file: "));
 +    let opts = if folio {
@@ -25,7 +25,7 @@
      }
  }
 +
-+// ---- Folio (2026-11-24): cosmetic filtering for the built-in ad blocker ----
++// ---- Dutil (2026-11-24): cosmetic filtering for the built-in ad blocker ----
 +// Lists are newline-joined (CSS selectors never contain a newline), so no JSON dependency is needed.
 +
 +fn folio_join(set: &std::collections::HashSet<String>) -> String {
@@ -88,7 +88,7 @@
 +    NS_OK
 +}
 +
-+/// Folio: load scriptlet/redirect resources (Brave's adblock-resources JSON format) from a local file into the
++/// Dutil: load scriptlet/redirect resources (Brave's adblock-resources JSON format) from a local file into the
 +/// engine, so `url_cosmetic_resources` can return injected scriptlet code (YouTube / anti-adblock fixes).
 +#[no_mangle]
 +pub unsafe extern "C" fn content_classifier_engine_use_resources_file(

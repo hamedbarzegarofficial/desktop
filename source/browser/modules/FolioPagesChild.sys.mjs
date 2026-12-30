@@ -1,4 +1,4 @@
-/* Folio Pages actor, page half (2026-12-01). On every http(s) page (and frame) it asks the browser what this page needs and
+/* Dutil Pages actor, page half (2026-12-01). On every http(s) page (and frame) it asks the browser what this page needs and
  * does only that:
  *   css  a ready-made stylesheet for a known site: applied as an author-level sheet (no script, no <style> tag, CSP-proof);
  *   dr   everything else: Dark Reader, loaded into a sandbox only now (the old add-on put it in every page);
@@ -28,8 +28,8 @@ export class FolioPagesChild extends JSWindowActorChild {
   async #init() {
     const win = this.contentWindow;
     if (!win || !win.document) return;
-    // addons.mozilla.org says "Add to Firefox" on its install buttons. Folio is the browser installing it, so the button
-    // says "Add to Folio" (Sammy, 2026-12-13). Only the button labels change; the page and the install itself are untouched.
+    // addons.mozilla.org says "Add to Firefox" on its install buttons. Dutil is the browser installing it, so the button
+    // says "Add to Dutil" (Sammy, 2026-12-13). Only the button labels change; the page and the install itself are untouched.
     if (win.location.hostname === "addons.mozilla.org" && win === win.top) this.#amoLabels(win);
     const token = ++this.#token;
     let res;
@@ -40,7 +40,7 @@ export class FolioPagesChild extends JSWindowActorChild {
     this.#clear(false);
     if (!res || res.mode === "off") return;
     if (res.mode === "wa") return this.#runWa(res.theme);
-    // A light page (Folio on a light look, or a light desktop) keeps its own look: these are dark styles.
+    // A light page (Dutil on a light look, or a light desktop) keeps its own look: these are dark styles.
     if (win.matchMedia("(prefers-color-scheme: light)").matches) return;
     if (res.mode === "css") {
       this.#sheetFrom("data:text/css;charset=utf-8," + encodeURIComponent(res.css.replace(/@import[^;]+;/g, "")));
@@ -55,7 +55,7 @@ export class FolioPagesChild extends JSWindowActorChild {
       const it = win.document.createTreeWalker(root, win.NodeFilter.SHOW_TEXT);
       for (let n = it.nextNode(); n; n = it.nextNode()) {
         if (/\b(?:to|from) Firefox\b/.test(n.data) && n.parentElement?.closest("button, a, [role=button]")) {
-          n.data = n.data.replace(/\b(to|from) Firefox\b/g, "$1 Folio");
+          n.data = n.data.replace(/\b(to|from) Firefox\b/g, "$1 Dutil");
         }
       }
     };
@@ -78,11 +78,11 @@ export class FolioPagesChild extends JSWindowActorChild {
     const next = css ? "data:text/css;charset=utf-8," + encodeURIComponent(css) : null, U = this.contentWindow.windowUtils;
     if (next === this.#mod) return;
     const old = this.#mod; this.#mod = next;
-    try { if (next) U.loadSheetUsingURIString(next, AUTHOR); } catch (e) { console.warn("Folio Mods sheet:", e); }
+    try { if (next) U.loadSheetUsingURIString(next, AUTHOR); } catch (e) { console.warn("Dutil Mods sheet:", e); }
     try { if (old) U.removeSheetUsingURIString(old, AUTHOR); } catch (e) {}
   }
   #sheetFrom(uri) {
-    try { this.contentWindow.windowUtils.loadSheetUsingURIString(uri, AUTHOR); this.#sheet = { uri }; } catch (e) { console.warn("Folio Pages sheet:", e); }
+    try { this.contentWindow.windowUtils.loadSheetUsingURIString(uri, AUTHOR); this.#sheet = { uri }; } catch (e) { console.warn("Dutil Pages sheet:", e); }
   }
   // ---- contrast guard (2026-12-16, Sammy: "no styling bugs whatsoever") ------------------------------------------------
   // A hand-made site theme can only cover what its author saw: Gmail with a picture theme left a dark editor in a white
@@ -209,7 +209,7 @@ export class FolioPagesChild extends JSWindowActorChild {
       Services.scriptloader.loadSubScript(RES + "lib/darkreader.js", sb);
       Services.scriptloader.loadSubScript(RES + "dr-glue.js", sb);
       this.#dr = sb;
-    } catch (e) { console.warn("Folio Pages Dark Reader:", e); }
+    } catch (e) { console.warn("Dutil Pages Dark Reader:", e); }
   }
 
   // ---- WhatsApp ----
@@ -225,7 +225,7 @@ export class FolioPagesChild extends JSWindowActorChild {
         sb);
       Services.scriptloader.loadSubScript(SKIN + "content.js", sb);
       this.#wa = { sb, state };
-    } catch (e) { console.warn("Folio Pages WhatsApp:", e); }
+    } catch (e) { console.warn("Dutil Pages WhatsApp:", e); }
   }
   #pushWa(theme) {
     const { sb, state } = this.#wa;

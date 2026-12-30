@@ -1,4 +1,4 @@
-/* Folio Settings > Mods (design approved 2026-12-20) */
+/* Dutil Settings > Mods (design approved 2026-12-20) */
 .pane:has(.mods:not(.agents)) { max-width: 1120px; }
 .content:has(.mods:not(.agents)) .searchbar, .pane:has(.mods:not(.agents)) > .pane-title { display: none; }
 .mods { --mink: #101014; --out: cubic-bezier(.2, .8, .2, 1); }

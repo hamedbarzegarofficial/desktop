@@ -5,7 +5,7 @@
          control: "moz-fieldset",
          l10nId: "account-disabled-group",
 -        iconSrc: "chrome://browser/skin/preferences/mozilla-logo.svg",
-+        iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg", // Folio 2026-12-15: no Mozilla "m" logo on the Account card
++        iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg", // Dutil 2026-12-15: no Mozilla "m" logo on the Account card
          supportPage: "managed-browser-firefox",
          headingLevel: 2,
        },
@@ -14,7 +14,7 @@
      l10nId: "account-group-label2",
      headingLevel: 2,
 -    iconSrc: "chrome://browser/skin/preferences/mozilla-logo.svg",
-+    iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg", // Folio 2026-12-15: no Mozilla "m" logo on the Account card
++    iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg", // Dutil 2026-12-15: no Mozilla "m" logo on the Account card
      hidden: !accountsEnabled,
      items: [
        {

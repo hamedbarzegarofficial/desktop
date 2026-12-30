@@ -1,4 +1,4 @@
-/* Folio background music + the sidebar's sound button (2026-11-27, Sammy: "calm background music, all ten
+/* Dutil background music + the sidebar's sound button (2026-11-27, Sammy: "calm background music, all ten
    tracks, my own tracks with an editor, volumes for everything, a quick on/off button like the settings button").
    Off by default. Prefs:
      folio.music.enabled / folio.music.volume (0-100) / folio.music.track (track id, or "shuffle")
@@ -7,7 +7,7 @@
      folio.sounds.master (0-100)                         scales typing sounds and music together
    Playback streams the file (an <audio> element through a gain node, not a decoded buffer: a 4-minute track decoded is
    ~90 MB). Two players take turns, so the end of a track (or a loop) crossfades into the next with no gap.
-   Only one window plays (the oldest open one); the music fades out while any tab plays sound or no Folio window is
+   Only one window plays (the oldest open one); the music fades out while any tab plays sound or no Dutil window is
    focused, and fades back in after. Built-in tracks: CC0, from OpenGameArt (music/SOURCES in the repo). */
 "use strict";
 
@@ -84,11 +84,11 @@ var FolioMusic = {
     next.el.src = track.url;
     try {
       await new Promise((res, rej) => { next.el.onloadedmetadata = res; next.el.onerror = () => rej(new Error("cannot play " + track.name)); });
-    } catch (err) { console.warn("Folio music:", err); return; }
+    } catch (err) { console.warn("Dutil music:", err); return; }
     const end = e.end > 0 ? Math.min(e.end, next.el.duration) : next.el.duration;
     next.el.currentTime = Math.min(e.start || 0, Math.max(0, end - 1));
     next.g.gain.value = 0;
-    await next.el.play().catch((err) => console.warn("Folio music:", err));
+    await next.el.play().catch((err) => console.warn("Dutil music:", err));
     this.ramp(next.g.gain, 1, Math.max(fadeIn ?? e.fadeIn, 0.05));
     this.ramp(prev.g.gain, 0, this.XFADE);
     setTimeout(() => { if (prev !== this._players[this._cur]) prev.el.pause(); }, this.XFADE * 1000 + 100);
@@ -134,7 +134,7 @@ var FolioMusic = {
     }
     return oldest === window;
   },
-  // Quiet while a tab plays sound (any window), or while no Folio window is focused.
+  // Quiet while a tab plays sound (any window), or while no Dutil window is focused.
   shouldDuck() {
     if (this._previewing) return false;
     let focused = false;

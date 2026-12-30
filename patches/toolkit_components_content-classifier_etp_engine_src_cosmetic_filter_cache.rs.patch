@@ -5,7 +5,7 @@
          let mut specific_hide_selectors = HashSet::new();
          let mut procedural_actions = HashSet::new();
 -        let mut script_injections = HashMap::<&str, PermissionMask>::new();
-+        // Folio 2026-12-04: a Vec keeps filter-list order. The HashMap gave a new random scriptlet order on every page load,
++        // Dutil 2026-12-04: a Vec keeps filter-list order. The HashMap gave a new random scriptlet order on every page load,
 +        // so the per-process compiled-script cache never hit and order-dependent scriptlets behaved differently per load.
 +        let mut script_injections: Vec<(&str, PermissionMask)> = Vec::new();
 +        let mut script_index = HashMap::<&str, usize>::new();

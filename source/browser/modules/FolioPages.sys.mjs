@@ -1,8 +1,8 @@
-/* Folio Pages, native (2026-12-01). Replaces the two built-in add-ons "Folio Pages" and "Folio Site Skins".
+/* Dutil Pages, native (2026-12-01). Replaces the two built-in add-ons "Dutil Pages" and "Dutil Site Skins".
  *
  * Why native: the add-ons cost an extension-process background page (Less, a color library, 36 compiled styles) plus Dark Reader
  * injected into EVERY frame of EVERY page. Here the pieces run only when needed and nothing stays resident:
- *   - the palette comes straight from Folio's own prefs (no bridge, no socket);
+ *   - the palette comes straight from Dutil's own prefs (no bridge, no socket);
  *   - a site's Catppuccin style is compiled on its first visit, in a throw-away windowless browser (~20-100 ms) and kept in memory;
  *   - a page only gets what it needs: a ready stylesheet (known sites), Dark Reader (everything else, loaded lazily),
  *     or the WhatsApp skin. See FolioPagesChild.sys.mjs.
@@ -20,7 +20,7 @@ const PREF_PAL = "folio.theme.palette";
 const PREF_SEE = "folio.seethrough.active";
 const PREF_ON = "folio.pages.enabled";
 const PREF_HOSTS = "folio.pages.disabledHosts";
-// With see-through but no palette published yet: a neutral silver, never Folio's old purple.
+// With see-through but no palette published yet: a neutral silver, never Dutil's old purple.
 const FALLBACK = { accent: "#d4d4d8", sidebarBg: "#16161a" };
 const SELF_THEMED = ["127.0.0.1"]; // sites that ship their own theme
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -92,7 +92,7 @@ export const FolioPages = {
       if (this._roles) { this._roles = null; this._rev = ""; this._blocks = new Map(); this._wa = null; }
       return;
     }
-    if (wall && !okColors(colors)) return; // Folio publishes the palette right after the wallpaper changes: wait for it
+    if (wall && !okColors(colors)) return; // Dutil publishes the palette right after the wallpaper changes: wait for it
     const own = okColors(colors) ? colors : FALLBACK;
     const rev = (wall || "desktop") + own.accent + own.sidebarBg;
     if (rev === this._rev) return;
@@ -111,7 +111,7 @@ export const FolioPages = {
       const roles = JSON.parse(await this._compiler(w => w.__folio.roles(own)));
       try { Services.prefs.setStringPref(PREF_ROLES_CACHE, JSON.stringify({ rev: rev + "|" + Services.appinfo.appBuildID, roles })); } catch (e) {}
       this._use(roles, own, rev);
-    } catch (e) { console.warn("Folio Pages: palette failed:", e); }
+    } catch (e) { console.warn("Dutil Pages: palette failed:", e); }
   },
 
   _use(roles, own, rev) {
@@ -236,7 +236,7 @@ export const FolioPages = {
     if (see) theme = { wallpaper: "", seethrough: true, colors: this._roles, image: "" };
     else {
       let image = "";
-      try { const bytes = await IOUtils.read(wall); image = await this._compiler(w => w.__folio.image(bytes)); } catch (e) { console.warn("Folio Pages: wallpaper image:", e); }
+      try { const bytes = await IOUtils.read(wall); image = await this._compiler(w => w.__folio.image(bytes)); } catch (e) { console.warn("Dutil Pages: wallpaper image:", e); }
       theme = { wallpaper: wall.split(/[\\/]/).pop(), seethrough: false, colors: this._roles, image };
     }
     this._wa = { rev: this._rev, theme };

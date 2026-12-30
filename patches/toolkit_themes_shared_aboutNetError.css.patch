@@ -5,7 +5,7 @@
    }
  }
 +
-+/* Folio (2026-11-26): the illustration is as big as the new tab's F (150 px), centered beside the text. */
++/* Dutil (2026-11-26): the illustration is as big as the new tab's F (150 px), centered beside the text. */
 +.felt-privacy-container { align-items: center; }
 +.img-container > img, .img-container > img.no-connection {
 +  width: 230px !important; height: auto; margin-block-start: 0 !important; margin-inline-end: 24px !important;
@@ -15,7 +15,7 @@
 +/* Centered in the page like the new tab's logo and clock. */
 +body.felt-privacy-body { justify-content: center !important; padding-block: 0 !important; }
 +
-+/* Folio (2026-12-05): like the new tab: the F (150 px, the window's accent) ABOVE the text, both centered.
++/* Dutil (2026-12-05): like the new tab: the F (150 px, the window's accent) ABOVE the text, both centered.
 +   Before, a fixed lavender/orange picture sat small and left of the text. */
 +.felt-privacy-container { flex-direction: column !important; align-items: center !important; }
 +.felt-privacy-container > .container { width: fit-content !important; max-width: min(640px, 92vw); }

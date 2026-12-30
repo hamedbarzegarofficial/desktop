@@ -1,4 +1,4 @@
-/* Folio settings. Left: categories and search. Right: one pane at a time.
+/* Dutil settings. Left: categories and search. Right: one pane at a time.
    Controls write prefs (the browser window reacts at once) or call the browser window's FolioSidebar. */
 const prefs = globalThis.Services?.prefs ?? ChromeUtils.importESModule("resource://gre/modules/Services.sys.mjs").Services.prefs;
 const SVC = globalThis.Services ?? ChromeUtils.importESModule("resource://gre/modules/Services.sys.mjs").Services;
@@ -203,7 +203,7 @@ function aboutCard() {
   const head = el("div", "about-head");
   const mark = el("div", "about-mark");
   const words = el("div", "about-words");
-  words.append(el("div", "about-name", "Folio"), el("div", "about-tag", "the web, collected"),
+  words.append(el("div", "about-name", "Dutil"), el("div", "about-tag", "the web, collected"),
     el("div", "about-ver", version ? `Version ${version} · built on Firefox ${version}` : "Built on Firefox"));
   head.append(mark, words);
   card.append(head);
@@ -214,8 +214,8 @@ function aboutCard() {
     return b;
   };
   // Support (2026-12-16, Sammy): one quiet line + link, never a popup.
-  card.append(el("div", "row-note", "Folio is made by one person, with no ads, tracking or investors. If it made your browser feel like home, you can help keep it going."),
-    open("Support Folio on Ko-fi", "https://ko-fi.com/sammynashed"),
+  card.append(el("div", "row-note", "Dutil is made by one person, with no ads, tracking or investors. If it made your browser feel like home, you can help keep it going."),
+    open("Support Dutil on Ko-fi", ""),
     open("Open source licenses", "about:license"), open("Troubleshooting information", "about:support"));
   return card;
 }
@@ -238,14 +238,14 @@ function communityCard(icon, title, text, label, url, qr) {
   sec.append(card);
   return sec;
 }
-// Someone who signed in to a Mozilla account before Folio Sync existed (nobody else sees that card).
+// Someone who signed in to a Mozilla account before Dutil Sync existed (nobody else sees that card).
 function mozillaSignedIn() { return !!prefs.getStringPref("services.sync.username", ""); }
 
 // Space routing list (folio-routing.js rules) + the space for links opened from other apps.
 function routesCard() {
   const F = folio();
   const card = el("div", "body");
-  if (!F) { card.append(el("div", "row-note", "Open a Folio window to manage routing.")); return card; }
+  if (!F) { card.append(el("div", "row-note", "Open a Dutil window to manage routing.")); return card; }
   const spaces = F.spaces();
   const nameOf = (id) => spaces.find(s => s.id === id)?.name || "(deleted space)";
   const read = () => { try { const a = JSON.parse(prefs.getStringPref("folio.routes", "[]")); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
@@ -255,7 +255,7 @@ function routesCard() {
   sel.className = "text-field";
   sel.setAttribute("aria-label", "Links from other apps open in");
   const cur = prefs.getStringPref("folio.routes.external", "little");
-  for (const [v, n] of [["little", "Little Folio"], ["", "The space I'm in"], ...spaces.map(s => [s.id, s.name])]) {
+  for (const [v, n] of [["little", "Little Dutil"], ["", "The space I'm in"], ...spaces.map(s => [s.id, s.name])]) {
     const o = document.createElement("option"); o.value = v; o.textContent = n; if (v === cur) o.selected = true; sel.append(o);
   }
   sel.addEventListener("change", () => prefs.setStringPref("folio.routes.external", sel.value));
@@ -315,7 +315,7 @@ function presetsCard() {
 function spacesCard() {
   const F = folio();
   const card = el("div", "body");
-  if (!F) { card.append(el("div", "row-note", "Open a Folio window to manage spaces.")); return card; }
+  if (!F) { card.append(el("div", "row-note", "Open a Dutil window to manage spaces.")); return card; }
   const list = F.spaces();
   for (const s of list) {
     const row = el("div", "row static");
@@ -354,7 +354,7 @@ function spacesCard() {
 function essentialsCard() {
   const F = folio();
   const card = el("div", "body");
-  if (!F) { card.append(el("div", "row-note pad", "Open a Folio window to manage Essentials.")); return card; }
+  if (!F) { card.append(el("div", "row-note pad", "Open a Dutil window to manage Essentials.")); return card; }
   // 2026-11-27 (Sammy: "scrambled"): name | address (cut with ... , full one on hover) | Remove, as a grid so a long
   // address can never run over the name. Remove redraws the list (it called a draw() that didn't exist here).
   const draw = () => {
@@ -380,12 +380,12 @@ function essentialsCard() {
   return card;
 }
 
-// Live privacy report: what Folio sends out right now, read from the real prefs.
+// Live privacy report: what Dutil sends out right now, read from the real prefs.
 function privacyCard() {
   const card = el("div", "body");
   const yes = (k) => prefs.getBoolPref(k, false);
   const rows = [
-    ["Telemetry, studies and crash reports", "Off. Folio sends nothing about how you use it.", !yes("datareporting.healthreport.uploadEnabled") && !yes("datareporting.policy.dataSubmissionEnabled") && !yes("app.shield.optoutstudies.enabled")],
+    ["Telemetry, studies and crash reports", "Off. Dutil sends nothing about how you use it.", !yes("datareporting.healthreport.uploadEnabled") && !yes("datareporting.policy.dataSubmissionEnabled") && !yes("app.shield.optoutstudies.enabled")],
     ["Ads and sponsored content", "Off. No sponsored tiles, no suggestion server.", !yes("browser.newtabpage.activity-stream.showSponsored") && !yes("browser.urlbar.quicksuggest.enabled")],
     ["Search suggestions", "Only the search engine you picked sees what you type, and only once you start typing.", true],
     ["Google Safe Browsing", "Off. It never worked in this build (no API key) and only pinged Google.", !yes("browser.safebrowsing.malware.enabled")],
@@ -442,7 +442,7 @@ function trackingCard() {
     (id) => prefs.setStringPref("browser.contentblocking.category", id),
   );
 }
-// Search engine icons (2026-11-26): shipped files for the engines Folio knows, else the disk cache, else Firefox's
+// Search engine icons (2026-11-26): shipped files for the engines Dutil knows, else the disk cache, else Firefox's
 // own icon or the site's favicon, fetched once and stored (also handed to the engine itself, so an engine you add gets
 // its icon in the address bar too).
 const ENGINE_FILES = {
@@ -496,7 +496,7 @@ function searchCard() {
   if (!engines) { note.textContent = "Search engines are not available here."; return card; }
   Promise.all([engines.getVisibleEngines(), engines.getDefault()]).then(async ([list, def]) => {
     // Every icon is resolved before the list shows, so they are all there at once. Known engines use the icons
-    // shipped with Folio (both Googles the same logo); the rest are fetched once and kept on disk (FolioBangs cache).
+    // shipped with Dutil (both Googles the same logo); the rest are fetched once and kept on disk (FolioBangs cache).
     const icons = await Promise.all(list.map((e) => Promise.race([engineIcon(e), new Promise((r) => setTimeout(() => r(null), 2500))])));
     card.replaceChildren();
     // Your engine first (2026-12-16, Sammy): the list followed Firefox's own order, Google on top.
@@ -714,17 +714,17 @@ function folioSyncCard() {
       const input = el("input", "folio-sync-code"); input.placeholder = "folio-sync:1:..."; input.spellcheck = false;
       const msg = el("div", "row-note pad");
       body.append(
-        button("Turn on Folio Sync", () => { FS.create(); draw(); }),
+        button("Turn on Dutil Sync", () => { FS.create(); draw(); }),
         el("div", "row-note pad", "Already on another device? Paste its code:"), input,
-        button("Join", () => { try { FS.join(input.value); draw(); } catch (e) { msg.textContent = "That isn't a Folio Sync code."; } }), msg);
+        button("Join", () => { try { FS.join(input.value); draw(); } catch (e) { msg.textContent = "That isn't a Dutil Sync code."; } }), msg);
       return;
     }
     const code = FS.pairingText();
-    const img = el("img", "folio-sync-qr"); img.src = QR.encodeToDataURI(code, "M").src; img.alt = "Folio Sync code";
+    const img = el("img", "folio-sync-qr"); img.src = QR.encodeToDataURI(code, "M").src; img.alt = "Dutil Sync code";
     const status = el("div", "row-note pad",
-      FS.status === "syncing" ? "Syncing..." : FS.status === "ok" ? `Synced ${ago(FS.lastSync)}` : FS.status.startsWith("error") ? "Can't reach sync right now. Folio keeps trying." : "Starting...");
+      FS.status === "syncing" ? "Syncing..." : FS.status === "ok" ? `Synced ${ago(FS.lastSync)}` : FS.status.startsWith("error") ? "Can't reach sync right now. Dutil keeps trying." : "Starting...");
     const shown = el("code", "folio-sync-text", code); shown.hidden = true;
-    body.append(img, el("div", "row-note pad", "Scan with Folio on your phone, or paste the code on another computer."), status,
+    body.append(img, el("div", "row-note pad", "Scan with Dutil on your phone, or paste the code on another computer."), status,
       button("Copy code", () => { Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper).copyString(code); }),
       button("Sync now", () => FS.syncNow()),
       button("Stop syncing on this computer", () => { FS.leave(); draw(); }));
@@ -753,7 +753,7 @@ function arcCard() {
   const body = el("div", "body");
   const win = browserWin();
   const A = win?.FolioArc;
-  if (!A) { body.append(el("div", "row-note pad", "Open a Folio window to import from Arc.")); return body; }
+  if (!A) { body.append(el("div", "row-note pad", "Open a Dutil window to import from Arc.")); return body; }
   const result = el("div", "row-note pad");
   const run = async (path) => {
     try {
@@ -800,7 +800,7 @@ const PANES = [
     { head: "Address bar", text: "Where the address bar opens when you use it.", custom: floatCard, search: "address bar url bar floating float spotlight center centered middle zen popup search box ctrl l ctrl t new tab" },
     { head: "Page size", text: "How big websites look. Bigger only for the sites you choose.", custom: zoomCard, search: "page size zoom scale text bigger smaller 125 percent" },
     { head: "Wallpaper theme", text: "Colors and a blurred sidebar, taken from an image.", custom: themeCard, search: "theme wallpaper colors accent blur" },
-    { head: "Wallpaper glass", text: "How the sidebar looks over your wallpaper. Clearer shows more of the picture; Folio still keeps the text readable at 100%.", search: "wallpaper glass blur tint sidebar clear frosted opacity", rows: [
+    { head: "Wallpaper glass", text: "How the sidebar looks over your wallpaper. Clearer shows more of the picture; Dutil still keeps the text readable at 100%.", search: "wallpaper glass blur tint sidebar clear frosted opacity", rows: [
       { kind: "range", when: wallpaperOn, label: "Tint", search: "tint darker clearer", min: 0, max: 200, step: 10, unit: "%",
         get: () => prefs.getIntPref("folio.wallpaper.tint", 90), set: (v) => prefs.setIntPref("folio.wallpaper.tint", v) },
       { kind: "range", when: wallpaperOn, label: "Blur", search: "blur frosted", min: 0, max: 60, step: 2, unit: "px",
@@ -809,7 +809,7 @@ const PANES = [
     ] },
     { head: "See-through window", text: "The whole window becomes glass and your desktop shows through, blurred. The sidebar is clearer than the page.", search: "see-through transparent transparency glass blur acrylic mica opacity translucent", rows: [
       { kind: "note", when: () => navigator.platform.startsWith("Win") && (matchMedia("(prefers-reduced-transparency: reduce)").matches || !(parseInt(Services.sysinfo.getProperty("build"), 10) >= 22621)),
-        text: "See-through needs Windows 11 with Transparency effects on (Windows Settings > Personalization > Colors). Until then Folio stays solid so nothing breaks." },
+        text: "See-through needs Windows 11 with Transparency effects on (Windows Settings > Personalization > Colors). Until then Dutil stays solid so nothing breaks." },
       prefSwitch("See-through window", "folio.seethrough", true, "see-through transparent glass"),
       { kind: "range", when: seeThroughOn, label: "Sidebar opacity", search: "sidebar opacity transparency", min: 0, max: 90, step: 5, unit: "%",
         get: () => prefs.getIntPref("folio.seethrough.sidebar", 15),
@@ -864,17 +864,17 @@ const PANES = [
   ] },
   { id: "mods", name: "Mods", icon: "mods", blocks: [{ head: "Mods", bare: true, custom: modsCard, search: "mods themes css community styles" }] },
   { id: "community", name: "Community", icon: "community", blocks: [
-    { head: "Folio on your phone", bare: true, search: "phone android mobile app apk community", custom: () => communityCard("android", "Folio on your phone",
-      "Your spaces, bookmarks and open tabs, on Android too. Scan the code with your phone's camera.", "Open the page", "https://folio-browser.github.io/#phone", true) },
-    { head: "Folio on Discord", bare: true, search: "discord community feedback bugs chat server", custom: () => communityCard("discord", "Folio on Discord",
-      "Ask for features, report bugs and talk to the person who makes Folio.", "Join the Discord", "https://discord.gg/NCdM68y3Xa") },
-    { head: "Support Folio", bare: true, search: "support donate ko-fi kofi chip in", custom: () => communityCard("kofi", "Support Folio",
-      "Folio is made by one person, with no ads, tracking or investors. If it made your browser feel like home, you can help keep it going.", "Support Folio on Ko-fi", "https://ko-fi.com/sammynashed") },
+    { head: "Dutil on your phone", bare: true, search: "phone android mobile app apk community", custom: () => communityCard("android", "Dutil on your phone",
+      "Your spaces, bookmarks and open tabs, on Android too. Scan the code with your phone's camera.", "Open the page", "https://github.com/hamedbarzegarofficial/desktop/#phone", true) },
+    { head: "Dutil on Discord", bare: true, search: "discord community feedback bugs chat server", custom: () => communityCard("discord", "Dutil on Discord",
+      "Ask for features, report bugs and talk to the person who makes Dutil.", "Join the Discord", "") },
+    { head: "Support Dutil", bare: true, search: "support donate ko-fi kofi chip in", custom: () => communityCard("kofi", "Support Dutil",
+      "Dutil is made by one person, with no ads, tracking or investors. If it made your browser feel like home, you can help keep it going.", "Support Dutil on Ko-fi", "") },
   ] },
   { id: "perf", name: "Performance", icon: "perf", blocks: [
     { head: "RAM limiter", bare: true, custom: () => gxLimiter("ram"), search: "performance memory ram limit limiter guard hibernate usage" },
     { head: "CPU limiter", bare: true, custom: () => gxLimiter("cpu"), search: "performance cpu limit limiter cap processor priority yield usage" },
-    { head: "Back and Forward", text: "How many pages Folio keeps ready in memory so Back and Forward are instant. Fewer pages = less memory. Pages beyond that load again when you go back to them.", search: "back forward cache bfcache pages memory", rows: [
+    { head: "Back and Forward", text: "How many pages Dutil keeps ready in memory so Back and Forward are instant. Fewer pages = less memory. Pages beyond that load again when you go back to them.", search: "back forward cache bfcache pages memory", rows: [
       { kind: "range", label: "Pages kept", search: "back forward cache pages", min: 0, max: 8, step: 1, unit: "",
         fmt: (v) => v === 0 ? "None" : v + (v === 1 ? " page" : " pages"),
         get: () => Math.max(0, prefs.getIntPref("browser.sessionhistory.max_total_viewers", 3)),
@@ -889,7 +889,7 @@ const PANES = [
       get search() { return "keyboard shortcuts keybinds hotkeys keys " + (browserWin()?.FolioKeys?.list().map((r) => r.name).join(" ") || ""); } },
   ] },
   { id: "sounds", name: "Sounds", icon: "sounds", blocks: [
-    { head: "Volume", text: "How loud Folio's sounds are.", custom: volumeCard, search: "volume sounds loud quiet master music typing" },
+    { head: "Volume", text: "How loud Dutil's sounds are.", custom: volumeCard, search: "volume sounds loud quiet master music typing" },
     { head: "Background music", text: "Calm music while you browse. Ten tracks, or your own.", custom: musicCard, search: "background music track songs ambient lofi own upload editor trim fade loop" },
     { head: "Typing sounds", text: "The sound of a real keyboard as you type.", custom: typingCard, search: "typing sounds keyboard click mechanical thock volume" },
   ] },
@@ -898,7 +898,7 @@ const PANES = [
     { head: "AI assistants", custom: aiCard, search: "ai assistant claude mcp agent automation control remote marionette webdriver chrome extension" },
   ] },
   { id: "sync", name: "Sync and import", icon: "sync", blocks: [
-    { head: "Folio Sync", text: "Your spaces, essentials, bookmarks, history and open tabs on all your devices. No account: devices pair with a code, and everything is encrypted before it leaves.", custom: folioSyncCard, search: "folio sync phone android devices pair qr code bookmarks spaces tabs history" },
+    { head: "Dutil Sync", text: "Your spaces, essentials, bookmarks, history and open tabs on all your devices. No account: devices pair with a code, and everything is encrypted before it leaves.", custom: folioSyncCard, search: "folio sync phone android devices pair qr code bookmarks spaces tabs history" },
     { head: "Mozilla account and sync", when: mozillaSignedIn, text: "Sign in to sync bookmarks, passwords and tabs between your devices.", rows: firefoxRows(["Account and sync", "sync"]), search: "account sync firefox" },
     { head: "Import from Arc", text: "Your Arc spaces, folders, pinned tabs and Favorites.", custom: arcCard, search: "arc import migrate spaces pinned tabs favorites the browser company" },
   ] },
@@ -907,26 +907,26 @@ const PANES = [
     { head: "My search shortcuts", text: "Your own bangs. Type !name and your search in the address bar. Put %s in the link where your words go.", custom: presetsCard, search: "search shortcuts presets bangs custom my own g2 prompt" },
     { head: "More search settings", text: "Search shortcuts, suggestions and other engines.", rows: firefoxRows(["Search settings", "search"]), search: "search engine" },
   ] },  { id: "privacy", name: "Privacy and security", icon: "privacy", blocks: [
-    { head: "Ad blocker", text: "Built into Folio: ads, trackers and annoyances blocked on every site, with no extension running in the background. Its lists update every few days.", search: "ad blocker ads ublock native built-in block trackers", rows: [
+    { head: "Ad blocker", text: "Built into Dutil: ads, trackers and annoyances blocked on every site, with no extension running in the background. Its lists update every few days.", search: "ad blocker ads ublock native built-in block trackers", rows: [
       prefSwitch("Block ads and trackers", "folio.blocker.enabled", true, "ad blocker ads native built-in"),
       prefSwitch("Hide cookie popups", "folio.blocker.cookieNotices", true, "cookie popup banner consent notice gdpr accept reject"),
       { kind: "note", text: "Hides the \"accept cookies\" popup and turns down optional cookies where it can. Your sign-ins stay." },
     ] },
     { head: "Adult sites", text: "Blocks adult websites. Switching it off takes effect 24 hours later, so a moment's temptation passes first. You can keep it on any time before then.", search: "adult porn nsfw parental block sites temptation", custom: adultCard },
-    { head: "What leaves your browser", text: "Folio is set up to send nothing to Mozilla.", custom: privacyCard, search: "privacy telemetry mozilla sync security" },
-    { head: "What Folio may download", text: "These are the only things that can reach Mozilla. Turn off either one and Folio stops connecting.", search: "security updates extension updates mozilla blocklist revocation download", rows: [
+    { head: "What leaves your browser", text: "Dutil is set up to send nothing to Mozilla.", custom: privacyCard, search: "privacy telemetry mozilla sync security" },
+    { head: "What Dutil may download", text: "These are the only things that can reach Mozilla. Turn off either one and Dutil stops connecting.", search: "security updates extension updates mozilla blocklist revocation download", rows: [
       prefSwitch("Security updates", "folio.safety.updates", true, "security updates revocation blocklist tracker lists mozilla"),
-      { kind: "note", text: "Certificate revocation, the add-on blocklist and tracker lists. Folio downloads the lists; nothing about you is sent except your IP address." },
+      { kind: "note", text: "Certificate revocation, the add-on blocklist and tracker lists. Dutil downloads the lists; nothing about you is sent except your IP address." },
       prefSwitch("Check my extensions for updates", "extensions.update.enabled", true, "extension add-on updates"),
       { kind: "note", text: "Tells addons.mozilla.org which extensions you have installed. Does nothing until you install one." },
     ] },
     { head: "Protected video", text: "Netflix, Spotify, Disney+ and other sites that lock their videos (DRM).", search: "drm widevine netflix spotify disney prime protected video streaming eme", rows: [
       prefSwitch("Play protected video", "media.eme.enabled", false, "drm widevine netflix protected video"),
-      { kind: "note", text: "Off until you need it: when a site asks, Folio offers to turn it on. Turning it on downloads Google's Widevine module once and keeps it updated (Folio asks Mozilla's update server which version to fetch). Off again, and Folio stops asking." + (navigator.platform.startsWith("Win") ? " On Windows, Netflix and similar sites also need a license from Google that Folio doesn't have yet." : "") },
+      { kind: "note", text: "Off until you need it: when a site asks, Dutil offers to turn it on. Turning it on downloads Google's Widevine module once and keeps it updated (Dutil asks Mozilla's update server which version to fetch). Off again, and Dutil stops asking." + (navigator.platform.startsWith("Win") ? " On Windows, Netflix and similar sites also need a license from Google that Dutil doesn't have yet." : "") },
     ] },
-    { head: "Folio updates", text: "New versions of Folio, with Firefox's security fixes.", search: "folio updates update new version check automatic upgrade", rows: [
-      prefSwitch("Check for Folio updates", "folio.updates.check", true, "folio updates check automatic new version"),
-      { kind: "note", text: "Every hour Folio reads one small file on folio-browser.github.io that names the newest version. Nothing about you is sent except your IP address. Updates are signed: Folio installs only files signed with Folio's own key." },
+    { head: "Dutil updates", text: "New versions of Dutil, with Firefox's security fixes.", search: "folio updates update new version check automatic upgrade", rows: [
+      prefSwitch("Check for Dutil updates", "folio.updates.check", true, "folio updates check automatic new version"),
+      { kind: "note", text: "Every hour Dutil reads one small file on folio-browser.github.io that names the newest version. Nothing about you is sent except your IP address. Updates are signed: Dutil installs only files signed with Dutil's own key." },
     ] },
     { head: "Web protections", text: "Safer by default. Switch one off only if a site you trust breaks.", search: "https only referrer query tracking global privacy control", rows: [
       prefSwitch("HTTPS-only mode", "dom.security.https_only_mode", true, "https only secure connection"),
@@ -939,14 +939,14 @@ const PANES = [
     { head: "Tracking protection", text: "Blocks trackers that follow you between sites.", custom: trackingCard, search: "tracking protection standard strict" },
     { head: "More privacy settings", text: "Cookies, site data, certificates and permissions.", rows: firefoxRows(["Privacy and security settings", "privacy"]), search: "security certificates" },
   ] },  { id: "passwords", name: "Passwords and autofill", icon: "passwords", blocks: [
-    { head: "Logins", text: "Folio can save the passwords you type.", rows: [
+    { head: "Logins", text: "Dutil can save the passwords you type.", rows: [
       boolPref("Save logins and passwords", "signon.rememberSignons", true, "passwords logins save"),
     ] },
     { head: "Autofill", text: "Fill in forms from what you saved.", rows: [
       boolPref("Addresses", "extensions.formautofill.addresses.enabled", true, "autofill addresses"),
       boolPref("Payment cards", "extensions.formautofill.creditCards.enabled", true, "autofill cards payment"),
     ] },
-    { head: "Saved passwords", text: "See, edit or delete the passwords Folio saved.", rows: firefoxRows(["Passwords and autofill settings", "passwordsAutofill"]), search: "passwords" },
+    { head: "Saved passwords", text: "See, edit or delete the passwords Dutil saved.", rows: firefoxRows(["Passwords and autofill settings", "passwordsAutofill"]), search: "passwords" },
   ] },
   { id: "downloads", name: "Downloads", icon: "downloads", blocks: [
     { head: "Save files to", text: "Where downloads go.", custom: downloadFolderCard, search: "downloads folder save files" },
@@ -955,7 +955,7 @@ const PANES = [
     ] },
   ] },
   { id: "tabsbrowsing", name: "Tabs and browsing", icon: "tabsbrowsing", blocks: [
-    { head: "Startup", text: "What Folio opens when it starts.", rows: [
+    { head: "Startup", text: "What Dutil opens when it starts.", rows: [
       { kind: "switch", label: "Open previous windows and tabs", search: "startup previous session restore",
         get: () => prefs.getIntPref("browser.startup.page", 1) === 3,
         set: (on) => prefs.setIntPref("browser.startup.page", on ? 3 : 1) },
@@ -977,13 +977,13 @@ const PANES = [
     { head: "Accessibility", text: "Text size, zoom and how pages are shown.", rows: firefoxRows(["Accessibility settings", "accessibility"]), search: "accessibility zoom text size" },
   ] },
   { id: "languages", name: "Languages", icon: "languages", blocks: [
-    { head: "Languages", text: "The language Folio and websites use.", rows: firefoxRows(["Language settings", "languages"]), search: "languages translation" },
+    { head: "Languages", text: "The language Dutil and websites use.", rows: firefoxRows(["Language settings", "languages"]), search: "languages translation" },
   ] },
   { id: "perms", name: "Permissions and data", icon: "perms", blocks: [
     { head: "Permissions and data", text: "Camera, microphone, location and site data.", rows: firefoxRows(["Permissions and site data", "permissionsData"]), search: "permissions site data cookies" },
   ] },
-  { id: "about", name: "About Folio", icon: "about", blocks: [
-    { head: "About Folio", text: "Version and licenses.", custom: aboutCard, search: "about version firefox support donate ko-fi" },
+  { id: "about", name: "About Dutil", icon: "about", blocks: [
+    { head: "About Dutil", text: "Version and licenses.", custom: aboutCard, search: "about version firefox support donate ko-fi" },
   ] },
   { id: "ext", name: "Extensions", icon: "ext", blocks: [
     { head: "Extensions", text: "Extensions from addons.mozilla.org.", rows: [externalRow("Extensions", "addons")], search: "extensions addons" },
@@ -992,7 +992,7 @@ const PANES = [
 
 // ---- Rendering --------------------------------------------------------------------------
 // A row that opens the matching page in Firefox's own settings (Zen's "Related settings" style).
-// These pages only open from here (preferences.js sends everyone else to Folio Settings).
+// These pages only open from here (preferences.js sends everyone else to Dutil Settings).
 function openPrefs(url) {
   const w = browserWin();
   if (!w) return;
@@ -1122,12 +1122,12 @@ function floatCard() {
   return wrap;
 }
 
-// Page size: the global default zoom (Firefox's own setting). 125% is Folio's recommended default.
+// Page size: the global default zoom (Firefox's own setting). 125% is Dutil's recommended default.
 function zoomCard() {
   const card = el("div", "body seg");
   const win = browserWin();
   const Z = win?.FolioZoom;
-  if (!Z) { card.append(el("div", "row-note pad", "Open a Folio window to change the page size.")); return card; }
+  if (!Z) { card.append(el("div", "row-note pad", "Open a Dutil window to change the page size.")); return card; }
   const VALUES = [1, 1.1, 1.25, 1.5, 1.75, 2];
   const draw = async () => {
     const now = Math.round((await Z.get()) * 100);
@@ -1183,7 +1183,7 @@ function zoomCard() {
   return card;
 }
 
-// AI assistants. 2026-12-18 (PLAN-claude-in-folio.md phase 1): Folio is the MCP server itself (FolioClaude.sys.mjs):
+// AI assistants. 2026-12-18 (PLAN-claude-in-folio.md phase 1): Dutil is the MCP server itself (FolioClaude.sys.mjs):
 // on/off at once (no restart), loopback + a secret key, no Marionette (no striped robot, no captchas).
 // "Add to Claude Code" runs `claude mcp add` for the person; the same line can be copied.
 function aiCard() {
@@ -1191,7 +1191,7 @@ function aiCard() {
   const P = "folio.ai.claude";
   const { FolioClaude } = ChromeUtils.importESModule("resource:///modules/FolioClaude.sys.mjs");
   FolioClaude.start();
-  body.append(switchRow({ kind: "switch", label: "Let Claude use Folio", search: "claude ai control mcp agent",
+  body.append(switchRow({ kind: "switch", label: "Let Claude use Dutil", search: "claude ai control mcp agent",
     get: () => prefs.getBoolPref(P, false),
     set: (on) => { prefs.setBoolPref(P, on); setTimeout(draw, 50); } }));
   const status = el("div", "ai-status");
@@ -1207,7 +1207,7 @@ function aiCard() {
       const res = await addToClaudeCode(FolioClaude);
       add.textContent = res.ok ? "Added" : "Copy the line instead";
       add.disabled = false;
-      if (!res.ok) console.warn("Folio Claude setup:", res.why);
+      if (!res.ok) console.warn("Dutil Claude setup:", res.why);
     });
     const copy = el("button", "row-btn", "Copy");
     copy.type = "button";
@@ -1285,7 +1285,7 @@ function trackColors(tr) {
 function musicCard() {
   const body = el("div", "body music-card");
   const win = browserWin();
-  if (!win?.FolioMusic) { body.append(el("div", "row-note pad", "Open a Folio window to play music.")); return body; }
+  if (!win?.FolioMusic) { body.append(el("div", "row-note pad", "Open a Dutil window to play music.")); return body; }
   const M = () => win.FolioMusic.leader();
   const player = el("div", "mp");
   const orb = el("canvas", "mp-orb"); orb.width = orb.height = 520; orb.setAttribute("aria-hidden", "true");
@@ -1435,7 +1435,7 @@ function musicCard() {
     const shuffle = prefs.getStringPref("folio.music.track", "shuffle") === "shuffle";
     bShuffle.setAttribute("aria-pressed", String(shuffle));
     const on = prefs.getBoolPref("folio.music.enabled", false);
-    sub.textContent = !on ? "Paused" : st.ducked ? "Quiet while a tab plays sound or Folio isn't in front" : shuffle ? "Shuffle" : "Playing this track";
+    sub.textContent = !on ? "Paused" : st.ducked ? "Quiet while a tab plays sound or Dutil isn't in front" : shuffle ? "Shuffle" : "Playing this track";
     if (st.id) { if (!seeking) seek.value = Math.round(st.t / st.len * 1000); tNow.textContent = fmtTime(st.t); tLen.textContent = fmtTime(st.len); }
     else { tNow.textContent = ""; tLen.textContent = ""; }
     player.style.setProperty("--mp1", rgb(col[0], 1)); player.style.setProperty("--mp2", rgb(col[1], 1));
@@ -1446,7 +1446,7 @@ function musicCard() {
   const onUser = () => drawGrid();
   prefs.addObserver("folio.music.user", onUser); prefs.addObserver("folio.music.edits", onUser);
   window.addEventListener("unload", () => { cancelAnimationFrame(raf); prefs.removeObserver("folio.music.user", onUser); prefs.removeObserver("folio.music.edits", onUser); }, { once: true });
-  body.append(el("div", "row-note pad", "Music fades away while a tab plays sound or Folio isn't the window in front, and comes back after."));
+  body.append(el("div", "row-note pad", "Music fades away while a tab plays sound or Dutil isn't the window in front, and comes back after."));
   return body;
 }
 
@@ -1629,12 +1629,12 @@ function typingCard() {
     }
   };
   draw();
-  body.append(grid, el("div", "row-note pad", "Never in password fields. Folio only learns which kind of key you pressed (a letter, space, Enter or Backspace), never what you type."));
+  body.append(grid, el("div", "row-note pad", "Never in password fields. Dutil only learns which kind of key you pressed (a letter, space, Enter or Backspace), never what you type."));
   return body;
 }
 
-// Wallpaper theme: pick an image, and Folio takes its colors and blurs it behind the sidebar. The card shows the picture
-// and the two colors Folio took from it; either can be replaced with your own (2026-11-27, Sammy: "show the theme with the
+// Wallpaper theme: pick an image, and Dutil takes its colors and blurs it behind the sidebar. The card shows the picture
+// and the two colors Dutil took from it; either can be replaced with your own (2026-11-27, Sammy: "show the theme with the
 // colors it extracted, and the ability to override them with a color wheel and hex and rgb codes").
 const hexToRgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const rgbToHex = (rgb) => "#" + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
@@ -1755,7 +1755,7 @@ function themeCard() {
     } else preview.classList.add("empty");
     body.append(preview);
     if (current && pal?.accent) {
-      // The two colors: what Folio took from the picture, or yours.
+      // The two colors: what Dutil took from the picture, or yours.
       const colors = el("div", "theme-colors");
       for (const [key, label, autoKey] of [["accent", "Accent", "autoAccent"], ["sidebarBg", "Sidebar", "autoSidebarBg"]]) {
         const hx = pal[key], mine = !!ov[key];
@@ -1785,8 +1785,8 @@ function themeCard() {
       row.append(clear);
     }
     body.append(row, el("div", "row-note pad", current
-      ? "The wallpaper of the current space. Folio takes its colors from it; click a color to pick your own."
-      : "Pick any image for the current space. Folio takes its colors from it."), file);
+      ? "The wallpaper of the current space. Dutil takes its colors from it; click a color to pick your own."
+      : "Pick any image for the current space. Dutil takes its colors from it."), file);
   };
   // A new picture (or another space) redraws the card; new colors only repaint the swatches, so a drag on the wheel is
   // never interrupted by the card rebuilding under the pointer.
@@ -1921,7 +1921,7 @@ function keysCard() {
       document.removeEventListener("keydown", onKey, true);
       document.removeEventListener("keyup", onUp, true);
       // While the "already uses it" prompt is up: shortcuts work again, and Escape cancels (2026-12-15, hunter B: Escape did
-      // nothing and every Folio shortcut stayed paused until a click).
+      // nothing and every Dutil shortcut stayed paused until a click).
       K.resume();
       escClash = (ev) => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); finish(); } };
       document.addEventListener("keydown", escClash, true);
@@ -2003,7 +2003,7 @@ function keysCard() {
 }
 // Limiters (Sammy, 2026-11-26): a 270-degree gauge with the live number in the middle,
 // tick marks and a marker at the limit, an on/off switch, a slider with the value riding on its thumb over a MIN/MAX
-// ruler, and a switch row at the bottom. Everything in the space's accent. They drive Folio's own limits
+// ruler, and a switch row at the bottom. Everything in the space's accent. They drive Dutil's own limits
 // (folio.limit.memoryMB / cpuPercent / lowPriority, applied live by FolioLimits in the browser window).
 const SVGN = "http://www.w3.org/2000/svg";
 const svgEl = (tag, attrs = {}) => { const n = document.createElementNS(SVGN, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
@@ -2085,7 +2085,7 @@ function gxLimiter(kind) {
     ic.append(n);
   }
   const title = el("div", "lim-title-wrap");
-  title.append(el("h2", "lim-title", ram ? "RAM limiter" : "CPU limiter"), el("p", "lim-sub", ram ? "Limit how much RAM Folio can use" : "Limit how much CPU Folio can use"));
+  title.append(el("h2", "lim-title", ram ? "RAM limiter" : "CPU limiter"), el("p", "lim-sub", ram ? "Limit how much RAM Dutil can use" : "Limit how much CPU Dutil can use"));
   const PREF = ram ? "folio.limit.memoryMB" : "folio.limit.cpuPercent";
   const LAST = PREF + ".last";
   const totalGB = Math.max(2, Math.round((Services.sysinfo.getProperty("memsize") || 8 * 1024 ** 3) / 1024 ** 3));
@@ -2135,7 +2135,7 @@ function gxLimiter(kind) {
     sync();
   });
 
-  // Bottom row: RAM = what the guard did; CPU = yield to other apps (Folio's own "low priority").
+  // Bottom row: RAM = what the guard did; CPU = yield to other apps (Dutil's own "low priority").
   const foot = el("div", "lim-foot");
   let note = null;
   if (ram) {
@@ -2146,7 +2146,7 @@ function gxLimiter(kind) {
     foot.append(t);
   } else {
     const t = el("div", "lim-foot-text");
-    t.append(el("div", "lim-foot-title", "Yield to other apps"), el("div", "lim-foot-note", "When the computer is busy, Folio steps back."));
+    t.append(el("div", "lim-foot-title", "Yield to other apps"), el("div", "lim-foot-note", "When the computer is busy, Dutil steps back."));
     const ysw = gxSwitch(prefs.getBoolPref("folio.limit.lowPriority", false), (on) => prefs.setBoolPref("folio.limit.lowPriority", on), "Yield to other apps");
     if (Services.appinfo.OS !== "Linux") ysw.disabled = true;
     foot.append(t, ysw);
@@ -2219,10 +2219,10 @@ function perfCard() {
       const b = await win.FolioTabs.totalBytes();
       const lim = prefs.getIntPref("folio.limit.memoryMB", 0);
       const unit = await win.FolioLimits.unit();
-      l.textContent = `Folio is using ${mbText(b)} right now` + (lim ? ` of your ${mbText(lim * 1048576)} limit` : "");
+      l.textContent = `Dutil is using ${mbText(b)} right now` + (lim ? ` of your ${mbText(lim * 1048576)} limit` : "");
       const g = win.FolioLimits.lastGuard;
       const linux = Services.appinfo.OS === "Linux";
-      note.textContent = (unit ? "The system holds Folio to your limits."
+      note.textContent = (unit ? "The system holds Dutil to your limits."
         : linux ? "When you turn on a limit, the system enforces it."
         : "On this system the RAM limiter works by putting tabs to sleep. The CPU limiter is Linux only for now.")
         + (g ? ` Last guard: put ${g.count} tab${g.count > 1 ? "s" : ""} to sleep ${Math.max(0, Math.round((Date.now() - g.time) / 60000))} min ago.` : "");

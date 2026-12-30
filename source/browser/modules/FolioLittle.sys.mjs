@@ -1,6 +1,6 @@
-/* Little Folio (0.5.2b, planned with Sammy 2026-12-16 as a "link inbox", better than Little Arc / Little Zen): a link from another
+/* Little Dutil (0.5.2b, planned with Sammy 2026-12-16 as a "link inbox", better than Little Arc / Little Zen): a link from another
  * app opens in ONE small window. More links become more cards in it, not more windows. Each card is a real tab of that window, so
- * blocking, passwords, sign-ins and right-click all work. Per link: Keep (moves into the space Folio suggests, no reload),
+ * blocking, passwords, sign-ins and right-click all work. Per link: Keep (moves into the space Dutil suggests, no reload),
  * Later (Archived tabs) or close. The space: a route wins, then the space this site was kept in last time, then the one you are in.
  * This module opens the window; folio-little.js is the window's own part.
  * Prefs: folio.routes.external = "little" (default) | "" (the space you're in) | a space id; folio.little.learned = {host: space}. */

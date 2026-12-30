@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Folio Glance (2026-11-25, Zen's Glance as seen in Sammy's reference video): Alt+click a link and it opens in a
+/* Dutil Glance (2026-11-25, Zen's Glance as seen in Sammy's reference video): Alt+click a link and it opens in a
  * floating card over the current page; the page behind dims. Round buttons on the card's left edge: close, open as a
  * tab. Esc or a click on the dimmed area closes it. The card grows out of the click point.
  * The link reaches us from ClickHandlerChild/Parent (data.folioGlance). The preview is a standalone content browser
@@ -111,7 +111,7 @@ var FolioGlance = {
       this.close(true);
       return;
     } catch (e) {
-      console.warn("Folio Glance: swap failed, reopening", e);
+      console.warn("Dutil Glance: swap failed, reopening", e);
       if (tab) try { gBrowser.removeTab(tab, { animate: false }); } catch (e2) {}
     }
     this.close(true);

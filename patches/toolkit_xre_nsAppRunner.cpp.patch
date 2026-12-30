@@ -12,7 +12,7 @@
  
    StartupTimeline::Record(StartupTimeline::MAIN);
  
-+  // Folio: one random secret for the whole browser session, handed to every child process through the
++  // Dutil: one random secret for the whole browser session, handed to every child process through the
 +  // environment, so that font farbling shows the same fonts to a site no matter which process renders it.
 +  if (!PR_GetEnv("FOLIO_FARBLE_SECRET")) {
 +    mozilla::Maybe<uint64_t> secret = mozilla::RandomUint64();

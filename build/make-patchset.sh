@@ -1,20 +1,20 @@
 #!/bin/bash
-# Folio's changes to Firefox, as a patch set that can be re-applied to a newer Firefox (see README.md).
+# Dutil's changes to Firefox, as a patch set that can be re-applied to a newer Firefox (see README.md).
 # Upstream originals come from github.com/mozilla-firefox/firefox at the release tag.
 set -u
 P=/mnt/ssd/firefox-build/patchset
-# The Firefox version Folio is built on lives in BASE (release.sh updates it after a successful rebase).
+# The Firefox version Dutil is built on lives in BASE (release.sh updates it after a successful rebase).
 VER=$(cat $P/BASE)
 S=/mnt/ssd/firefox-build/src/firefox-$VER
 TAG=FIREFOX_$(echo $VER | tr . _)_RELEASE
 OWN='^(browser/components/folio-settings|browser/components/folio-welcome|browser/branding/folio)/'
 # "Changed since" is per base version (2026-11-26: Firefox 161's own files are dated Nov 19, the old fixed cutoff, so every
-# file in the tree looked changed). SINCE-<ver> = a moment after the tree was extracted and before Folio was applied.
+# file in the tree looked changed). SINCE-<ver> = a moment after the tree was extracted and before Dutil was applied.
 touch -d "$(cat $P/SINCE-$VER 2>/dev/null || echo '2026-11-19 00:00')" $P/.since
 cd $S
 {
   find . -newer $P/.since -type f -not -name "*.pyc" -not -path "*/__pycache__/*" -not -name "*.bak*" -not -name "*.orig" -not -name "mozconfig*" -not -name "*.log"
-  # Folio's own folders whole, and the files Folio already added or changed (a file from the tarball keeps its old date).
+  # Dutil's own folders whole, and the files Dutil already added or changed (a file from the tarball keeps its old date).
   find browser/components/folio-settings browser/components/folio-welcome browser/branding/folio -type f -not -name "*.pyc" 2>/dev/null
   cat $P/upstream-files.txt $P/new-upstream-files.txt 2>/dev/null
 } | sed 's#^\./##' | sort -u | while read -r f; do [ -f "$f" ] && echo "$f"; done > $P/changed.txt
@@ -30,7 +30,7 @@ while read -r f; do
   name=$(echo "$f" | tr '/' '_')
   (cd $P && diff -u --label "a/$f" --label "b/$f" "upstream/$f" "$S/$f" > "patches/$name.patch") ; [ -s "$P/patches/$name.patch" ] && n=$((n+1)) || rm -f "$P/patches/$name.patch"
 done < $P/upstream-files.txt
-# Folio's own folders + new files placed inside Mozilla's folders: shipped whole.
+# Dutil's own folders + new files placed inside Mozilla's folders: shipped whole.
 tar -czf $P/folio-own-files.tar.gz -C $S -T $P/own-files.txt -T $P/new-upstream-files.txt
 cp $S/mozconfig $P/mozconfig
 cat $P/patches/*.patch > $P/folio-upstream-changes.patch 2>/dev/null
