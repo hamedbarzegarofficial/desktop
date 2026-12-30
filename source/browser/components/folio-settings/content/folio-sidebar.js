@@ -950,6 +950,7 @@ var FolioSidebar = {
   },
   _switchSpaceNow(id) {
     Services.prefs.setStringPref("folio.space.current", id);
+    this.applySearchEngine(id);
     const inSpace = this.liveTabs(id);
     for (const t of inSpace) if (t.hidden) gBrowser.showTab(t);
     let target = inSpace.slice().sort((a, b) => (b.folioLast || 0) - (a.folioLast || 0))[0];
@@ -1244,7 +1245,45 @@ var FolioSidebar = {
       } });
     }]];
     items.push(["Change color", () => this.colorPopover(space, x, y)]);
+    items.push(["Search engine", () => this.spaceEnginePicker(space, x, y)]);
     if (this.spaces().length > 1) items.push(["Delete space", () => this.deleteSpace(space.id), { danger: true }]);
+    this.showMenu(x, y, items);
+  },
+
+  // Per-space search engine (2026-12-30): a space can use its own engine. While such a space is active the
+  // browser's default engine is switched to it, and the one it replaced is kept in folio.search.savedDefault
+  // so a space without an engine gets it back. Global on purpose: the urlbar's engine choice lives in a
+  // content process that can't see the space, so with two windows in different spaces the last switch wins.
+  applySearchEngine(id) {
+    (async () => {
+      try {
+        const S = Services.search;
+        const space = this.spaces().find(s => s.id === id);
+        const want = space?.engine || "";
+        const saved = Services.prefs.getStringPref("folio.search.savedDefault", "");
+        if (want) {
+          const engine = S.getEngineByName(want);
+          if (!engine) return;
+          if (!saved) Services.prefs.setStringPref("folio.search.savedDefault", S.defaultEngine?.name || "");
+          if (S.defaultEngine?.name !== want) await S.setDefault(engine, S.CHANGE_REASON.USER);
+        } else if (saved) {
+          Services.prefs.clearUserPref("folio.search.savedDefault");
+          const engine = S.getEngineByName(saved);
+          if (engine && S.defaultEngine?.name !== saved) await S.setDefault(engine, S.CHANGE_REASON.USER);
+        }
+      } catch (e) { console.warn("Dutil: the space's search engine", e); }
+    })();
+  },
+  setSpaceEngine(id, name) {
+    this.setSpaces(this.spaces().map(s => s.id === id ? { ...s, engine: name || undefined } : s));
+    this.applySearchEngine(this.currentSpaceId());
+  },
+  spaceEnginePicker(space, x, y) {
+    const cur = space.engine || "";
+    const items = [["Use the browser default", () => this.setSpaceEngine(space.id, "")], "-"];
+    for (const e of Services.search.getVisibleEngines()) {
+      items.push([(e.name === cur ? "✓ " : "") + e.name, () => this.setSpaceEngine(space.id, e.name)]);
+    }
     this.showMenu(x, y, items);
   },
 
@@ -2255,6 +2294,7 @@ var FolioSidebar = {
     this.setupIcons();
     this.migrateSpaceThemes();
     this.apply();
+    this.applySearchEngine(this.currentSpaceId());
     this.setupResizer();
     // The sidebar key is "reserved": the browser handles it first, so it never waits for a busy web page to answer
     // (that wait was the pause you felt) and no site can swallow it. Kept true even if the key is changed later.
