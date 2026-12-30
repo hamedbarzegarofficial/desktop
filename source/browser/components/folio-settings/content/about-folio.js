@@ -90,42 +90,6 @@ const prefSwitch = (label, pref, dflt, search) => ({
   set: (on) => prefs.setBoolPref(pref, on),
 });
 
-// Adult-site blocker (2026-12-05): on is immediate, off waits 24 hours (FolioAdult in FolioBlocker.sys.mjs).
-function adultCard() {
-  const { FolioAdult } = ChromeUtils.importESModule("resource:///modules/FolioBlocker.sys.mjs");
-  const body = el("div", "body");
-  const draw = () => {
-    body.replaceChildren();
-    const on = prefs.getBoolPref("folio.blocker.adult", true);
-    const at = FolioAdult.offAt();
-    const b = el("button", "row");
-    b.type = "button";
-    b.setAttribute("role", "switch");
-    b.setAttribute("aria-checked", String(on));
-    b.append(el("span", "check"), el("span", "row-label", "Block adult sites"));
-    b.addEventListener("click", () => {
-      if (on) FolioAdult.requestOff();
-      else { prefs.setIntPref("folio.blocker.adultOffAt", 0); prefs.setBoolPref("folio.blocker.adult", true); }
-      draw();
-    });
-    body.append(b);
-    if (on && at) {
-      const when = new Date(at * 1000).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-      const row = el("div", "row static");
-      row.append(el("span", "row-label", "Switches off " + when));
-      const keep = el("button", "row-btn", "Keep it on");
-      keep.type = "button";
-      keep.addEventListener("click", () => { FolioAdult.cancelOff(); draw(); });
-      row.append(keep);
-      body.append(row);
-    }
-  };
-  draw();
-  const obs = () => draw();
-  prefs.addObserver("folio.blocker.adult", obs);
-  window.addEventListener("unload", () => prefs.removeObserver("folio.blocker.adult", obs), { once: true });
-  return body;
-}
 
 // Browser layouts: whole styles, like Zen's (Only Sidebar / Sidebar and Top Toolbar / Collapsed Sidebar).
 // Each one is a set of prefs the browser already reads live.
@@ -702,52 +666,6 @@ function downloadFolderCard() {
 }
 
 // Import from Arc: spaces, folders, pinned tabs and Favorites (window.FolioArc in folio-sidebar.js does the work).
-function folioSyncCard() {
-  const { FolioSync: FS } = ChromeUtils.importESModule("resource:///modules/FolioSync.sys.mjs");
-  const { QR } = ChromeUtils.importESModule("moz-src:///toolkit/components/qrcode/encoder.mjs");
-  const body = el("div", "body");
-  const button = (label, onclick) => { const b = el("button", "row link", label); b.type = "button"; b.addEventListener("click", onclick); return b; };
-  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`; };
-  const draw = () => {
-    body.replaceChildren();
-    if (!FS.paired) {
-      const input = el("input", "folio-sync-code"); input.placeholder = "folio-sync:1:..."; input.spellcheck = false;
-      const msg = el("div", "row-note pad");
-      body.append(
-        button("Turn on Dutil Sync", () => { FS.create(); draw(); }),
-        el("div", "row-note pad", "Already on another device? Paste its code:"), input,
-        button("Join", () => { try { FS.join(input.value); draw(); } catch (e) { msg.textContent = "That isn't a Dutil Sync code."; } }), msg);
-      return;
-    }
-    const code = FS.pairingText();
-    const img = el("img", "folio-sync-qr"); img.src = QR.encodeToDataURI(code, "M").src; img.alt = "Dutil Sync code";
-    const status = el("div", "row-note pad",
-      FS.status === "syncing" ? "Syncing..." : FS.status === "ok" ? `Synced ${ago(FS.lastSync)}` : FS.status.startsWith("error") ? "Can't reach sync right now. Dutil keeps trying." : "Starting...");
-    const shown = el("code", "folio-sync-text", code); shown.hidden = true;
-    body.append(img, el("div", "row-note pad", "Scan with Dutil on your phone, or paste the code on another computer."), status,
-      button("Copy code", () => { Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper).copyString(code); }),
-      button("Sync now", () => FS.syncNow()),
-      button("Stop syncing on this computer", () => { FS.leave(); draw(); }));
-    const others = el("div");
-    body.append(others);
-    FS.otherTabs().then(devs => {
-      for (const d of devs) {
-        others.append(el("div", "row-note pad", d.name));
-        for (const t of d.tabs.slice(0, 50)) {
-          const b = button(t.title || t.url, () => browserWin()?.openTrustedLinkIn(t.url, "tab"));
-          b.title = t.url;
-          others.append(b);
-        }
-        if (!d.tabs.length) others.append(el("div", "row-note pad", "No open tabs"));
-      }
-    }).catch(() => {});
-  };
-  const obs = () => draw();
-  SVC.obs.addObserver(obs, "folio-sync-status");
-  window.addEventListener("unload", () => SVC.obs.removeObserver(obs, "folio-sync-status"));
-  draw();
-  return body;
-}
 
 function arcCard() {
   const body = el("div", "body");
@@ -898,7 +816,6 @@ const PANES = [
     { head: "AI assistants", custom: aiCard, search: "ai assistant claude mcp agent automation control remote marionette webdriver chrome extension" },
   ] },
   { id: "sync", name: "Sync and import", icon: "sync", blocks: [
-    { head: "Dutil Sync", text: "Your spaces, essentials, bookmarks, history and open tabs on all your devices. No account: devices pair with a code, and everything is encrypted before it leaves.", custom: folioSyncCard, search: "folio sync phone android devices pair qr code bookmarks spaces tabs history" },
     { head: "Mozilla account and sync", when: mozillaSignedIn, text: "Sign in to sync bookmarks, passwords and tabs between your devices.", rows: firefoxRows(["Account and sync", "sync"]), search: "account sync firefox" },
     { head: "Import from Arc", text: "Your Arc spaces, folders, pinned tabs and Favorites.", custom: arcCard, search: "arc import migrate spaces pinned tabs favorites the browser company" },
   ] },
@@ -912,7 +829,6 @@ const PANES = [
       prefSwitch("Hide cookie popups", "folio.blocker.cookieNotices", true, "cookie popup banner consent notice gdpr accept reject"),
       { kind: "note", text: "Hides the \"accept cookies\" popup and turns down optional cookies where it can. Your sign-ins stay." },
     ] },
-    { head: "Adult sites", text: "Blocks adult websites. Switching it off takes effect 24 hours later, so a moment's temptation passes first. You can keep it on any time before then.", search: "adult porn nsfw parental block sites temptation", custom: adultCard },
     { head: "What leaves your browser", text: "Dutil is set up to send nothing to Mozilla.", custom: privacyCard, search: "privacy telemetry mozilla sync security" },
     { head: "What Dutil may download", text: "These are the only things that can reach Mozilla. Turn off either one and Dutil stops connecting.", search: "security updates extension updates mozilla blocklist revocation download", rows: [
       prefSwitch("Security updates", "folio.safety.updates", true, "security updates revocation blocklist tracker lists mozilla"),

@@ -39,7 +39,6 @@ browser.jar:
   content/browser/folio-settings/blocker/lists/peter-lowe.txt (./blocker/lists/peter-lowe.txt)
   content/browser/folio-settings/blocker/lists/easylist-cookies.txt (./blocker/lists/easylist-cookies.txt)
   content/browser/folio-settings/blocker/lists/ublock-cookies.txt (./blocker/lists/ublock-cookies.txt)
-  content/browser/folio-settings/blocker/lists/adult.txt (./blocker/lists/adult.txt)
   content/browser/folio-settings/blocker/lists/brave-resources.json (./blocker/lists/brave-resources.json)
   content/browser/folio-settings/folio-seethrough.js (./content/folio-seethrough.js)
   content/browser/folio-settings/folio-privacy.js (./content/folio-privacy.js)

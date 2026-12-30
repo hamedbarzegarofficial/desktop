@@ -128,7 +128,7 @@
  
  // If the user has seen the Firefox View feature tour this value reflects
  // the id of the last screen they saw and whether they completed the tour
-@@ -3994,3 +3998,332 @@
+@@ -3994,3 +3998,327 @@
  #ifdef XP_MACOSX
    pref("browser.macAppMenu.setAsDefaultShown", false);
  #endif
@@ -423,11 +423,6 @@
 +// 2026-12-05: hide cookie-consent popups (EasyList Cookie Notices + uBlock's cookie list, cosmetic/scriptlet rules in the
 +// same engine). Hides the popup and declines optional cookies where the list knows how; never deletes cookies, so sign-ins stay.
 +pref("folio.blocker.cookieNotices", true);
-+// 2026-12-05: block adult sites (oisd nsfw-small, ~17k domains). ON by default (Sammy). Checked only on page/frame loads.
-+// Turning it off is delayed 24 hours (folio.blocker.adultOffAt = when, unix seconds; 0 = nothing pending) so a moment's
-+// temptation passes first; turning it on is immediate.
-+pref("folio.blocker.adult", true);
-+pref("folio.blocker.adultOffAt", 0);
 +// 2026-12-05: the window's accent as JSON (written by folio-sidebar.js). A default is required so Firefox shares it with
 +// website processes (it hides string prefs that have no default there): the error page's F reads it.
 +pref("folio.ui.palette", "");

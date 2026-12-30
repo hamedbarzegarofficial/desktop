@@ -2537,7 +2537,6 @@ var FolioSidebar = {
     this.applyAccent();
     this.mirrorUpdateBadge();
     if (!window.opener) this.ensureLinuxAppEntry();
-    if (!window.opener) ChromeUtils.importESModule("resource:///modules/FolioSync.sys.mjs").FolioSync.init(); // Dutil Sync (2026-12-18): starts once, idempotent
     // Only the first window shows the "updated" card, a moment after startup so it doesn't fight the session restore.
     // Waits for the session restore (drawing earlier lost the card while the window was still being rebuilt).
     const wn = { observe: () => { Services.obs.removeObserver(wn, "sessionstore-windows-restored");
