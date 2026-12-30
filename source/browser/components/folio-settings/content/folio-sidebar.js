@@ -229,6 +229,8 @@ var FolioSidebar = {
         "-",
         ["Print", () => PrintUtils.startPrintWindow(gBrowser.selectedBrowser.browsingContext), I("print.svg")],
         ["Find in page", () => gLazyFindCommand("onFindCommand"), I("search-glass.svg")],
+        // Firefox's own full-page translation panel (same command as Tools > Translate page).
+        ["Translate page", () => document.getElementById("cmd_translate")?.doCommand(), B("icons/translations.svg")],
         ["More tools…", () => { ffMenu?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, altKey: true })); PanelUI.show(); }, I("more.svg")],
         "-",
         ["Settings", () => openTrustedLinkIn("about:folio", "tab"), I("settings.svg")],
