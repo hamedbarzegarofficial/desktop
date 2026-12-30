@@ -1482,7 +1482,7 @@
  const kHomePageIgnoreListId = "homepage-urls";
 --- a/browser/modules/moz.build
 +++ b/browser/modules/moz.build
-@@ -129,6 +129,27 @@
+@@ -129,6 +129,26 @@
      "FaviconLoader.sys.mjs",
      "FilterAdult.sys.mjs",
      "FirefoxBridgeExtensionUtils.sys.mjs",
@@ -1497,7 +1497,6 @@
 +    "FolioCosmeticParent.sys.mjs",
 +    "FolioLittle.sys.mjs",
 +    "FolioLocalAI.sys.mjs",
-+    "FolioMods.sys.mjs",
 +    "FolioPages.sys.mjs",
 +    "FolioPagesChild.sys.mjs",
 +    "FolioPagesParent.sys.mjs",

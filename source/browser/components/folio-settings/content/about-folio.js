@@ -29,7 +29,6 @@ const ICONS = {
   keys: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1"/><path d="M8 12h8M9 16h6"/>',
   ai: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
   sounds: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
-  mods: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   community: '<path d="M4 5h16v11H11l-4.5 4V16H4z"/><path d="M8.5 10.5h7"/>',
   sync: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
@@ -48,7 +47,7 @@ const ICONS = {
 const EXTERNAL = '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>';
 // Animated icons (Pulsoicon's): the category icons move when you hover them, and the title icon plays once when its pane opens.
 let pulso = null;
-const PULSO_NAMES = { look: "palette", tabs: "panel-left", keys: "keyboard", mods: "blocks", sounds: "volume-2", ai: "sparkles", sync: "user", search: "search", privacy: "lock",
+const PULSO_NAMES = { look: "palette", tabs: "panel-left", keys: "keyboard", sounds: "volume-2", ai: "sparkles", sync: "user", search: "search", privacy: "lock",
   passwords: "key-round", appearance: "eye", downloads: "download", tabsbrowsing: "mouse-pointer-2", perf: "gauge", access: "accessibility",
   languages: "languages", perms: "sliders-horizontal", about: "info", ext: "puzzle" };
 import("chrome://browser/content/folio-settings/folio-icons.mjs").then((m) => { pulso = m; draw(); }).catch(() => { /* the static icons stay */ });
@@ -702,7 +701,7 @@ function arcCard() {
 // ---- Panes: Zen's category names, in Zen's order ------------------------------------------
 // Groups are separated in the nav like Zen's (main, Firefox-style, then extensions).
 const NAV_GROUPS = [
-  ["looks", "tabs", "mods", "keys", "sounds", "ai", "sync", "search", "privacy", "passwords", "downloads", "tabsbrowsing", "perf"],
+  ["looks", "tabs", "keys", "sounds", "ai", "sync", "search", "privacy", "passwords", "downloads", "tabsbrowsing", "perf"],
   ["access", "languages", "perms", "community", "about"],
   ["ext"],
 ];
@@ -780,7 +779,6 @@ const PANES = [
       { kind: "note", text: "Right-click a tab to hibernate it, or all the others, right away." },
     ] },
   ] },
-  { id: "mods", name: "Mods", icon: "mods", blocks: [{ head: "Mods", bare: true, custom: modsCard, search: "mods themes css community styles" }] },
   { id: "community", name: "Community", icon: "community", blocks: [
     { head: "Dutil on your phone", bare: true, search: "phone android mobile app apk community", custom: () => communityCard("android", "Dutil on your phone",
       "Your spaces, bookmarks and open tabs, on Android too. Scan the code with your phone's camera.", "Open the page", "https://github.com/hamedbarzegarofficial/desktop/#phone", true) },

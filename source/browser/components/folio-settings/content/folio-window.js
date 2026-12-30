@@ -148,7 +148,6 @@ const FolioSiteAddons = {
   init() {
     if (Services.wm.getMostRecentWindow("navigator:browser") === window) {
       try { ChromeUtils.importESModule("resource:///modules/FolioPages.sys.mjs").FolioPages.start(); } catch (e) { console.error("Dutil Pages:", e); }
-      try { ChromeUtils.importESModule("resource:///modules/FolioMods.sys.mjs").FolioMods.addWindow(window); } catch (e) { console.error("Dutil Mods:", e); }
       setTimeout(() => this.retire(), 5000); // one-time cleanup: never before the first frame (2026-12-16)
     }
   },

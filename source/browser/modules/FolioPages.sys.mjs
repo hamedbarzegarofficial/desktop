@@ -73,8 +73,6 @@ export const FolioPages = {
     } catch (e) { /* registered already (second window) */ }
     const again = () => { clearTimeout(this._timer); this._timer = setTimeout(() => this._refresh().then(() => this._broadcast()), 60); }; // 60 ms: enough to join the wallpaper and palette prefs of one switch (was 400: pages kept the old space's colors for 0.7 s)
     for (const p of [PREF_WALL, PREF_PAL, PREF_SEE, PREF_ON, PREF_HOSTS]) Services.prefs.addObserver(p, again);
-    const { FolioMods } = ChromeUtils.importESModule("resource:///modules/FolioMods.sys.mjs");
-    FolioMods.start(); FolioMods.onChange(() => this._broadcast());
     this._ready = this._refresh();
     return this._ready;
   },
